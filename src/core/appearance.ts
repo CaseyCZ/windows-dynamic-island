@@ -6,6 +6,7 @@
 import type { MessageKey } from "./i18n";
 import {
 	appearanceSettings,
+	type ClockPosition,
 	GLASS_LEVELS,
 	type GlassLevel,
 	type IslandStyle,
@@ -59,6 +60,8 @@ export interface Appearance {
 	/** Frosted glass: the desktop behind the island shows through, blurred. */
 	glass: GlassLevel;
 	idleClock: boolean;
+	activityClock: boolean;
+	clockPosition: ClockPosition;
 }
 
 export function borderColors(border: string, custom: string[]): string[] {
@@ -79,6 +82,8 @@ export function useAppearance(): Appearance {
 		glow: readSetting(s, appearanceSettings.glow),
 		glass: glassLevel(readSetting(s, appearanceSettings.glass)),
 		idleClock: readSetting(s, appearanceSettings.idleClock),
+		activityClock: readSetting(s, appearanceSettings.activityClock) === true,
+		clockPosition: clockPosition(readSetting(s, appearanceSettings.clockPosition)),
 	};
 }
 
@@ -89,6 +94,11 @@ export function useAppearance(): Appearance {
 export function effectiveStyle(s: Record<string, unknown>): IslandStyle {
 	if (readSetting(s, placementSettings.placement) === "taskbar") return "windows";
 	return readSetting(s, appearanceSettings.style) === "windows" ? "windows" : "dynamic";
+}
+
+/** Unknown saved positions fall back to the geometric center. */
+export function clockPosition(value: unknown): ClockPosition {
+	return value === "left" || value === "right" ? value : "center";
 }
 
 /** Anything else stored (an older on/off value) falls back to off. */
