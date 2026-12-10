@@ -9,7 +9,7 @@
   "plugins": [
     {
       "id": "caseycz-app-launcher",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -33,12 +33,12 @@
         "zh-CN": "一键打开指定应用和网站。"
       },
       "icon": "caseycz-app-launcher.svg",
-      "package": "caseycz-app-launcher-1.0.0.zip",
-      "sha256": "98f69f0fddc5ec3c371d1cfd1805d6b23d396115060f6b2e43e258cf81ace0f7"
+      "package": "caseycz-app-launcher-1.0.1.zip",
+      "sha256": "dccc6aadc0a37d3c252f73d6fe295ef5becdb7dce4fb13308c07d75729513afa"
     },
     {
       "id": "caseycz-countdown-events",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [],
@@ -55,12 +55,12 @@
         "zh-CN": "跟踪即将到来的日期和剩余天数。"
       },
       "icon": "caseycz-countdown-events.svg",
-      "package": "caseycz-countdown-events-1.0.0.zip",
-      "sha256": "b0e4a4e2795f5c6d1a5e3bf8a5eb410d94cfe06701c5187ba775c4332835305a"
+      "package": "caseycz-countdown-events-1.0.1.zip",
+      "sha256": "1d23ff5d0233f952f562fe48663436487d05a0fda2715a240a4418eacde21e9c"
     },
     {
       "id": "caseycz-daily-goals",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [],
@@ -77,12 +77,12 @@
         "zh-CN": "跟踪每日习惯，并按本地日期自动重置。"
       },
       "icon": "caseycz-daily-goals.svg",
-      "package": "caseycz-daily-goals-1.0.0.zip",
-      "sha256": "55743fe03587f92d8872f8ab44f57e944591799d55a76a741ca8586194a89f8d"
+      "package": "caseycz-daily-goals-1.0.1.zip",
+      "sha256": "94d80f9de18768658de5d68bbd0bff4a5771f27eb9cf69c0830e417f6a3b43d9"
     },
     {
       "id": "caseycz-gaming-hub",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -102,12 +102,12 @@
         "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
       },
       "icon": "caseycz-gaming-hub.svg",
-      "package": "caseycz-gaming-hub-1.0.0.zip",
-      "sha256": "2acec95719722628ab1d27c1d47443a71c4e5378eb3d5d614b969095020f9ec9"
+      "package": "caseycz-gaming-hub-1.0.1.zip",
+      "sha256": "b0bf4d4a868ebbdc0f49a7fa8f3953888ce43153ae611e54f6855e0fa04e99b6"
     },
     {
       "id": "caseycz-quick-calculator",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -126,8 +126,8 @@
         "zh-CN": "安全计算算术表达式，不执行代码。"
       },
       "icon": "caseycz-quick-calculator.svg",
-      "package": "caseycz-quick-calculator-1.0.0.zip",
-      "sha256": "12f24198e033776e2faba947e5bf334552528bf6ba546b37ba07365601f0b867"
+      "package": "caseycz-quick-calculator-1.0.1.zip",
+      "sha256": "00c48eafcef9382ef21e751067358384152a021847ff88e478fd664ffc795176"
     },
     {
       "id": "caseycz-server-monitor",
@@ -157,7 +157,7 @@
     },
     {
       "id": "caseycz-tasks-notes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "name": {
         "en": "Tasks & Notes",
@@ -174,12 +174,12 @@
       "author": "CaseyCZ",
       "icon": "caseycz-tasks-notes.svg",
       "permissions": [],
-      "package": "caseycz-tasks-notes-1.0.0.zip",
-      "sha256": "5607b62f65bebd24a55a5caad4fb93c6ba543ba4ba10c55d31ef49e9b0aa4b5d"
+      "package": "caseycz-tasks-notes-1.0.1.zip",
+      "sha256": "e53f8ed4194b92ed55a9351b1144347199cd10f0a3f1c662cca540dfeb993a44"
     },
     {
       "id": "caseycz-text-tools",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -198,12 +198,12 @@
         "zh-CN": "在本地转换和统计文本。"
       },
       "icon": "caseycz-text-tools.svg",
-      "package": "caseycz-text-tools-1.0.0.zip",
-      "sha256": "ca4579e20210d251f331bbfa7b86fc206961817d3a521425234fdb600a552505"
+      "package": "caseycz-text-tools-1.0.1.zip",
+      "sha256": "ff073353d46be093b80b1fdba09eb98eae4dab0dad5164a14c2872e7a76c8b74"
     },
     {
       "id": "caseycz-timer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "name": {
         "en": "Timer & Stopwatch",
@@ -220,13 +220,13 @@
       "author": "CaseyCZ",
       "icon": "caseycz-timer.svg",
       "permissions": [],
-      "package": "caseycz-timer-1.0.0.zip",
-      "sha256": "cfc3a79acaf992712ad11d618cf1cce6afeca91bb2dc4d5fe23fb10310b8ada5",
+      "package": "caseycz-timer-1.0.1.zip",
+      "sha256": "e588567217c5178ec1eba8230a64a62d287cbc1cc8a8ae417a3cef9def0b3505",
       "persistent": true
     },
     {
       "id": "caseycz-weather",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -246,8 +246,8 @@
         "zh-CN": "来自 Open-Meteo 的当前天气和四天预报。"
       },
       "icon": "caseycz-weather.svg",
-      "package": "caseycz-weather-1.0.0.zip",
-      "sha256": "e8f1afc4f7ebbb810a6be3e753cafdfe51e3c419f0dc3070c1f1d02132b3e1ae"
+      "package": "caseycz-weather-1.0.1.zip",
+      "sha256": "0cba6e378228a6c3f25d0f439eff4a0a1f903c62eb60bc53d614d05171dc5c7d"
     },
     {
       "id": "caseycz-work-hours",
