@@ -16,15 +16,22 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 	const windows = look.style === "windows";
 
 	if (mode === "compact" && primary?.view.compact) {
+		const small = primary.module.id === "music" && look.musicLayout?.size !== "standard" ? look.musicLayout : undefined;
 		if (look.activityClock) {
 			const position = look.clockPosition;
-			const left = <div className="flex min-w-0 items-center gap-2 overflow-hidden">{primary.view.compact.left}</div>;
+			const left = (
+				<div className={cn("flex min-w-0 items-center overflow-hidden", small ? "gap-1" : "gap-2")}>
+					{primary.view.compact.left}
+				</div>
+			);
 			const right = (
-				<div className="flex min-w-0 items-center justify-end gap-2">{primary.view.compact.right}</div>
+				<div className={cn("flex min-w-0 items-center justify-end", small ? "gap-1" : "gap-2")}>
+					{primary.view.compact.right}
+				</div>
 			);
 			const clock = (
-				<div className="w-21 shrink-0 whitespace-nowrap">
-					<IdleClock />
+				<div className={cn("shrink-0 whitespace-nowrap", small ? "w-16" : "w-21")}>
+					<IdleClock fontSize={small?.clock} />
 				</div>
 			);
 			return {
@@ -32,7 +39,8 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 				node: (
 					<div
 						className={cn(
-							"grid h-full items-center gap-2 px-3",
+							"grid h-full items-center",
+							small ? "gap-1 px-2" : "gap-2 px-3",
 							position === "left"
 								? "grid-cols-[auto_minmax(0,1fr)_auto]"
 								: position === "right"
@@ -52,7 +60,7 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 		return {
 			key: `compact:${primary.module.id}`,
 			node: (
-				<div className="flex h-full items-center justify-between pr-3 pl-2">
+				<div className={cn("flex h-full items-center justify-between", small ? "gap-1 px-2" : "pr-3 pl-2")}>
 					<div className="flex min-w-0 items-center gap-2">{primary.view.compact.left}</div>
 					<div className="flex min-w-0 items-center justify-end gap-2">{primary.view.compact.right}</div>
 				</div>
