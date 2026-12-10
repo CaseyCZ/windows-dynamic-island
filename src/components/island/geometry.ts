@@ -128,6 +128,10 @@ export function geometry(
 			if (v.docked) return v.idle;
 			return look.style === "windows" && !look.idleClock ? WINDOWS_BARE_IDLE : v.idle;
 		case "compact": {
+			if (primary?.module?.id === "music" && look.musicLayout && look.musicLayout.size !== "standard") {
+				const { width, height } = look.musicLayout;
+				return { ...v.compact, width, height, radius: v.docked ? v.compact.radius : height / 2 };
+			}
 			const width = primary?.view.compact?.width ?? v.compact.width;
 			// Keep the shell width stable when moving the clock between slots.
 			const extra = look.activityClock && primary?.view.compact ? 108 : 0;
