@@ -319,7 +319,7 @@ export const appearanceSettings = {
 		label: "appearance.activityClock.label",
 		description: "appearance.activityClock.desc",
 		default: false,
-	} satisfies SettingDef,
+	} as SettingDef<boolean>,
 	clockPosition: {
 		key: "appearance.clockPosition",
 		label: "appearance.clockPosition.label",
