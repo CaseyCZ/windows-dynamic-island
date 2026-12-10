@@ -332,9 +332,7 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 				</section>
 			))}
 			<Dialog open={batch !== null}>
-				<h2 className="text-[17px] font-bold">
-					{t("plugins.marketplace.updateAll", { count: batch?.length ?? 0 })}
-				</h2>
+				<h2 className="text-[17px] font-bold">{t("plugins.marketplace.updateAll", { count: batch?.length ?? 0 })}</h2>
 				<p className="text-[13px] text-text-dim">{t("plugins.marketplace.reviewUpdates")}</p>
 				<div className="max-h-[45vh] overflow-y-auto">
 					{batch?.map(({ source, entry }) => (
@@ -353,9 +351,7 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 					))}
 				</div>
 				<p className="text-[12px] text-text-dim">{t("plugins.confirm.warning")}</p>
-				{busy && (
-					<p role="status">{t("plugins.marketplace.updateProgress", { done, total: batch?.length ?? 0 })}</p>
-				)}
+				{busy && <p role="status">{t("plugins.marketplace.updateProgress", { done, total: batch?.length ?? 0 })}</p>}
 				<div className="flex justify-end gap-2">
 					<Button disabled={busy} onClick={() => setBatch(null)}>
 						{t("plugins.confirm.cancel")}
@@ -379,7 +375,15 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 	);
 }
 
-function CatalogCard({ entry, disabled, onInstall }: { entry: CatalogEntry; disabled: boolean; onInstall: () => void }) {
+function CatalogCard({
+	entry,
+	disabled,
+	onInstall,
+}: {
+	entry: CatalogEntry;
+	disabled: boolean;
+	onInstall: () => void;
+}) {
 	const t = useT();
 	const localize = useLocalize();
 	const action = !entry.compatible ? (

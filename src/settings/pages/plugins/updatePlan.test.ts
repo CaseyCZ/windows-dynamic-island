@@ -44,7 +44,10 @@ describe("bulk plugin updates", () => {
 		});
 	});
 	test("continues after failure and reports each completed attempt", async () => {
-		const updates = [{ source, entry }, { source, entry: { ...entry, id: "two" } }];
+		const updates = [
+			{ source, entry },
+			{ source, entry: { ...entry, id: "two" } },
+		];
 		const attempts: string[] = [];
 		const progress: number[] = [];
 		const failures = await runUpdates(

@@ -89,6 +89,10 @@ impl Target {
     pub fn is_available(&self) -> Result<bool, String> {
         match self {
             Self::Exe { path, .. } => Ok(path.is_file()),
+            Self::Scheme(uri) if uri == "steam:" => desktop_scheme_available("steam", "steam.exe"),
+            Self::Scheme(uri) if uri == "com.epicgames.launcher:" => {
+                desktop_scheme_available("com.epicgames.launcher", "EpicGamesLauncher.exe")
+            }
             Self::Scheme(uri) => scheme_available(uri),
             Self::StickyNotes => sticky_notes_available(),
         }
@@ -197,6 +201,49 @@ fn sticky_notes_available() -> Result<bool, String> {
 #[cfg(not(windows))]
 fn sticky_notes_available() -> Result<bool, String> {
     Err("Sticky Notes is only supported on Windows".into())
+}
+
+/// A registered URI alone can outlive an uninstall. For these known desktop
+/// clients verify the handler executable itself without launching anything.
+#[cfg(windows)]
+fn desktop_scheme_available(scheme: &str, expected: &str) -> Result<bool, String> {
+    use windows::Win32::UI::Shell::{ASSOCF_IS_PROTOCOL, ASSOCSTR_EXECUTABLE, AssocQueryStringW};
+    use windows::core::{HSTRING, PCWSTR, PWSTR};
+
+    let mut buffer = vec![0u16; 32768];
+    let mut length = buffer.len() as u32;
+    let scheme = HSTRING::from(scheme);
+    let status = unsafe {
+        AssocQueryStringW(
+            ASSOCF_IS_PROTOCOL,
+            ASSOCSTR_EXECUTABLE,
+            &scheme,
+            PCWSTR::null(),
+            Some(PWSTR(buffer.as_mut_ptr())),
+            &mut length,
+        )
+    };
+    if status.is_err() {
+        return Ok(false);
+    }
+    let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
+    let path = PathBuf::from(String::from_utf16_lossy(&buffer[..end]));
+    Ok(matches_desktop_exe(&path, expected))
+}
+
+#[cfg(not(windows))]
+fn desktop_scheme_available(_scheme: &str, _expected: &str) -> Result<bool, String> {
+    Err("desktop application detection is only supported on Windows".into())
+}
+
+#[cfg(any(windows, test))]
+fn matches_desktop_exe(path: &std::path::Path, expected: &str) -> bool {
+    path.is_absolute()
+        && path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.eq_ignore_ascii_case(expected))
+        && path.is_file()
 }
 
 /// Ask Windows about the registered URI handler, including Microsoft Store apps.
@@ -334,6 +381,21 @@ mod tests {
             stem: "caseycz-island-nonexistent-app-test".into(),
         };
         assert_eq!(target.is_available(), Ok(false));
+    }
+
+    #[test]
+    fn desktop_detection_requires_the_expected_existing_executable() {
+        let missing = std::env::temp_dir()
+            .join("caseycz-island-missing-steam-test")
+            .join("steam.exe");
+        assert!(!matches_desktop_exe(&missing, "steam.exe"));
+        let actual = std::env::current_exe().unwrap();
+        assert!(!matches_desktop_exe(&actual, "steam.exe"));
+        assert!(matches_desktop_exe(
+            &actual,
+            actual.file_name().unwrap().to_str().unwrap()
+        ));
+        assert!(!matches_desktop_exe(std::path::Path::new("steam.exe"), "steam.exe"));
     }
 
     #[test]
