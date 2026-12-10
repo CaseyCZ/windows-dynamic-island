@@ -22,6 +22,20 @@ describe("geometry", () => {
 	});
 });
 
+describe("activity clock", () => {
+	const compact = { view: { compact: { width: 340 } } } as NonNullable<Parameters<typeof geometry>[4]>;
+	test("disabled preserves the original compact width", () => {
+		expect(geometry(v, { ...look, activityClock: false }, "compact", undefined, compact).width).toBe(340);
+	});
+	test("center reserves equal side regions; side positions reserve one clock slot", () => {
+		for (const position of ["left", "center", "right"] as const) {
+			const enabled = { ...look, activityClock: true, clockPosition: position };
+			expect(geometry(v, enabled, "compact", undefined, compact).width).toBe(position === "center" ? 520 : 448);
+			expect(geometry(v, enabled, "expanded", { width: 560, height: 200 }, compact).width).toBe(560);
+		}
+	});
+});
+
 describe("placement", () => {
 	const windows = { style: "windows", tabsPosition: "bottom", idleClock: true } as Appearance;
 	const docked = variantOf(windows, { taskbar: true, band: 48 });
