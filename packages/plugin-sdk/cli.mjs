@@ -74,7 +74,8 @@ function validLaunch(target) {
 }
 
 function validPermission(p) {
-	if (["clipboard:read", "clipboard:write", "open-url", "media:control", "apps:user-shortcuts"].includes(p)) return true;
+	if (["clipboard:read", "clipboard:write", "open-url", "media:control", "apps:user-shortcuts"].includes(p))
+		return true;
 	if (p.startsWith("launch:")) return validLaunch(p.slice(7));
 	if (p.startsWith("network:")) {
 		const [host, port] = p.slice(8).split(":");
