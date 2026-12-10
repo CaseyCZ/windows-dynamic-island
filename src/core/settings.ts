@@ -264,6 +264,7 @@ export const ISLAND_HIDDEN_KEY = "island.hidden";
  *   a clock at rest and an optional gradient rim (Windows Island's look).
  */
 export type IslandStyle = "dynamic" | "windows";
+export type ClockPosition = "left" | "center" | "right";
 
 export const appearanceSettings = {
 	style: {
@@ -313,6 +314,17 @@ export const appearanceSettings = {
 		description: "appearance.glass.desc",
 		default: "off" as GlassLevel,
 	} satisfies SettingDef<GlassLevel>,
+	activityClock: {
+		key: "appearance.activityClock",
+		label: "appearance.activityClock.label",
+		description: "appearance.activityClock.desc",
+		default: false,
+	} satisfies SettingDef,
+	clockPosition: {
+		key: "appearance.clockPosition",
+		label: "appearance.clockPosition.label",
+		default: "center",
+	} as SettingDef<ClockPosition>,
 	idleClock: {
 		key: "appearance.idleClock",
 		label: "appearance.idleClock.label",
