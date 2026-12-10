@@ -37,5 +37,15 @@
   "manual-check": "Verificação indisponível. Escolha apps manualmente.",
   "launch-error": "Não foi possível abrir o app. Verifique a instalação e as permissões.",
   "web-steam": "Loja Steam",
-  "manual-shortcut": "Atalho manual"
+  "manual-shortcut": "Atalho manual",
+  "my-apps": "Meus aplicativos",
+  "pick-exe": "Procurar EXE…",
+  "manage-exe": "Gerenciar atalhos",
+  "shortcut-empty": "Nenhum executável selecionado.",
+  "shortcut-error": "Não foi possível abrir ou salvar o atalho. Verifique o arquivo e a permissão.",
+  "shortcut-name": "Nome",
+  "shortcut-save": "Salvar",
+  "shortcut-up": "Mover para cima",
+  "shortcut-down": "Mover para baixo",
+  "shortcut-remove": "Remover"
 }

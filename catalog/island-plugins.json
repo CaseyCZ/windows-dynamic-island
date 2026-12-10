@@ -9,17 +9,12 @@
   "plugins": [
     {
       "id": "caseycz-app-launcher",
-      "version": "1.0.4",
-      "sdk": "1.1",
+      "version": "1.0.5",
+      "sdk": "1.4",
       "author": "CaseyCZ",
       "permissions": [
-        "launch:ms-settings:",
-        "launch:ms-calculator:",
-        "launch:ms-clock:",
-        "launch:spotify:",
-        "launch:steam:",
-        "open-url",
-        "launch:msxbox:"
+        "apps:user-shortcuts",
+        "open-url"
       ],
       "name": {
         "en": "App Launcher",
@@ -34,8 +29,8 @@
         "zh-CN": "一键打开指定应用和网站。"
       },
       "icon": "caseycz-app-launcher.svg",
-      "package": "caseycz-app-launcher-1.0.4.zip",
-      "sha256": "9097a14a089a03922f3646f50af8e26205c83f442c0802b056163fad7a59f40d"
+      "package": "caseycz-app-launcher-1.0.5.zip",
+      "sha256": "a5bf3967ddb1939edf239d1d899c9b409ec39c2a102f2c3ba872af90053bb5fb"
     },
     {
       "id": "caseycz-countdown-events",
@@ -83,14 +78,12 @@
     },
     {
       "id": "caseycz-gaming-hub",
-      "version": "1.0.4",
-      "sdk": "1.1",
+      "version": "1.0.5",
+      "sdk": "1.4",
       "author": "CaseyCZ",
       "permissions": [
-        "launch:steam:",
-        "open-url",
-        "launch:msxbox:",
-        "launch:com.epicgames.launcher:"
+        "apps:user-shortcuts",
+        "open-url"
       ],
       "name": {
         "en": "Gaming Hub",
@@ -105,8 +98,8 @@
         "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
       },
       "icon": "caseycz-gaming-hub.svg",
-      "package": "caseycz-gaming-hub-1.0.4.zip",
-      "sha256": "16a09405aef8a22f236064a8cd067834462b7252bdab8222a375da691d31d4cf"
+      "package": "caseycz-gaming-hub-1.0.5.zip",
+      "sha256": "3e2e75042d2bfcf70e6057d230788eecde2255165627613bb09c75dc70e15516"
     },
     {
       "id": "caseycz-quick-calculator",

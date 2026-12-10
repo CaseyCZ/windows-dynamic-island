@@ -37,5 +37,15 @@
   "manual-check": "App check unavailable. Choose apps manually.",
   "launch-error": "App could not be opened. Check installation and permissions.",
   "web-steam": "Steam store",
-  "manual-shortcut": "Manual shortcut"
+  "manual-shortcut": "Manual shortcut",
+  "my-apps": "My applications",
+  "pick-exe": "Browse for EXE…",
+  "manage-exe": "Manage shortcuts",
+  "shortcut-empty": "No executable selected yet.",
+  "shortcut-error": "Shortcut could not be opened or saved. Check the file and permission.",
+  "shortcut-name": "Name",
+  "shortcut-save": "Save",
+  "shortcut-up": "Move up",
+  "shortcut-down": "Move down",
+  "shortcut-remove": "Remove"
 }

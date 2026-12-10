@@ -37,5 +37,15 @@
   "manual-check": "Kontrola aplikací není dostupná. Vyber aplikace ručně.",
   "launch-error": "Aplikaci nelze otevřít. Zkontroluj instalaci a oprávnění.",
   "web-steam": "Obchod Steam",
-  "manual-shortcut": "Ruční zástupce"
+  "manual-shortcut": "Ruční zástupce",
+  "my-apps": "Moje aplikace",
+  "pick-exe": "Procházet EXE…",
+  "manage-exe": "Spravovat zástupce",
+  "shortcut-empty": "Zatím není vybraný žádný EXE soubor.",
+  "shortcut-error": "Zástupce nelze otevřít nebo uložit. Zkontrolujte soubor a oprávnění.",
+  "shortcut-name": "Název",
+  "shortcut-save": "Uložit",
+  "shortcut-up": "Posunout nahoru",
+  "shortcut-down": "Posunout dolů",
+  "shortcut-remove": "Odstranit"
 }

@@ -17,3 +17,5 @@ input,textarea,select{max-width:100%}
 #web-choices label{display:flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:12px}#web-choices input{flex:none;min-width:0}h3{margin:9px 0 5px;font-size:14px}
 
 .app-choice{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:3px 4px}.app-choice input{flex:none}.app-choice small{font-size:10px}
+
+.exe-choice{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;padding:6px;background:#ffffff08;border-radius:8px}.exe-choice input{min-width:80px;flex:1}.exe-choice button{font-size:11px;padding:4px 7px}.exe-path{display:block;width:100%;overflow-wrap:anywhere;opacity:.65;font-size:10px}#pick-exe{margin:6px 0}
