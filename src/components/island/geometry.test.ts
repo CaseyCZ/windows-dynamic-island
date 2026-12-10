@@ -38,7 +38,9 @@ describe("activity clock", () => {
 });
 
 describe("music size", () => {
-	const music = { module: { id: "music" }, view: { compact: { width: 340 } } } as NonNullable<Parameters<typeof geometry>[4]>;
+	const music = { module: { id: "music" }, view: { compact: { width: 340 } } } as NonNullable<
+		Parameters<typeof geometry>[4]
+	>;
 	test("mini changes only compact music geometry", () => {
 		const mini = {
 			...look,

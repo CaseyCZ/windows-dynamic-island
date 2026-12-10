@@ -281,7 +281,11 @@ export const musicLayoutSettings = {
 	art: { key: "appearance.musicArtwork", label: "appearance.musicSize.art", default: 20 } as SettingDef<number>,
 	title: { key: "appearance.musicTitle", label: "appearance.musicSize.track", default: true } as SettingDef<boolean>,
 	artist: { key: "appearance.musicArtist", label: "appearance.musicSize.artist", default: true } as SettingDef<boolean>,
-	elapsed: { key: "appearance.musicElapsed", label: "appearance.musicSize.elapsed", default: true } as SettingDef<boolean>,
+	elapsed: {
+		key: "appearance.musicElapsed",
+		label: "appearance.musicSize.elapsed",
+		default: true,
+	} as SettingDef<boolean>,
 };
 
 export const appearanceSettings = {

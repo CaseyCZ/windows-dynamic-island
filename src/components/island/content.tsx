@@ -78,7 +78,9 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 			node: (
 				<div className={cn("flex h-full items-center justify-between", small ? "gap-1 px-2" : "pr-3 pl-2")}>
 					<div className={cn("flex min-w-0 items-center", small ? "gap-1" : "gap-2")}>{primary.view.compact.left}</div>
-					<div className={cn("flex min-w-0 items-center justify-end", small ? "gap-1" : "gap-2")}>{primary.view.compact.right}</div>
+					<div className={cn("flex min-w-0 items-center justify-end", small ? "gap-1" : "gap-2")}>
+						{primary.view.compact.right}
+					</div>
 				</div>
 			),
 		};

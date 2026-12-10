@@ -16,7 +16,9 @@ describe("activity clock replacement", () => {
 		expect(activityClockTimer([other, timer], "compact", { activityClock: true })).toBe(timer);
 	});
 	test("does not replace the clock while paused, disabled, or expanded", () => {
-		expect(activityClockTimer([{ ...timer, view: { ...timer.view, active: false } }], "compact", { activityClock: true })).toBeUndefined();
+		expect(
+			activityClockTimer([{ ...timer, view: { ...timer.view, active: false } }], "compact", { activityClock: true }),
+		).toBeUndefined();
 		expect(activityClockTimer([timer], "compact", { activityClock: false })).toBeUndefined();
 		expect(activityClockTimer([timer], "expanded", { activityClock: true })).toBeUndefined();
 		expect(activityClockTimer([other], "compact", { activityClock: true })).toBeUndefined();

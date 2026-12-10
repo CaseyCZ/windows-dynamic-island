@@ -221,7 +221,13 @@ function MusicSizeCard({ values }: { values: Record<string, unknown> }) {
 	const controls = [
 		{ def: musicLayoutSettings.width, value: layout.width, min: activityClock ? 280 : 190, max: 600, step: 2 },
 		{ def: musicLayoutSettings.height, value: layout.height, min: 28, max: 48, step: 2 },
-		{ def: musicLayoutSettings.font, value: layout.font, min: 10, max: Math.min(16, Math.floor((layout.height - 4) / 2)), step: 1 },
+		{
+			def: musicLayoutSettings.font,
+			value: layout.font,
+			min: 10,
+			max: Math.min(16, Math.floor((layout.height - 4) / 2)),
+			step: 1,
+		},
 		{ def: musicLayoutSettings.clock, value: layout.clock, min: 10, max: 16, step: 1 },
 		{ def: musicLayoutSettings.art, value: layout.art, min: 14, max: Math.min(32, layout.height - 8), step: 1 },
 	];
@@ -239,7 +245,9 @@ function MusicSizeCard({ values }: { values: Record<string, unknown> }) {
 					value={layout.size}
 					onChange={(value) => setSetting(musicLayoutSettings.size, value)}
 				/>
-				<Desc>{layout.width} × {layout.height} px · {t("appearance.musicSize.note")}</Desc>
+				<Desc>
+					{layout.width} × {layout.height} px · {t("appearance.musicSize.note")}
+				</Desc>
 			</Block>
 			{layout.size === "custom" && (
 				<>
