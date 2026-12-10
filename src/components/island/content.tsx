@@ -3,6 +3,7 @@ import type { Appearance } from "../../core/appearance";
 import { cn } from "../../core/cn";
 import { type IslandController, LAUNCHER } from "../../core/useIslandController";
 import { IdleClock } from "../IdleClock";
+import { activityClockTimer } from "./activityClock";
 import type { Variant } from "./geometry";
 import { Launcher } from "./Launcher";
 import { Tabs } from "./Tabs";
@@ -19,6 +20,8 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 		const small = primary.module.id === "music" && look.musicLayout?.size !== "standard" ? look.musicLayout : undefined;
 		if (look.activityClock) {
 			const position = look.clockPosition;
+			const timer = activityClockTimer(ctl.entries, mode, look);
+			const timerIsPrimary = timer?.module.id === primary.module.id;
 			const left = (
 				<div className={cn("flex min-w-0 items-center overflow-hidden", small ? "gap-1" : "gap-2")}>
 					{primary.view.compact.left}
@@ -26,12 +29,25 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 			);
 			const right = (
 				<div className={cn("flex min-w-0 items-center justify-end", small ? "gap-1" : "gap-2")}>
-					{primary.view.compact.right}
+					{!timerIsPrimary && primary.view.compact.right}
 				</div>
 			);
 			const clock = (
 				<div className={cn("shrink-0 whitespace-nowrap", small?.size === "custom" ? "w-19" : small ? "w-16" : "w-21")}>
-					<IdleClock fontSize={small?.clock} />
+					{timer ? (
+						<button
+							type="button"
+							className="grid w-full min-w-0 place-items-center overflow-hidden"
+							onClick={(event) => {
+								event.stopPropagation();
+								ctl.expand(timer.module.id);
+							}}
+						>
+							{timer.view.compact?.right}
+						</button>
+					) : (
+						<IdleClock fontSize={small?.clock} />
+					)}
 				</div>
 			);
 			return {
