@@ -956,6 +956,7 @@
       accept: "Instalar",
     },
     permission: {
+      userShortcuts: "Escolher e executar arquivos EXE selecionados por você",
       network: "Conectar a {host}",
       clipboardRead: "Ler a área de transferência",
       clipboardWrite: "Alterar a área de transferência",

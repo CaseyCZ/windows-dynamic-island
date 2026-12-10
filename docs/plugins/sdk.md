@@ -211,3 +211,7 @@ Their shapes follow the app's own (`src-tauri/src/providers/<id>/`). They're not
 ## Errors
 
 Every call returns a promise that rejects with an `Error` when the island refuses (missing permission, bad value) or the operation fails. The message says why.
+
+## User-selected executable shortcuts (SDK 1.4)
+
+With `apps:user-shortcuts`, a visible panel can call `island.apps.shortcuts("pick")` to let the user choose an EXE via the native Windows file dialog. The returned list contains `{id, name, path}`. Use `"list"`, `"rename"` with `{id,name}`, `"move"` with `{id,direction: -1 or 1}`, `"remove"` with `{id}`, or `"launch"` with `{id}`. The app stores paths separately from plugin storage and never accepts a path or arguments from plugin code. Uninstall deletes these grants. This permission lets the plugin launch previously selected files while its panel is visible; grant it only to trusted plugins. Files can change on disk through normal application updates.

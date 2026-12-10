@@ -1042,6 +1042,7 @@
       accept: "Install",
     },
     permission: {
+      userShortcuts: "Choose and launch executable files you explicitly select",
       // {host}: e.g. api.github.com
       network: "Connect to {host}",
       clipboardRead: "Read your clipboard",

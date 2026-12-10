@@ -1042,6 +1042,7 @@
       accept: "Nainstalovat",
     },
     permission: {
+      userShortcuts: "Vybírat a spouštět EXE soubory, které sami vyberete",
       // {host}: e.g. api.github.com
       network: "Připojit se k {host}",
       clipboardRead: "Číst obsah schránky",

@@ -77,21 +77,24 @@ pub async fn plugin_shortcuts(
         let plugins = app.state::<Plugins>();
         // Check before showing a native dialog, and again under the mutation lock.
         authorized(&plugins, &plugin)?;
+        let before = plugins.get(&plugin).ok_or("unknown plugin")?.info.installed_at;
         let picked = if op == "pick" {
             let _picker = PICKER.try_lock().map_err(|_| "a file picker is already open")?;
             let title = format!("Allow {plugin} to launch a selected executable");
-            let Some(path) = crate::dialog::pick_file(&title, "*.exe") else {
-                return Ok(read(&plugins.shortcuts_path(&plugin))?);
-            };
-            Some(executable(Path::new(&path))?)
+            crate::dialog::pick_file(&title, "*.exe")
+                .map(|path| executable(Path::new(&path)))
+                .transpose()?
         } else {
             None
         };
         let _busy = plugins.busy.lock().unwrap();
         authorized(&plugins, &plugin)?;
+        if plugins.get(&plugin).is_none_or(|p| p.info.installed_at != before) {
+            return Err("plugin changed while selecting; try again".into());
+        }
         let file = plugins.shortcuts_path(&plugin);
         let mut items = read(&file)?;
-        if op == "list" {
+        if op == "list" || (op == "pick" && picked.is_none()) {
             return Ok(items);
         }
         if let Some(path) = picked {
@@ -113,7 +116,7 @@ pub async fn plugin_shortcuts(
                 "rename" => rename(&mut items[index], name.as_deref().unwrap_or_default())?,
                 "remove" => { items.remove(index); }
                 "move" => {
-                    let step = direction.filter(|n| matches!(n, -1 | 1)).ok_or("invalid direction")?;
+                    let step = direction.filter(|n| matches!(*n, -1 | 1)).ok_or("invalid direction")?;
                     let target = index as i32 + step;
                     if target >= 0 && (target as usize) < items.len() {
                         items.swap(index, target as usize);

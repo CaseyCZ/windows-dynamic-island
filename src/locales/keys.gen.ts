@@ -645,6 +645,7 @@ export type MessageKey =
 	| "plugins.confirm.warning"
 	| "plugins.confirm.cancel"
 	| "plugins.confirm.accept"
+	| "plugins.permission.userShortcuts"
 	| "plugins.permission.network"
 	| "plugins.permission.clipboardRead"
 	| "plugins.permission.clipboardWrite"

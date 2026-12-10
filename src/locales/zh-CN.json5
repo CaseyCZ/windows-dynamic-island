@@ -1030,6 +1030,7 @@
       accept: "安装",
     },
     permission: {
+      userShortcuts: "选择并启动您明确选定的 EXE 文件",
       network: "连接到 {host}",
       clipboardRead: "读取剪贴板",
       clipboardWrite: "修改剪贴板",
