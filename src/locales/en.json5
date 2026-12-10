@@ -593,6 +593,16 @@
       moderate: "Moderate",
       strong: "Strong",
     },
+    activityClock: {
+      label: "Clock during activities",
+      desc: "Keep the current time visible in the compact island, including during music playback.",
+    },
+    clockPosition: {
+      label: "Clock position",
+      left: "Left",
+      center: "Center",
+      right: "Right",
+    },
     idleClock: {
       label: "Clock at rest",
       desc: "Shows the time in the island when nothing else is going on.",
