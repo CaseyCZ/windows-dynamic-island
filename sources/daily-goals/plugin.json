@@ -1,0 +1,31 @@
+{
+  "id": "caseycz-daily-goals",
+  "version": "1.0.2",
+  "sdk": "1.0",
+  "name": "meta.name",
+  "description": "meta.description",
+  "author": "CaseyCZ",
+  "icon": "icon.svg",
+  "modules": [
+    {
+      "id": "main",
+      "title": "meta.name",
+      "panel": "panel.html",
+      "size": {
+        "width": 560,
+        "height": 350
+      }
+    }
+  ],
+  "permissions": [],
+  "background": "background.js",
+  "persistent": false,
+  "settings": [
+    {
+      "key": "bubble",
+      "type": "boolean",
+      "label": "bubble",
+      "default": false
+    }
+  ]
+}

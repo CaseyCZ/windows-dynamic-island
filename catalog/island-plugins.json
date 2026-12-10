@@ -61,7 +61,7 @@
     },
     {
       "id": "caseycz-daily-goals",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [],
@@ -78,8 +78,8 @@
         "zh-CN": "跟踪每日习惯，并按本地日期自动重置。"
       },
       "icon": "caseycz-daily-goals.svg",
-      "package": "caseycz-daily-goals-1.0.1.zip",
-      "sha256": "94d80f9de18768658de5d68bbd0bff4a5771f27eb9cf69c0830e417f6a3b43d9"
+      "package": "caseycz-daily-goals-1.0.2.zip",
+      "sha256": "1bc2bd73fec62df79e0869e99c86a8166d9866fc5ef07f70e15d7dfa4cf388b6"
     },
     {
       "id": "caseycz-gaming-hub",
