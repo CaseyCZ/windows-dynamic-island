@@ -4,6 +4,7 @@
  */
 
 import type { MessageKey } from "./i18n";
+import { type MusicLayout, musicLayout } from "./musicLayout";
 import {
 	appearanceSettings,
 	type ClockPosition,
@@ -62,6 +63,7 @@ export interface Appearance {
 	idleClock: boolean;
 	activityClock: boolean;
 	clockPosition: ClockPosition;
+	musicLayout: MusicLayout;
 }
 
 export function borderColors(border: string, custom: string[]): string[] {
@@ -84,6 +86,7 @@ export function useAppearance(): Appearance {
 		idleClock: readSetting(s, appearanceSettings.idleClock),
 		activityClock: readSetting(s, appearanceSettings.activityClock) === true,
 		clockPosition: clockPosition(readSetting(s, appearanceSettings.clockPosition)),
+		musicLayout: musicLayout(s),
 	};
 }
 
