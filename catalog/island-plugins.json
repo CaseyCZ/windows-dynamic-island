@@ -9,7 +9,7 @@
   "plugins": [
     {
       "id": "caseycz-app-launcher",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -18,7 +18,8 @@
         "launch:ms-clock:",
         "launch:spotify:",
         "launch:steam:",
-        "open-url"
+        "open-url",
+        "launch:msxbox:"
       ],
       "name": {
         "en": "App Launcher",
@@ -33,8 +34,8 @@
         "zh-CN": "一键打开指定应用和网站。"
       },
       "icon": "caseycz-app-launcher.svg",
-      "package": "caseycz-app-launcher-1.0.1.zip",
-      "sha256": "dccc6aadc0a37d3c252f73d6fe295ef5becdb7dce4fb13308c07d75729513afa"
+      "package": "caseycz-app-launcher-1.0.2.zip",
+      "sha256": "b7a21d305457cfe4261e680b8c378fcdb6e513e572b384dc9da65528f8ae511d"
     },
     {
       "id": "caseycz-countdown-events",
@@ -82,12 +83,14 @@
     },
     {
       "id": "caseycz-gaming-hub",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
         "launch:steam:",
-        "open-url"
+        "open-url",
+        "launch:msxbox:",
+        "launch:com.epicgames.launcher:"
       ],
       "name": {
         "en": "Gaming Hub",
@@ -102,8 +105,8 @@
         "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
       },
       "icon": "caseycz-gaming-hub.svg",
-      "package": "caseycz-gaming-hub-1.0.1.zip",
-      "sha256": "b0bf4d4a868ebbdc0f49a7fa8f3953888ce43153ae611e54f6855e0fa04e99b6"
+      "package": "caseycz-gaming-hub-1.0.2.zip",
+      "sha256": "3fadbdf182d45010d581cf01cb97bed6980c6d151352d96d08fedef2e5046c38"
     },
     {
       "id": "caseycz-quick-calculator",
@@ -251,10 +254,12 @@
     },
     {
       "id": "caseycz-work-hours",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
-      "permissions": [],
+      "permissions": [
+        "clipboard:write"
+      ],
       "name": {
         "en": "Work Hours",
         "cs": "Pracovní doba",
@@ -268,8 +273,8 @@
         "zh-CN": "记录工作时间、休息和已完成的班次。"
       },
       "icon": "caseycz-work-hours.svg",
-      "package": "caseycz-work-hours-1.0.0.zip",
-      "sha256": "7e42f0004f42ab12b846991c0c9213ad0c5d135d2c107d50f7234d90c8c49a28"
+      "package": "caseycz-work-hours-1.0.1.zip",
+      "sha256": "be47b987e07aa803fc540045cc623b19a267e3b694166d64d41e9835d57246d5"
     },
     {
       "id": "caseycz-world-clock",
