@@ -1,0 +1,20 @@
+{
+  "name": "Úkoly a poznámky",
+  "description": "Místní úkoly a poznámky s odkazem na Rychlé poznámky Windows.",
+  "task": "Nový úkol",
+  "due": "Termín (volitelný)",
+  "add": "Přidat",
+  "notes": "Poznámky",
+  "save": "Uložit poznámky",
+  "delete": "Odstranit",
+  "empty": "Zatím žádné úkoly",
+  "bubble": "Zobrazovat počet nedokončených úkolů",
+  "reminders": "Zobrazovat připomínky termínů",
+  "due-now": "Úkol má termín",
+  "saved": "Uloženo",
+  "error": "Změny se nepodařilo uložit",
+  "complete": "Dokončit úkol",
+  "limit": "Nejvýše 100 úkolů.",
+  "sticky-open": "Otevřít Rychlé poznámky",
+  "sticky-error": "Rychlé poznámky Windows se nepodařilo otevřít. Zkontrolujte instalaci a oprávnění."
+}

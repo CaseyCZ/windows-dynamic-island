@@ -1,0 +1,38 @@
+{
+  "id": "caseycz-tasks-notes",
+  "version": "1.0.3",
+  "sdk": "1.3",
+  "name": "name",
+  "description": "description",
+  "author": "CaseyCZ",
+  "icon": "icon.svg",
+  "modules": [
+    {
+      "id": "main",
+      "title": "name",
+      "panel": "panel.html",
+      "size": {
+        "width": 560,
+        "height": 470
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "bubble",
+      "type": "boolean",
+      "label": "bubble",
+      "default": true
+    },
+    {
+      "key": "reminders",
+      "type": "boolean",
+      "label": "reminders",
+      "default": true
+    }
+  ],
+  "permissions": [
+    "launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"
+  ],
+  "background": "background.js"
+}

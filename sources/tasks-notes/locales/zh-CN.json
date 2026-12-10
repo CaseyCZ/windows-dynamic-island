@@ -1,0 +1,20 @@
+{
+  "name": "任务和笔记",
+  "description": "本地任务和笔记，附有 Windows 便笺快捷入口。",
+  "task": "新任务",
+  "due": "到期时间（可选）",
+  "add": "添加",
+  "notes": "笔记",
+  "save": "保存笔记",
+  "delete": "删除",
+  "empty": "暂无任务",
+  "bubble": "显示未完成任务数量",
+  "reminders": "显示到期提醒",
+  "due-now": "任务到期",
+  "saved": "已保存",
+  "error": "无法保存更改",
+  "complete": "完成任务",
+  "limit": "最多100项任务。",
+  "sticky-open": "打开便笺",
+  "sticky-error": "无法打开 Windows 便笺。请检查应用安装和权限。"
+}

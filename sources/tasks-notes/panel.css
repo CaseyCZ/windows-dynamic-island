@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;padding:10px 12px;color:var(--island-text,#eee);font:13px system-ui,sans-serif}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.muted{color:var(--island-text-dim,#aaa);font-size:12px}.card{background:var(--island-card,#25252a);border-radius:10px;padding:10px;margin:7px 0}button,input{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff25;border-radius:8px;padding:7px 10px}button{cursor:pointer}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:2px solid #68b7ff}input{min-width:0;flex:1}button:hover{background:#ffffff25}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}.big{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums}.ok{color:#69d6a1}.bad{color:#ff8585}.days{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}.days div{padding:5px;background:#ffffff0b;border-radius:6px}#status{min-height:17px}
+
+label{display:block;font-size:12px;margin:6px 0 3px;color:var(--island-text-dim,#bbb)}textarea,select{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff25;border-radius:8px;padding:7px;max-width:100%}textarea{width:100%;resize:vertical;min-height:55px}select option{background:#24242a;color:#eee}.clockgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.clockgrid .card{margin:0}.clockgrid .big{font-size:21px}.clockgrid small{display:block}.tasklist{max-height:120px;overflow:auto}.task{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #ffffff14}.task input{flex:none}.task span{flex:1;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;opacity:.6}.task button{padding:3px 7px}.timer{text-align:center}.timer .big{font-size:37px}.timer .row{justify-content:center}.timer input{max-width:85px}.status{min-height:15px}.active{border-color:#68b7ff}
+/* The frame is smaller than the outer island. Scroll the document, not nested lists. */
+html{height:100%;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#7778 transparent}
+body{height:auto!important;min-height:100%;overflow:visible!important;max-width:100%;padding-bottom:12px!important}
+.items,.tasklist{max-height:none!important;overflow:visible!important}
+[hidden]{display:none!important}
+button{max-width:100%;white-space:normal}
+input,textarea,select{max-width:100%}
+#status:empty{display:none!important}
+
+.notes-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.notes-header h2{margin:0}.notes-header button{font-size:12px;padding:5px 8px}#sticky-status{color:#ff8585}

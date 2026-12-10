@@ -159,33 +159,9 @@
       "sha256": "b1e4fd273e6faeafe2a9334cf6549c9cc9a6f175f9825c4b79bf66689fd939f6"
     },
     {
-      "id": "caseycz-sticky-notes",
-      "version": "1.0.1",
-      "sdk": "1.3",
-      "name": {
-        "en": "Sticky Notes",
-        "cs": "Rychlé poznámky",
-        "pt-BR": "Notas Autoadesivas",
-        "zh-CN": "便笺"
-      },
-      "description": {
-        "en": "Open the installed Windows Sticky Notes app.",
-        "cs": "Otevře nainstalovanou aplikaci Rychlé poznámky ve Windows.",
-        "pt-BR": "Abra o aplicativo Notas Autoadesivas instalado no Windows.",
-        "zh-CN": "打开 Windows 上已安装的便笺应用。"
-      },
-      "author": "CaseyCZ",
-      "icon": "caseycz-sticky-notes.svg",
-      "permissions": [
-        "launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"
-      ],
-      "package": "caseycz-sticky-notes-1.0.1.zip",
-      "sha256": "c297bd7e0d1d620367ee0fb2d51788c65ba48c225cb4e597e53a823f83e8f67a"
-    },
-    {
       "id": "caseycz-tasks-notes",
-      "version": "1.0.2",
-      "sdk": "1.0",
+      "version": "1.0.3",
+      "sdk": "1.3",
       "name": {
         "en": "Tasks & Notes",
         "cs": "Úkoly a poznámky",
@@ -193,16 +169,18 @@
         "zh-CN": "任务和笔记"
       },
       "description": {
-        "en": "Local checklist, notes and optional due-time reminders.",
-        "cs": "Místní seznam úkolů, poznámky a volitelné připomínky termínu.",
-        "pt-BR": "Lista local, notas e lembretes opcionais.",
-        "zh-CN": "本地待办清单、笔记及可选到期提醒。"
+        "en": "Local tasks and notes, with a shortcut to Windows Sticky Notes.",
+        "cs": "Místní úkoly a poznámky s odkazem na Rychlé poznámky Windows.",
+        "pt-BR": "Tarefas e notas locais com atalho para as Notas Autoadesivas do Windows.",
+        "zh-CN": "本地任务和笔记，附有 Windows 便笺快捷入口。"
       },
       "author": "CaseyCZ",
       "icon": "caseycz-tasks-notes.svg",
-      "permissions": [],
-      "package": "caseycz-tasks-notes-1.0.2.zip",
-      "sha256": "ec63a92a398319aabce33e128eaa3beaada57f4e03ceb93ae40282c0ff60cd87"
+      "permissions": [
+        "launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"
+      ],
+      "package": "caseycz-tasks-notes-1.0.3.zip",
+      "sha256": "17acf09e1ebe62ba39c60b6bd6998136ce9007eb471141ef1b5d2fbc04c4051b"
     },
     {
       "id": "caseycz-text-tools",

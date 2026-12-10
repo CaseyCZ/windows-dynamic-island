@@ -1,0 +1,20 @@
+{
+  "name": "Tarefas e notas",
+  "description": "Tarefas e notas locais com atalho para as Notas Autoadesivas do Windows.",
+  "task": "Nova tarefa",
+  "due": "Prazo (opcional)",
+  "add": "Adicionar",
+  "notes": "Notas",
+  "save": "Salvar notas",
+  "delete": "Excluir",
+  "empty": "Nenhuma tarefa ainda",
+  "bubble": "Mostrar número de tarefas pendentes",
+  "reminders": "Mostrar lembretes de prazo",
+  "due-now": "Tarefa vencida",
+  "saved": "Salvo",
+  "error": "Não foi possível salvar",
+  "complete": "Concluir tarefa",
+  "limit": "Máximo de 100 tarefas.",
+  "sticky-open": "Abrir Notas Autoadesivas",
+  "sticky-error": "Não foi possível abrir as Notas Autoadesivas do Windows. Verifique a instalação e a permissão."
+}

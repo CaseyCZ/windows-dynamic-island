@@ -1,0 +1,20 @@
+{
+  "name": "Tasks & Notes",
+  "description": "Local tasks and notes, with a shortcut to Windows Sticky Notes.",
+  "task": "New task",
+  "due": "Due time (optional)",
+  "add": "Add",
+  "notes": "Notes",
+  "save": "Save notes",
+  "delete": "Delete",
+  "empty": "No tasks yet",
+  "bubble": "Show pending task count",
+  "reminders": "Show due-time reminders",
+  "due-now": "Task due",
+  "saved": "Saved",
+  "error": "Could not save changes",
+  "complete": "Complete task",
+  "limit": "Maximum 100 tasks.",
+  "sticky-open": "Open Sticky Notes",
+  "sticky-error": "Could not open Windows Sticky Notes. Check that the app is installed and the permission is granted."
+}
