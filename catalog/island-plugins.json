@@ -226,7 +226,7 @@
     },
     {
       "id": "caseycz-weather",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -246,8 +246,8 @@
         "zh-CN": "来自 Open-Meteo 的当前天气和四天预报。"
       },
       "icon": "caseycz-weather.svg",
-      "package": "caseycz-weather-1.0.1.zip",
-      "sha256": "0cba6e378228a6c3f25d0f439eff4a0a1f903c62eb60bc53d614d05171dc5c7d"
+      "package": "caseycz-weather-1.0.2.zip",
+      "sha256": "37e127daffadad7fc7cc6dcdca5a49f863276e8287dfa12be2dda515d3639400"
     },
     {
       "id": "caseycz-work-hours",
