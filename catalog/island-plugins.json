@@ -39,7 +39,7 @@
     },
     {
       "id": "caseycz-countdown-events",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [],
@@ -56,12 +56,12 @@
         "zh-CN": "跟踪即将到来的日期和剩余天数。"
       },
       "icon": "caseycz-countdown-events.svg",
-      "package": "caseycz-countdown-events-1.0.1.zip",
-      "sha256": "1d23ff5d0233f952f562fe48663436487d05a0fda2715a240a4418eacde21e9c"
+      "package": "caseycz-countdown-events-1.0.2.zip",
+      "sha256": "9c463754609e66083fdf7961505e3573e77283607f5d565299dbd2a979ceb296"
     },
     {
       "id": "caseycz-daily-goals",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [],
@@ -78,8 +78,8 @@
         "zh-CN": "跟踪每日习惯，并按本地日期自动重置。"
       },
       "icon": "caseycz-daily-goals.svg",
-      "package": "caseycz-daily-goals-1.0.2.zip",
-      "sha256": "1bc2bd73fec62df79e0869e99c86a8166d9866fc5ef07f70e15d7dfa4cf388b6"
+      "package": "caseycz-daily-goals-1.0.3.zip",
+      "sha256": "6c6ac0421753b89f4211efbb5eba01092c68ff8505c747de3b65c069e5971c88"
     },
     {
       "id": "caseycz-gaming-hub",
@@ -110,7 +110,7 @@
     },
     {
       "id": "caseycz-quick-calculator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -129,12 +129,12 @@
         "zh-CN": "安全计算算术表达式，不执行代码。"
       },
       "icon": "caseycz-quick-calculator.svg",
-      "package": "caseycz-quick-calculator-1.0.1.zip",
-      "sha256": "00c48eafcef9382ef21e751067358384152a021847ff88e478fd664ffc795176"
+      "package": "caseycz-quick-calculator-1.0.2.zip",
+      "sha256": "b0b7a46a2ef479d2e7dc6f9c2a29ba31fba9133891762a7aeb07210f1cba8e26"
     },
     {
       "id": "caseycz-server-monitor",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -155,8 +155,8 @@
         "zh-CN": "检查已批准主机上的公开 HTTPS 端点。"
       },
       "icon": "caseycz-server-monitor.svg",
-      "package": "caseycz-server-monitor-1.0.0.zip",
-      "sha256": "6924733de368446c3f142f0f4339e514a5594ca09e16b32adaf37d151d261508"
+      "package": "caseycz-server-monitor-1.0.1.zip",
+      "sha256": "b1e4fd273e6faeafe2a9334cf6549c9cc9a6f175f9825c4b79bf66689fd939f6"
     },
     {
       "id": "caseycz-sticky-notes",
@@ -184,7 +184,7 @@
     },
     {
       "id": "caseycz-tasks-notes",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "name": {
         "en": "Tasks & Notes",
@@ -201,8 +201,8 @@
       "author": "CaseyCZ",
       "icon": "caseycz-tasks-notes.svg",
       "permissions": [],
-      "package": "caseycz-tasks-notes-1.0.1.zip",
-      "sha256": "e53f8ed4194b92ed55a9351b1144347199cd10f0a3f1c662cca540dfeb993a44"
+      "package": "caseycz-tasks-notes-1.0.2.zip",
+      "sha256": "ec63a92a398319aabce33e128eaa3beaada57f4e03ceb93ae40282c0ff60cd87"
     },
     {
       "id": "caseycz-text-tools",

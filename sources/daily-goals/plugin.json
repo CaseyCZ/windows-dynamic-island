@@ -1,6 +1,6 @@
 {
   "id": "caseycz-daily-goals",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "sdk": "1.0",
   "name": "meta.name",
   "description": "meta.description",
@@ -13,7 +13,7 @@
       "panel": "panel.html",
       "size": {
         "width": 560,
-        "height": 350
+        "height": 410
       }
     }
   ],
