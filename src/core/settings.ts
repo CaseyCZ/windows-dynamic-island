@@ -266,6 +266,24 @@ export const ISLAND_HIDDEN_KEY = "island.hidden";
 export type IslandStyle = "dynamic" | "windows";
 export type ClockPosition = "left" | "center" | "right";
 
+export type MusicSize = "mini" | "compact" | "standard" | "custom";
+
+export const musicLayoutSettings = {
+	size: {
+		key: "appearance.musicSize",
+		label: "appearance.musicSize.label",
+		default: "standard",
+	} as SettingDef<MusicSize>,
+	width: { key: "appearance.musicWidth", label: "appearance.musicSize.width", default: 310 } as SettingDef<number>,
+	height: { key: "appearance.musicHeight", label: "appearance.musicSize.height", default: 32 } as SettingDef<number>,
+	font: { key: "appearance.musicFont", label: "appearance.musicSize.font", default: 12 } as SettingDef<number>,
+	clock: { key: "appearance.musicClockFont", label: "appearance.musicSize.clock", default: 13 } as SettingDef<number>,
+	art: { key: "appearance.musicArtwork", label: "appearance.musicSize.art", default: 20 } as SettingDef<number>,
+	title: { key: "appearance.musicTitle", label: "appearance.musicSize.track", default: true } as SettingDef<boolean>,
+	artist: { key: "appearance.musicArtist", label: "appearance.musicSize.artist", default: true } as SettingDef<boolean>,
+	elapsed: { key: "appearance.musicElapsed", label: "appearance.musicSize.elapsed", default: true } as SettingDef<boolean>,
+};
+
 export const appearanceSettings = {
 	style: {
 		key: "appearance.style",
