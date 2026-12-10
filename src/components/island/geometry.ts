@@ -129,7 +129,8 @@ export function geometry(
 			return look.style === "windows" && !look.idleClock ? WINDOWS_BARE_IDLE : v.idle;
 		case "compact": {
 			const width = primary?.view.compact?.width ?? v.compact.width;
-			const extra = look.activityClock && primary?.view.compact ? (look.clockPosition === "center" ? 180 : 108) : 0;
+			// Keep the shell width stable when moving the clock between slots.
+			const extra = look.activityClock && primary?.view.compact ? 108 : 0;
 			return { ...v.compact, width: width + extra };
 		}
 		case "peek":
