@@ -16,6 +16,27 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 	const windows = look.style === "windows";
 
 	if (mode === "compact" && primary?.view.compact) {
+		if (look.activityClock) {
+			const position = look.clockPosition;
+			const left = <div className="flex min-w-0 items-center gap-2 overflow-hidden">{primary.view.compact.left}</div>;
+			const right = <div className="flex min-w-0 items-center justify-end gap-2 overflow-hidden">{primary.view.compact.right}</div>;
+			const clock = <div className="w-21 shrink-0 whitespace-nowrap"><IdleClock /></div>;
+			return {
+				key: `compact:${primary.module.id}`,
+				node: (
+					<div className={cn("grid h-full items-center gap-2 px-3",
+						position === "left" ? "grid-cols-[auto_minmax(0,1fr)_auto]" :
+						position === "right" ? "grid-cols-[minmax(0,1fr)_auto_auto]" :
+						"grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]")}>
+						{position === "left" && clock}
+						{left}
+						{position === "center" && clock}
+						{right}
+						{position === "right" && clock}
+					</div>
+				),
+			};
+		}
 		return {
 			key: `compact:${primary.module.id}`,
 			node: (
