@@ -15,12 +15,15 @@ import {
 } from "../../core/appearance";
 import { cn } from "../../core/cn";
 import { useT } from "../../core/i18n";
+import { musicLayout } from "../../core/musicLayout";
 import {
 	appearanceSettings,
 	type ClockPosition,
 	GLASS_LEVELS,
 	ISLAND_HIDDEN_KEY,
 	type IslandStyle,
+	type MusicSize,
+	musicLayoutSettings,
 	placementSettings,
 	readSetting,
 	setSetting,
@@ -199,12 +202,69 @@ export function AppearancePage({ values }: { values: Record<string, unknown> }) 
 				</Row>
 			</Card>
 
+			<MusicSizeCard values={values} />
+
 			<Card>
 				<Row as="label" label={t("appearance.hide.label")} desc={t("appearance.hide.desc")}>
 					<Toggle checked={hidden} onChange={(v) => setSetting(ISLAND_HIDDEN_KEY, v)} />
 				</Row>
 			</Card>
 		</>
+	);
+}
+
+/** Only affects the collapsed music player, never the expanded panel. */
+function MusicSizeCard({ values }: { values: Record<string, unknown> }) {
+	const t = useT();
+	const layout = musicLayout(values);
+	const activityClock = readSetting(values, appearanceSettings.activityClock);
+	const controls = [
+		{ def: musicLayoutSettings.width, value: layout.width, min: activityClock ? 280 : 190, max: 600, step: 2 },
+		{ def: musicLayoutSettings.height, value: layout.height, min: 28, max: 48, step: 2 },
+		{ def: musicLayoutSettings.font, value: layout.font, min: 10, max: Math.min(16, Math.floor((layout.height - 4) / 2)), step: 1 },
+		{ def: musicLayoutSettings.clock, value: layout.clock, min: 10, max: 16, step: 1 },
+		{ def: musicLayoutSettings.art, value: layout.art, min: 14, max: Math.min(32, layout.height - 8), step: 1 },
+	];
+	return (
+		<Card>
+			<Block>
+				<Row label={t("appearance.musicSize.label")} desc={t("appearance.musicSize.desc")} />
+				<Segmented<MusicSize>
+					options={[
+						{ value: "mini", label: t("appearance.musicSize.mini") },
+						{ value: "compact", label: t("appearance.musicSize.compact") },
+						{ value: "standard", label: t("appearance.musicSize.standard") },
+						{ value: "custom", label: t("appearance.musicSize.custom") },
+					]}
+					value={layout.size}
+					onChange={(value) => setSetting(musicLayoutSettings.size, value)}
+				/>
+				<Desc>{layout.width} × {layout.height} px · {t("appearance.musicSize.note")}</Desc>
+			</Block>
+			{layout.size === "custom" && (
+				<>
+					{controls.map(({ def, value, min, max, step }) => (
+						<Row key={def.key} label={t(def.label)}>
+							<div className="flex items-center gap-2">
+								<input
+									type="range"
+									aria-label={t(def.label)}
+									min={min}
+									max={max}
+									step={step}
+									value={value}
+									onChange={(event) => setSetting(def, event.currentTarget.valueAsNumber)}
+								/>
+								<span className="w-12 text-right text-[12px] tabular-nums">{value} px</span>
+							</div>
+						</Row>
+					))}
+					<ToggleRow def={musicLayoutSettings.title} value={layout.title} />
+					<ToggleRow def={musicLayoutSettings.artist} value={layout.artist} />
+					<ToggleRow def={musicLayoutSettings.elapsed} value={layout.elapsed} />
+				</>
+			)}
+		</Card>
 	);
 }
 
