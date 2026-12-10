@@ -5,6 +5,7 @@ import { Segmented } from "../../components/ui/form";
 import {
 	BORDER_PRESETS,
 	borderColors,
+	clockPosition,
 	effectiveStyle,
 	glassLevel,
 	PALETTE,
@@ -18,6 +19,7 @@ import {
 	appearanceSettings,
 	GLASS_LEVELS,
 	ISLAND_HIDDEN_KEY,
+	type ClockPosition,
 	type IslandStyle,
 	placementSettings,
 	readSetting,
@@ -50,6 +52,7 @@ export function AppearancePage({ values }: { values: Record<string, unknown> }) 
 	const rim = borderColors(border, custom);
 	const windows = style === "windows";
 	const hidden = values[ISLAND_HIDDEN_KEY] === true;
+	const activityClock = readSetting(values, appearanceSettings.activityClock) === true;
 
 	return (
 		<>
@@ -179,6 +182,22 @@ export function AppearancePage({ values }: { values: Record<string, unknown> }) 
 					/>
 				</Row>
 			</motion.section>
+
+			<Card>
+				<ToggleRow def={appearanceSettings.activityClock} value={activityClock} />
+				<Row label={t("appearance.clockPosition.label")} disabled={!activityClock}>
+					<Segmented<ClockPosition>
+						options={[
+							{ value: "left", label: t("appearance.clockPosition.left") },
+							{ value: "center", label: t("appearance.clockPosition.center") },
+							{ value: "right", label: t("appearance.clockPosition.right") },
+						]}
+						value={clockPosition(readSetting(values, appearanceSettings.clockPosition))}
+						disabled={!activityClock}
+						onChange={(value) => setSetting(appearanceSettings.clockPosition, value)}
+					/>
+				</Row>
+			</Card>
 
 			<Card>
 				<Row as="label" label={t("appearance.hide.label")} desc={t("appearance.hide.desc")}>
