@@ -159,6 +159,30 @@
       "sha256": "6924733de368446c3f142f0f4339e514a5594ca09e16b32adaf37d151d261508"
     },
     {
+      "id": "caseycz-sticky-notes",
+      "version": "1.0.0",
+      "sdk": "1.3",
+      "name": {
+        "en": "Sticky Notes",
+        "cs": "Rychlé poznámky",
+        "pt-BR": "Notas Autoadesivas",
+        "zh-CN": "便笺"
+      },
+      "description": {
+        "en": "Open the installed Windows Sticky Notes app.",
+        "cs": "Otevře nainstalovanou aplikaci Rychlé poznámky ve Windows.",
+        "pt-BR": "Abra o aplicativo Notas Autoadesivas instalado no Windows.",
+        "zh-CN": "打开 Windows 上已安装的便笺应用。"
+      },
+      "author": "CaseyCZ",
+      "icon": "caseycz-sticky-notes.svg",
+      "permissions": [
+        "launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"
+      ],
+      "package": "caseycz-sticky-notes-1.0.0.zip",
+      "sha256": "592349baf5fe6c5c40653e332192744b5196135f15211815a77333cfab311de3"
+    },
+    {
       "id": "caseycz-tasks-notes",
       "version": "1.0.1",
       "sdk": "1.0",
