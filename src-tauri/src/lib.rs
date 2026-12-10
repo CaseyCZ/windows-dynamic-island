@@ -166,6 +166,7 @@ pub fn run() {
             plugins::api::plugin_open_url,
             plugins::api::plugin_can_read_provider,
             plugins::api::plugin_launch_app,
+            plugins::shortcuts::plugin_shortcuts,
             plugins::api::plugin_app_running,
             plugins::api::plugin_app_available,
             plugins::api::plugin_media_control,

@@ -15,6 +15,7 @@ import { Toggle } from "../../components/Toggle";
 export function permissionLabel(permission: string, t: Translate): string {
 	if (permission === "clipboard:read") return t("plugins.permission.clipboardRead");
 	if (permission === "clipboard:write") return t("plugins.permission.clipboardWrite");
+	if (permission === "apps:user-shortcuts") return t("plugins.permission.userShortcuts");
 	if (permission === "open-url") return t("plugins.permission.openUrl");
 	if (permission === "media:control") return t("plugins.permission.mediaControl");
 	if (permission.startsWith("launch:")) {

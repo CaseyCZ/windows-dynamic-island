@@ -10,7 +10,7 @@
  * Types: `@windows-island/plugin-sdk` (packages/plugin-sdk/index.d.ts).
  */
 (() => {
-	const SDK = "1.3";
+	const SDK = "1.4";
 	const PROTOCOL = 1;
 
 	if (window.parent === window) {
@@ -267,6 +267,13 @@
 
 		/** Exes and URI schemes the plugin may start (`launch:<target>`, SDK 1.1). */
 		apps: Object.freeze({
+			shortcuts: (op, options) =>
+				call("apps.shortcuts", {
+					op: String(op),
+					id: options?.id,
+					name: options?.name,
+					direction: options?.direction,
+				}),
 			launch: (target, options) =>
 				call("apps.launch", {
 					target: String(target),

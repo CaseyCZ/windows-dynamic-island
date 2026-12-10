@@ -115,7 +115,8 @@
 							"open-url",
 							"provider:music",
 							"provider:monitor",
-							"media:control"
+							"media:control",
+							"apps:user-shortcuts"
 						]
 					},
 					{ "type": "string", "pattern": "^network:(\\*\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+(:\\d+)?$" },

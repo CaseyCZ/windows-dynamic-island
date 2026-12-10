@@ -37,6 +37,8 @@ pub enum Permission {
     Launch(String),
     /// Play, pause and skip in media sessions.
     MediaControl,
+    /// Choose and launch executables through the host's native dialog.
+    UserShortcuts,
 }
 
 impl Permission {
@@ -47,6 +49,7 @@ impl Permission {
             "clipboard:write" => Self::ClipboardWrite,
             "open-url" => Self::OpenUrl,
             "media:control" => Self::MediaControl,
+            "apps:user-shortcuts" => Self::UserShortcuts,
             _ => {
                 let (kind, value) = text.split_once(':').ok_or_else(bad)?;
                 match kind {

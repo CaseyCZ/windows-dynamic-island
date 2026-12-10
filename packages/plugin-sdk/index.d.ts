@@ -84,7 +84,7 @@ export interface AlarmInfo {
 export type MediaAction = "play" | "pause" | "toggle" | "next" | "previous";
 
 export interface IslandSDK {
-	/** SDK version the runtime implements (`"1.3"`). */
+	/** SDK version the runtime implements (`"1.4"`). */
 	readonly sdk: string;
 	/** Resolves once the island has answered; calls made before are queued. */
 	readonly ready: Promise<IslandSDK>;
@@ -169,6 +169,11 @@ export interface IslandSDK {
 	 * SDK 1.3 also supports the exact `app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App` target.
 	 */
 	readonly apps: {
+		/** SDK 1.4: native picker, stored user-selected executable shortcuts. No arbitrary paths or arguments. */
+		shortcuts(
+			op: "list" | "pick" | "rename" | "remove" | "move" | "launch",
+			options?: { id?: string; name?: string; direction?: -1 | 1 },
+		): Promise<{ id: string; name: string; path: string }[]>;
 		/**
 		 * Starts it; an exe that already runs isn't started again. Resolves
 		 * `true` when it was started. `args` go to an exe (not a scheme);

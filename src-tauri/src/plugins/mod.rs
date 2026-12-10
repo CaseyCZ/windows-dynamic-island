@@ -17,6 +17,7 @@ mod package;
 pub mod permissions;
 pub mod protocol;
 mod registry;
+pub mod shortcuts;
 mod source;
 
 use std::collections::HashMap;
@@ -68,6 +69,10 @@ impl Plugins {
 
     pub fn data_path(&self, id: &str) -> PathBuf {
         self.root.join("data").join(format!("{id}.json"))
+    }
+
+    pub fn shortcuts_path(&self, id: &str) -> PathBuf {
+        self.root.join("shortcuts").join(format!("{id}.json"))
     }
 
     fn save(&self, registry: &Registry) -> Result<(), String> {
@@ -494,6 +499,7 @@ pub async fn plugin_uninstall(app: AppHandle, id: String) -> Result<(), String> 
             let _ = std::fs::remove_dir_all(plugins.installed_dir().join(&id));
         }
         let _ = std::fs::remove_file(plugins.data_path(&id));
+        let _ = std::fs::remove_file(plugins.shortcuts_path(&id));
         plugins.refresh();
         Ok(())
     })

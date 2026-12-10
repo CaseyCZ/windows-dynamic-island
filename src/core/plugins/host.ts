@@ -21,7 +21,7 @@ import { pluginModuleId, pluginSettingKey } from "./store";
 import type { PluginInfo, PluginSettingDef, PluginView, Segment } from "./types";
 
 const PROTOCOL = 1;
-const SDK = "1.3";
+const SDK = "1.4";
 
 export type FrameContext = "background" | "panel";
 
@@ -500,6 +500,17 @@ async function handle(frame: Frame, method: string, p: Params): Promise<unknown>
 		case "openUrl":
 			need(frame, "open-url");
 			return command("plugin_open_url", { plugin, url: String(p.url ?? "") });
+		case "apps.shortcuts": {
+			need(frame, "apps:user-shortcuts");
+			if (frame.context !== "panel") throw new Error("shortcuts are only available from panels");
+			return command("plugin_shortcuts", {
+				plugin,
+				op: String(p.op ?? ""),
+				id: typeof p.id === "string" ? p.id : null,
+				name: typeof p.name === "string" ? p.name : null,
+				direction: p.direction === -1 || p.direction === 1 ? p.direction : null,
+			});
+		}
 		case "apps.launch": {
 			const target = String(p.target ?? "");
 			need(frame, `launch:${target}`);
