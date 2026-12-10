@@ -127,8 +127,11 @@ export function geometry(
 		case "idle":
 			if (v.docked) return v.idle;
 			return look.style === "windows" && !look.idleClock ? WINDOWS_BARE_IDLE : v.idle;
-		case "compact":
-			return { ...v.compact, width: primary?.view.compact?.width ?? v.compact.width };
+		case "compact": {
+			const width = primary?.view.compact?.width ?? v.compact.width;
+			const extra = look.activityClock && primary?.view.compact ? (look.clockPosition === "center" ? 180 : 108) : 0;
+			return { ...v.compact, width: width + extra };
+		}
 		case "peek":
 		case "expanded": {
 			const size = bigSize ?? v.expanded;
