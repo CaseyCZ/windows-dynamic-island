@@ -206,7 +206,7 @@
     },
     {
       "id": "caseycz-text-tools",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -225,12 +225,12 @@
         "zh-CN": "在本地转换和统计文本。"
       },
       "icon": "caseycz-text-tools.svg",
-      "package": "caseycz-text-tools-1.0.1.zip",
-      "sha256": "ff073353d46be093b80b1fdba09eb98eae4dab0dad5164a14c2872e7a76c8b74"
+      "package": "caseycz-text-tools-1.0.2.zip",
+      "sha256": "19bef8760d764daf40c823c6e924b8eda7eeb651ef7b20a3bdcfed750868fb08"
     },
     {
       "id": "caseycz-timer",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "name": {
         "en": "Timer & Stopwatch",
@@ -247,13 +247,13 @@
       "author": "CaseyCZ",
       "icon": "caseycz-timer.svg",
       "permissions": [],
-      "package": "caseycz-timer-1.0.1.zip",
-      "sha256": "e588567217c5178ec1eba8230a64a62d287cbc1cc8a8ae417a3cef9def0b3505",
+      "package": "caseycz-timer-1.0.2.zip",
+      "sha256": "2ab563f30cd60d5149668e65a7648280d90ebd1c6d35298c9aab5fd0cd3374fb",
       "persistent": true
     },
     {
       "id": "caseycz-weather",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -273,12 +273,12 @@
         "zh-CN": "来自 Open-Meteo 的当前天气和四天预报。"
       },
       "icon": "caseycz-weather.svg",
-      "package": "caseycz-weather-1.0.2.zip",
-      "sha256": "37e127daffadad7fc7cc6dcdca5a49f863276e8287dfa12be2dda515d3639400"
+      "package": "caseycz-weather-1.0.3.zip",
+      "sha256": "7375afc7aa650e80ff33ef30872a2c9fb87e7602a4a6a6f34cf52bf75df44f3e"
     },
     {
       "id": "caseycz-work-hours",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "1.0",
       "author": "CaseyCZ",
       "permissions": [
@@ -297,12 +297,12 @@
         "zh-CN": "记录工作时间、休息和已完成的班次。"
       },
       "icon": "caseycz-work-hours.svg",
-      "package": "caseycz-work-hours-1.0.1.zip",
-      "sha256": "be47b987e07aa803fc540045cc623b19a267e3b694166d64d41e9835d57246d5"
+      "package": "caseycz-work-hours-1.0.2.zip",
+      "sha256": "7c408248b86800222da7ad841f431f3331ee9e425c2d4bd9447681e8ca9acbc6"
     },
     {
       "id": "caseycz-world-clock",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.0",
       "name": {
         "en": "World Clock",
@@ -319,8 +319,8 @@
       "author": "CaseyCZ",
       "icon": "caseycz-world-clock.svg",
       "permissions": [],
-      "package": "caseycz-world-clock-1.0.0.zip",
-      "sha256": "e0a39977ef585d7bfe44b68810981883aa81ed52d373e37e3f6f366f59c9ab89"
+      "package": "caseycz-world-clock-1.0.1.zip",
+      "sha256": "acac720bfb92a6a70fb21626994ab99ef0f70119c38c69d3f93fbe9e2de33371"
     }
   ]
 }
