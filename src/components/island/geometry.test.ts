@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Appearance } from "../../core/appearance";
+import { musicLayout } from "../../core/musicLayout";
 import { geometry, MAX_HEIGHT, shiftY, variantOf } from "./geometry";
 
 const look = { style: "dynamic" } as Appearance;
@@ -33,6 +34,22 @@ describe("activity clock", () => {
 			expect(geometry(v, enabled, "compact", undefined, compact).width).toBe(448);
 			expect(geometry(v, enabled, "expanded", { width: 560, height: 200 }, compact).width).toBe(560);
 		}
+	});
+});
+
+describe("music size", () => {
+	const music = { module: { id: "music" }, view: { compact: { width: 340 } } } as NonNullable<Parameters<typeof geometry>[4]>;
+	test("mini changes only compact music geometry", () => {
+		const mini = {
+			...look,
+			activityClock: true,
+			musicLayout: musicLayout({ "appearance.musicSize": "mini", "appearance.activityClock": true }),
+		};
+		const compact = geometry(v, mini, "compact", undefined, music);
+		expect(compact.width).toBe(240);
+		expect(compact.height).toBe(28);
+		expect(geometry(v, mini, "expanded", { width: 560, height: 176 }, music).width).toBe(560);
+		expect(geometry(v, mini, "idle", undefined, music)).toEqual(v.idle);
 	});
 });
 
