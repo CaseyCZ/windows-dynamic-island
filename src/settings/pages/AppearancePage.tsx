@@ -17,9 +17,9 @@ import { cn } from "../../core/cn";
 import { useT } from "../../core/i18n";
 import {
 	appearanceSettings,
+	type ClockPosition,
 	GLASS_LEVELS,
 	ISLAND_HIDDEN_KEY,
-	type ClockPosition,
 	type IslandStyle,
 	placementSettings,
 	readSetting,
