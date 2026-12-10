@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "name": {
+    "en": "CaseyCZ Plugins",
+    "cs": "Pluginy CaseyCZ",
+    "pt-BR": "Plugins CaseyCZ",
+    "zh-CN": "CaseyCZ 插件"
+  },
+  "plugins": [
+    {
+      "id": "caseycz-app-launcher",
+      "version": "1.0.0",
+      "sdk": "1.1",
+      "author": "CaseyCZ",
+      "permissions": [
+        "launch:ms-settings:",
+        "launch:ms-calculator:",
+        "launch:ms-clock:",
+        "launch:spotify:",
+        "launch:steam:",
+        "open-url"
+      ],
+      "name": {
+        "en": "App Launcher",
+        "cs": "Spouštěč aplikací",
+        "pt-BR": "Inicializador de apps",
+        "zh-CN": "应用启动器"
+      },
+      "description": {
+        "en": "Open selected apps and websites with one click.",
+        "cs": "Otevřete vybrané aplikace a weby jedním kliknutím.",
+        "pt-BR": "Abra apps e sites selecionados com um clique.",
+        "zh-CN": "一键打开指定应用和网站。"
+      },
+      "icon": "caseycz-app-launcher.svg",
+      "package": "caseycz-app-launcher-1.0.0.zip",
+      "sha256": "98f69f0fddc5ec3c371d1cfd1805d6b23d396115060f6b2e43e258cf81ace0f7"
+    },
+    {
+      "id": "caseycz-countdown-events",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [],
+      "name": {
+        "en": "Countdown Events",
+        "cs": "Odpočty událostí",
+        "pt-BR": "Contagem para eventos",
+        "zh-CN": "事件倒计时"
+      },
+      "description": {
+        "en": "Track upcoming dates and days remaining.",
+        "cs": "Sledujte blížící se data a zbývající dny.",
+        "pt-BR": "Acompanhe datas próximas e dias restantes.",
+        "zh-CN": "跟踪即将到来的日期和剩余天数。"
+      },
+      "icon": "caseycz-countdown-events.svg",
+      "package": "caseycz-countdown-events-1.0.0.zip",
+      "sha256": "b0e4a4e2795f5c6d1a5e3bf8a5eb410d94cfe06701c5187ba775c4332835305a"
+    },
+    {
+      "id": "caseycz-daily-goals",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [],
+      "name": {
+        "en": "Daily Goals",
+        "cs": "Denní cíle",
+        "pt-BR": "Metas diárias",
+        "zh-CN": "每日目标"
+      },
+      "description": {
+        "en": "Track daily habits and progress with automatic local-day reset.",
+        "cs": "Sledujte denní návyky a pokrok s automatickým resetem podle místního dne.",
+        "pt-BR": "Acompanhe hábitos com reinício a cada dia local.",
+        "zh-CN": "跟踪每日习惯，并按本地日期自动重置。"
+      },
+      "icon": "caseycz-daily-goals.svg",
+      "package": "caseycz-daily-goals-1.0.0.zip",
+      "sha256": "55743fe03587f92d8872f8ab44f57e944591799d55a76a741ca8586194a89f8d"
+    },
+    {
+      "id": "caseycz-gaming-hub",
+      "version": "1.0.0",
+      "sdk": "1.1",
+      "author": "CaseyCZ",
+      "permissions": [
+        "launch:steam:",
+        "open-url"
+      ],
+      "name": {
+        "en": "Gaming Hub",
+        "cs": "Herní centrum",
+        "pt-BR": "Central de jogos",
+        "zh-CN": "游戏中心"
+      },
+      "description": {
+        "en": "Launch Steam and open gaming services and favorite links.",
+        "cs": "Spusťte Steam a otevřete herní služby a oblíbené odkazy.",
+        "pt-BR": "Abra o Steam, serviços de jogos e links favoritos.",
+        "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
+      },
+      "icon": "caseycz-gaming-hub.svg",
+      "package": "caseycz-gaming-hub-1.0.0.zip",
+      "sha256": "2acec95719722628ab1d27c1d47443a71c4e5378eb3d5d614b969095020f9ec9"
+    },
+    {
+      "id": "caseycz-quick-calculator",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [
+        "clipboard:write"
+      ],
+      "name": {
+        "en": "Quick Calculator",
+        "cs": "Rychlá kalkulačka",
+        "pt-BR": "Calculadora rápida",
+        "zh-CN": "快捷计算器"
+      },
+      "description": {
+        "en": "Evaluate arithmetic expressions without executing code.",
+        "cs": "Počítejte aritmetické výrazy bez spouštění kódu.",
+        "pt-BR": "Calcule expressões aritméticas sem executar código.",
+        "zh-CN": "安全计算算术表达式，不执行代码。"
+      },
+      "icon": "caseycz-quick-calculator.svg",
+      "package": "caseycz-quick-calculator-1.0.0.zip",
+      "sha256": "12f24198e033776e2faba947e5bf334552528bf6ba546b37ba07365601f0b867"
+    },
+    {
+      "id": "caseycz-server-monitor",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [
+        "network:api.github.com",
+        "network:www.githubstatus.com",
+        "network:ciselna-arena.duckdns.org"
+      ],
+      "name": {
+        "en": "Server Monitor",
+        "cs": "Monitor serverů",
+        "pt-BR": "Monitor de servidores",
+        "zh-CN": "服务器监控"
+      },
+      "description": {
+        "en": "Check public HTTPS endpoints on approved hosts.",
+        "cs": "Kontroluje veřejné HTTPS adresy na povolených hostitelích.",
+        "pt-BR": "Verifica endpoints HTTPS públicos em hosts aprovados.",
+        "zh-CN": "检查已批准主机上的公开 HTTPS 端点。"
+      },
+      "icon": "caseycz-server-monitor.svg",
+      "package": "caseycz-server-monitor-1.0.0.zip",
+      "sha256": "6924733de368446c3f142f0f4339e514a5594ca09e16b32adaf37d151d261508"
+    },
+    {
+      "id": "caseycz-tasks-notes",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "name": {
+        "en": "Tasks & Notes",
+        "cs": "Úkoly a poznámky",
+        "pt-BR": "Tarefas e notas",
+        "zh-CN": "任务和笔记"
+      },
+      "description": {
+        "en": "Local checklist, notes and optional due-time reminders.",
+        "cs": "Místní seznam úkolů, poznámky a volitelné připomínky termínu.",
+        "pt-BR": "Lista local, notas e lembretes opcionais.",
+        "zh-CN": "本地待办清单、笔记及可选到期提醒。"
+      },
+      "author": "CaseyCZ",
+      "icon": "caseycz-tasks-notes.svg",
+      "permissions": [],
+      "package": "caseycz-tasks-notes-1.0.0.zip",
+      "sha256": "5607b62f65bebd24a55a5caad4fb93c6ba543ba4ba10c55d31ef49e9b0aa4b5d"
+    },
+    {
+      "id": "caseycz-text-tools",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [
+        "clipboard:write"
+      ],
+      "name": {
+        "en": "Text Tools",
+        "cs": "Textové nástroje",
+        "pt-BR": "Ferramentas de texto",
+        "zh-CN": "文本工具"
+      },
+      "description": {
+        "en": "Transform and count text locally.",
+        "cs": "Upravujte a počítejte text lokálně.",
+        "pt-BR": "Transforme e conte texto localmente.",
+        "zh-CN": "在本地转换和统计文本。"
+      },
+      "icon": "caseycz-text-tools.svg",
+      "package": "caseycz-text-tools-1.0.0.zip",
+      "sha256": "ca4579e20210d251f331bbfa7b86fc206961817d3a521425234fdb600a552505"
+    },
+    {
+      "id": "caseycz-timer",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "name": {
+        "en": "Timer & Stopwatch",
+        "cs": "Časovač a stopky",
+        "pt-BR": "Temporizador e cronômetro",
+        "zh-CN": "计时器和秒表"
+      },
+      "description": {
+        "en": "Countdown and stopwatch with an island completion alert.",
+        "cs": "Odpočet a stopky s upozorněním v ostrůvku.",
+        "pt-BR": "Contagem regressiva e cronômetro com aviso na ilha.",
+        "zh-CN": "倒计时和秒表，完成时在灵动岛提醒。"
+      },
+      "author": "CaseyCZ",
+      "icon": "caseycz-timer.svg",
+      "permissions": [],
+      "package": "caseycz-timer-1.0.0.zip",
+      "sha256": "cfc3a79acaf992712ad11d618cf1cce6afeca91bb2dc4d5fe23fb10310b8ada5",
+      "persistent": true
+    },
+    {
+      "id": "caseycz-weather",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [
+        "network:api.open-meteo.com",
+        "network:geocoding-api.open-meteo.com"
+      ],
+      "name": {
+        "en": "Weather",
+        "cs": "Počasí",
+        "pt-BR": "Clima",
+        "zh-CN": "天气"
+      },
+      "description": {
+        "en": "Current conditions and four-day forecast from Open-Meteo.",
+        "cs": "Aktuální počasí a čtyřdenní předpověď z Open-Meteo.",
+        "pt-BR": "Condições atuais e previsão de quatro dias do Open-Meteo.",
+        "zh-CN": "来自 Open-Meteo 的当前天气和四天预报。"
+      },
+      "icon": "caseycz-weather.svg",
+      "package": "caseycz-weather-1.0.0.zip",
+      "sha256": "e8f1afc4f7ebbb810a6be3e753cafdfe51e3c419f0dc3070c1f1d02132b3e1ae"
+    },
+    {
+      "id": "caseycz-work-hours",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [],
+      "name": {
+        "en": "Work Hours",
+        "cs": "Pracovní doba",
+        "pt-BR": "Horas de trabalho",
+        "zh-CN": "工作时间"
+      },
+      "description": {
+        "en": "Track working time, breaks and recent completed shifts.",
+        "cs": "Evidujte pracovní dobu, přestávky a dokončené směny.",
+        "pt-BR": "Registre horas, pausas e turnos concluídos.",
+        "zh-CN": "记录工作时间、休息和已完成的班次。"
+      },
+      "icon": "caseycz-work-hours.svg",
+      "package": "caseycz-work-hours-1.0.0.zip",
+      "sha256": "7e42f0004f42ab12b846991c0c9213ad0c5d135d2c107d50f7234d90c8c49a28"
+    },
+    {
+      "id": "caseycz-world-clock",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "name": {
+        "en": "World Clock",
+        "cs": "Světové hodiny",
+        "pt-BR": "Relógio mundial",
+        "zh-CN": "世界时钟"
+      },
+      "description": {
+        "en": "Time and date in different time zones.",
+        "cs": "Čas a datum v různých časových pásmech.",
+        "pt-BR": "Hora e data em diferentes fusos horários.",
+        "zh-CN": "显示不同时区的时间和日期。"
+      },
+      "author": "CaseyCZ",
+      "icon": "caseycz-world-clock.svg",
+      "permissions": [],
+      "package": "caseycz-world-clock-1.0.0.zip",
+      "sha256": "e0a39977ef585d7bfe44b68810981883aa81ed52d373e37e3f6f366f59c9ab89"
+    }
+  ]
+}
