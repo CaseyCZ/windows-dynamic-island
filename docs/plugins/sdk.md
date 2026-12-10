@@ -184,6 +184,8 @@ if (!(await island.apps.isRunning(exe))) {
 
 `quiet` asks for a minimized window without focus. Apps may ignore it.
 
+SDK 1.2 adds `await island.apps.isAvailable(target)`: it checks the exact granted `launch:<target>` without starting anything. Executables are checked at their resolved path; URI schemes are checked against Windows' registered handlers. It does not enumerate installed apps or grant any new launch permission. For compatibility with SDK 1.1, feature-detect the method before calling it.
+
 ## Media: `media:control` (SDK 1.1)
 
 ```js

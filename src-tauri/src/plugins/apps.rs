@@ -78,6 +78,14 @@ impl Target {
         Ok(Self::Exe { path, stem })
     }
 
+    /// Whether the granted target is present, without starting it.
+    pub fn is_available(&self) -> Result<bool, String> {
+        match self {
+            Self::Exe { path, .. } => Ok(path.is_file()),
+            Self::Scheme(uri) => scheme_available(uri),
+        }
+    }
+
     /// Whether a process with the exe's name runs (wherever it was started
     /// from: the Microsoft Store copy of an app counts). Exes only.
     pub fn is_running(&self) -> Result<bool, String> {
@@ -144,6 +152,24 @@ fn command_line(args: &[String]) -> String {
         out.push('"');
     }
     out
+}
+
+/// Ask Windows about the registered URI handler, including Microsoft Store apps.
+#[cfg(windows)]
+fn scheme_available(scheme: &str) -> Result<bool, String> {
+    use windows::Foundation::Uri;
+    use windows::System::{LaunchQuerySupportStatus, LaunchQuerySupportType, Launcher};
+    use windows::core::HSTRING;
+    let uri = Uri::CreateUri(&HSTRING::from(scheme)).map_err(|e| e.to_string())?;
+    let status = Launcher::QueryUriSupportAsync(&uri, LaunchQuerySupportType::Uri)
+        .and_then(|op| op.join())
+        .map_err(|e| e.to_string())?;
+    Ok(status == LaunchQuerySupportStatus::Available)
+}
+
+#[cfg(not(windows))]
+fn scheme_available(_scheme: &str) -> Result<bool, String> {
+    Err("URI availability is only supported on Windows".into())
 }
 
 #[cfg(windows)]
@@ -241,6 +267,15 @@ mod tests {
         );
         assert!(Target::resolve("$HOME/a.exe", var).is_err());
         assert!(Target::resolve("cmd.exe", var).is_err());
+    }
+
+    #[test]
+    fn missing_exe_is_not_available() {
+        let target = Target::Exe {
+            path: std::env::temp_dir().join("caseycz-island-nonexistent-app-test.exe"),
+            stem: "caseycz-island-nonexistent-app-test".into(),
+        };
+        assert_eq!(target.is_available(), Ok(false));
     }
 
     #[test]

@@ -144,6 +144,7 @@ export const pluginsMock = defineMock({
 			return true;
 		},
 		plugin_app_running: () => false,
+		plugin_app_available: () => true,
 		plugin_media_control: (args) => {
 			console.info("[plugins mock] media", (args as Args).action, (args as Args).app);
 			return false;

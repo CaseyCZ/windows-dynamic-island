@@ -21,7 +21,7 @@ import { pluginModuleId, pluginSettingKey } from "./store";
 import type { PluginInfo, PluginSettingDef, PluginView, Segment } from "./types";
 
 const PROTOCOL = 1;
-const SDK = "1.1";
+const SDK = "1.2";
 
 export type FrameContext = "background" | "panel";
 
@@ -505,6 +505,11 @@ async function handle(frame: Frame, method: string, p: Params): Promise<unknown>
 			need(frame, `launch:${target}`);
 			const args = Array.isArray(p.args) ? p.args.map(String) : [];
 			return command("plugin_launch_app", { plugin, target, args, quiet: p.quiet === true });
+		}
+		case "apps.isAvailable": {
+			const target = String(p.target ?? "");
+			need(frame, `launch:${target}`);
+			return command("plugin_app_available", { plugin, target });
 		}
 		case "apps.isRunning": {
 			const target = String(p.target ?? "");

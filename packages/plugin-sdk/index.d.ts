@@ -84,7 +84,7 @@ export interface AlarmInfo {
 export type MediaAction = "play" | "pause" | "toggle" | "next" | "previous";
 
 export interface IslandSDK {
-	/** SDK version the runtime implements (`"1.1"`). */
+	/** SDK version the runtime implements (`"1.2"`). */
 	readonly sdk: string;
 	/** Resolves once the island has answered; calls made before are queued. */
 	readonly ready: Promise<IslandSDK>;
@@ -176,6 +176,8 @@ export interface IslandSDK {
 		launch(target: string, options?: { args?: string[]; quiet?: boolean }): Promise<boolean>;
 		/** Whether a process with the exe's name runs, wherever it was started from. Exes only. */
 		isRunning(target: string): Promise<boolean>;
+		/** SDK 1.2: whether a granted executable exists or Windows reports a URI handler. */
+		isAvailable(target: string): Promise<boolean>;
 	};
 
 	/** SDK 1.1. Needs `media:control`. */

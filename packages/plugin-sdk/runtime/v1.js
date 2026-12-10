@@ -10,7 +10,7 @@
  * Types: `@windows-island/plugin-sdk` (packages/plugin-sdk/index.d.ts).
  */
 (() => {
-	const SDK = "1.1";
+	const SDK = "1.2";
 	const PROTOCOL = 1;
 
 	if (window.parent === window) {
@@ -274,6 +274,7 @@
 					quiet: options?.quiet === true,
 				}),
 			isRunning: (target) => call("apps.isRunning", { target: String(target) }),
+			isAvailable: (target) => call("apps.isAvailable", { target: String(target) }),
 		}),
 		/** Play, pause and skip (`media:control`, SDK 1.1). */
 		media: Object.freeze({

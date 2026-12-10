@@ -188,6 +188,18 @@ pub async fn plugin_launch_app(
     blocking(move || target.launch(&args.unwrap_or_default(), quiet.unwrap_or(false))).await
 }
 
+/// Query a granted launch target without opening it (SDK 1.2).
+#[tauri::command]
+pub async fn plugin_app_available(
+    app: AppHandle,
+    plugins: State<'_, Plugins>,
+    plugin: String,
+    target: String,
+) -> Result<bool, String> {
+    let target = launch_target(&app, &plugins, &plugin, &target)?;
+    blocking(move || target.is_available()).await
+}
+
 /// `island.apps.isRunning`: same permission as launching it; exes only.
 #[tauri::command]
 pub async fn plugin_app_running(
