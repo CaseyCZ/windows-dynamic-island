@@ -186,6 +186,8 @@ if (!(await island.apps.isRunning(exe))) {
 
 SDK 1.2 adds `await island.apps.isAvailable(target)`: it checks the exact granted `launch:<target>` without starting anything. Executables are checked at their resolved path; URI schemes are checked against Windows' registered handlers. It does not enumerate installed apps or grant any new launch permission. For compatibility with SDK 1.1, feature-detect the method before calling it.
 
+SDK 1.3 adds the exact target `app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App`. With that exact launch permission, `island.apps.launch(target)` opens the Microsoft Store Sticky Notes app, and `island.apps.isAvailable(target)` checks the package for the current Windows user. No arguments, arbitrary shell targets, or note data access are allowed.
+
 ## Media: `media:control` (SDK 1.1)
 
 ```js

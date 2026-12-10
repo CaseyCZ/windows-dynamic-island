@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, relative, resolve, sep } from "node:path";
 import { deflateRawSync } from "node:zlib";
 
-const SDK = [1, 2];
+const SDK = [1, 3];
 const ID = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const PATH_VARS = ["$HOME", "$APPDATA", "$LOCALAPPDATA", "$DOCUMENTS", "$PROGRAMFILES"];
@@ -65,6 +65,7 @@ function locales(dir) {
 
 /** `src-tauri/src/plugins/apps.rs`: a bare URI scheme, or an exe under a path variable. */
 function validLaunch(target) {
+	if (target === "app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App") return true;
 	if (/^[a-z][a-z0-9+.-]{0,63}:$/.test(target)) return true;
 	const v = PATH_VARS.find((v) => target.startsWith(`${v}/`));
 	if (!v) return false;

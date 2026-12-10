@@ -19,6 +19,9 @@ export function permissionLabel(permission: string, t: Translate): string {
 	if (permission === "media:control") return t("plugins.permission.mediaControl");
 	if (permission.startsWith("launch:")) {
 		const target = permission.slice(7);
+		if (target === "app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App") {
+			return t("plugins.permission.launchExe", { path: "Microsoft Sticky Notes" });
+		}
 		return target.endsWith(":")
 			? t("plugins.permission.launchScheme", { scheme: target })
 			: t("plugins.permission.launchExe", { path: target });

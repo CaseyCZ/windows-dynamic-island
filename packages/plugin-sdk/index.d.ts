@@ -84,7 +84,7 @@ export interface AlarmInfo {
 export type MediaAction = "play" | "pause" | "toggle" | "next" | "previous";
 
 export interface IslandSDK {
-	/** SDK version the runtime implements (`"1.2"`). */
+	/** SDK version the runtime implements (`"1.3"`). */
 	readonly sdk: string;
 	/** Resolves once the island has answered; calls made before are queued. */
 	readonly ready: Promise<IslandSDK>;
@@ -166,6 +166,7 @@ export interface IslandSDK {
 	/**
 	 * SDK 1.1. `target` is written exactly as in a granted `launch:<target>`:
 	 * an exe (`$APPDATA/Spotify/Spotify.exe`) or a URI scheme (`spotify:`).
+	 * SDK 1.3 also supports the exact `app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App` target.
 	 */
 	readonly apps: {
 		/**

@@ -35,6 +35,7 @@ Wildcards can only be the last part (`*` or `**`), and `..` isn't allowed.
 |---|---|
 | `launch:$APPDATA/Spotify/Spotify.exe` | Run that exe, with any arguments. It starts with a path variable (as above), then plain folder names; no wildcards, no `..` |
 | `launch:spotify:` | Open the bare `spotify:` URI, which starts whatever app is registered for it. Nothing after the colon, no arguments |
+| `launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App` | Open the installed Microsoft Sticky Notes Store app (SDK 1.3); no arguments or access to note data |
 
 There's no list of approved apps: running an exe is as powerful as it sounds, and the user takes that risk knowingly. Grants are stored as the exact text, so an update that changes a target (another exe, another folder) is a new permission and asks again.
 

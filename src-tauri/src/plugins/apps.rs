@@ -10,9 +10,12 @@ use std::path::PathBuf;
 
 use super::permissions::PATH_VARS;
 
+// Only this Store app is supported by the new SDK target. Do not accept arbitrary shell paths.
+const STICKY_NOTES_TARGET: &str = "app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App";
+
 /// Whether `text` (after `launch:`) names something a plugin may start.
 pub fn valid(text: &str) -> bool {
-    valid_scheme(text) || valid_exe(text)
+    text == STICKY_NOTES_TARGET || valid_scheme(text) || valid_exe(text)
 }
 
 /// `spotify:`: a bare scheme, nothing after the colon.
@@ -55,11 +58,15 @@ pub enum Target {
         stem: String,
     },
     Scheme(String),
+    StickyNotes,
 }
 
 impl Target {
     /// `var` maps a path variable (`$APPDATA`) to its folder.
     pub fn resolve(text: &str, var: impl Fn(&str) -> Option<PathBuf>) -> Result<Self, String> {
+        if text == STICKY_NOTES_TARGET {
+            return Ok(Self::StickyNotes);
+        }
         if valid_scheme(text) {
             return Ok(Self::Scheme(text.to_string()));
         }
@@ -83,6 +90,7 @@ impl Target {
         match self {
             Self::Exe { path, .. } => Ok(path.is_file()),
             Self::Scheme(uri) => scheme_available(uri),
+            Self::StickyNotes => sticky_notes_available(),
         }
     }
 
@@ -92,6 +100,7 @@ impl Target {
         match self {
             Self::Exe { stem, .. } => Ok(crate::providers::process::find_exe(stem).is_some()),
             Self::Scheme(s) => Err(format!("can't tell whether '{s}' runs: name its exe")),
+            Self::StickyNotes => Err("running-state checks are only supported for executables".into()),
         }
     }
 
@@ -108,6 +117,19 @@ impl Target {
                     return Err(format!("{} isn't installed", path.display()));
                 }
                 shell_open(&path.to_string_lossy(), &command_line(args), quiet)?;
+            }
+            Self::StickyNotes => {
+                if !args.is_empty() {
+                    return Err("Sticky Notes takes no arguments".into());
+                }
+                if !sticky_notes_available()? {
+                    return Err("Microsoft Sticky Notes is not installed for this user".into());
+                }
+                shell_open(
+                    "shell:AppsFolder\\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App",
+                    "",
+                    quiet,
+                )?;
             }
             Self::Scheme(uri) => {
                 if !args.is_empty() {
@@ -152,6 +174,29 @@ fn command_line(args: &[String]) -> String {
         out.push('"');
     }
     out
+}
+
+/// Query only the named package for the current Windows user.
+#[cfg(windows)]
+fn sticky_notes_available() -> Result<bool, String> {
+    use windows::Management::Deployment::PackageManager;
+    use windows::core::HSTRING;
+    let manager = PackageManager::new().map_err(|e| e.to_string())?;
+    let packages = manager
+        .FindPackagesByUserSecurityIdPackageFamilyName(
+            &HSTRING::new(),
+            &HSTRING::from("Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe"),
+        )
+        .map_err(|e| e.to_string())?;
+    packages
+        .First()
+        .and_then(|it| it.HasCurrent())
+        .map_err(|e| e.to_string())
+}
+
+#[cfg(not(windows))]
+fn sticky_notes_available() -> Result<bool, String> {
+    Err("Sticky Notes is only supported on Windows".into())
 }
 
 /// Ask Windows about the registered URI handler, including Microsoft Store apps.
@@ -212,6 +257,19 @@ fn shell_open(target: &str, _args: &str, _quiet: bool) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_explicit_sticky_notes_package_is_supported() {
+        assert!(valid(STICKY_NOTES_TARGET));
+        assert_eq!(
+            Target::resolve(STICKY_NOTES_TARGET, |_| None),
+            Ok(Target::StickyNotes)
+        );
+        assert!(!valid("app:Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"));
+        assert!(!valid("shell:AppsFolder\\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"));
+        assert!(!valid("app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App --extra"));
+        assert!(Target::StickyNotes.launch(&["--extra".into()], false).is_err());
+    }
 
     #[test]
     fn accepts_exe_paths_and_schemes() {

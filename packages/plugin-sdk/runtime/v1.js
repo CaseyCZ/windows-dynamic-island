@@ -10,7 +10,7 @@
  * Types: `@windows-island/plugin-sdk` (packages/plugin-sdk/index.d.ts).
  */
 (() => {
-	const SDK = "1.2";
+	const SDK = "1.3";
 	const PROTOCOL = 1;
 
 	if (window.parent === window) {

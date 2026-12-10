@@ -21,7 +21,7 @@ import { pluginModuleId, pluginSettingKey } from "./store";
 import type { PluginInfo, PluginSettingDef, PluginView, Segment } from "./types";
 
 const PROTOCOL = 1;
-const SDK = "1.2";
+const SDK = "1.3";
 
 export type FrameContext = "background" | "panel";
 
