@@ -23,7 +23,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, RwLock};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 pub use manifest::Manifest;
@@ -326,11 +326,36 @@ pub async fn plugin_install(
     source: String,
     id: String,
     approved: Vec<String>,
+    reviewed: Option<ReviewedUpdate>,
 ) -> Result<PluginInfo, String> {
     let handle = app.clone();
-    let info = blocking(move || install(&handle, &source, &id, &approved)).await?;
+    let info = blocking(move || install(&handle, &source, &id, &approved, reviewed.as_ref())).await?;
     changed(&app);
     Ok(info)
+}
+
+/// The exact update reviewed by the user. An index may change between review and download.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReviewedUpdate {
+    installed_version: String,
+    version: String,
+    sha256: String,
+    persistent: bool,
+}
+
+impl ReviewedUpdate {
+    fn check(&self, current: Option<&Installed>, listing: &Listing) -> Result<(), String> {
+        if current.is_none_or(|p| p.version != self.installed_version)
+            || listing.version != self.version
+            || listing.sha256 != self.sha256
+            || listing.persistent != self.persistent
+            || !manifest::is_newer(&listing.version, &self.installed_version)
+        {
+            return Err("the reviewed update changed; refresh the catalog and review it again".into());
+        }
+        Ok(())
+    }
 }
 
 /// The package is what the index announced and the user agreed to.
@@ -362,6 +387,7 @@ fn install(
     source_id: &str,
     id: &str,
     approved: &[String],
+    reviewed: Option<&ReviewedUpdate>,
 ) -> Result<PluginInfo, String> {
     let plugins = app.state::<Plugins>();
     let _busy = plugins.busy.lock().unwrap();
@@ -389,6 +415,10 @@ fn install(
         .into_iter()
         .find(|p| p.id == id)
         .ok_or_else(|| format!("{} doesn't list '{id}' anymore", source.label))?;
+    if let Some(reviewed) = reviewed {
+        let registry = plugins.registry.lock().unwrap();
+        reviewed.check(registry.installed.get(id), &listing)?;
+    }
     let bytes = net::download(&listing.package)?;
     package::verify_sha256(&bytes, &listing.sha256)?;
 
@@ -580,6 +610,36 @@ mod tests {
             "package": "https://x.dev/demo.zip", "sha256": "00", "persistent": persistent,
         }))
         .unwrap()
+    }
+
+    #[test]
+    fn bulk_update_must_match_reviewed_listing_and_current_version() {
+        let mut current = Installed {
+            version: "0.9.0".into(),
+            source: Some("test".into()),
+            package_sha256: None,
+            files: Default::default(),
+            granted: Vec::new(),
+            installed_at: 0,
+            dev_path: None,
+        };
+        let reviewed = ReviewedUpdate {
+            installed_version: "0.9.0".into(),
+            version: "1.0.0".into(),
+            sha256: "00".into(),
+            persistent: false,
+        };
+        let mut item = listing(false);
+        assert!(reviewed.check(Some(&current), &item).is_ok());
+        assert!(reviewed.check(None, &item).is_err());
+        item.sha256 = "11".into();
+        assert!(reviewed.check(Some(&current), &item).is_err());
+        item.sha256 = "00".into();
+        item.persistent = true;
+        assert!(reviewed.check(Some(&current), &item).is_err());
+        item.persistent = false;
+        current.version = "1.0.0".into();
+        assert!(reviewed.check(Some(&current), &item).is_err());
     }
 
     #[test]

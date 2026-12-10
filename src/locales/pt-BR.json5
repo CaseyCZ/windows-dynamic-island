@@ -911,6 +911,10 @@
       empty: "Nenhum plugin ainda. Encontre alguns no marketplace.",
     },
     marketplace: {
+      updateAll: "Atualizar todos ({count})",
+      reviewUpdates: "Revise cada atualização e suas permissões antes de continuar.",
+      updateProgress: "Atualizando {done}/{total}…",
+      updateReport: "Atualizados: {done}. Falhas: {failed}.",
       empty: "Adicione uma fonte para ver os plugins dela.",
       loading: "Carregando…",
       refresh: "Atualizar",

@@ -993,6 +993,10 @@
       empty: "No plugins yet. Find some in the marketplace.",
     },
     marketplace: {
+      updateAll: "Update all ({count})",
+      reviewUpdates: "Review each update and its permissions before proceeding.",
+      updateProgress: "Updating {done}/{total}…",
+      updateReport: "Updated: {done}. Failed: {failed}.",
       empty: "Add a source to see its plugins.",
       loading: "Loading…",
       refresh: "Refresh",

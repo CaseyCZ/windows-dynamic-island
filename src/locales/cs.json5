@@ -993,6 +993,10 @@
       empty: "Zatím žádné pluginy. Najdete je v katalogu.",
     },
     marketplace: {
+      updateAll: "Aktualizovat vše ({count})",
+      reviewUpdates: "Před pokračováním zkontrolujte jednotlivé aktualizace a jejich oprávnění.",
+      updateProgress: "Aktualizuji {done}/{total}…",
+      updateReport: "Aktualizováno: {done}. Nezdařilo se: {failed}.",
       empty: "Přidejte zdroj, chcete-li zobrazit jeho pluginy.",
       loading: "Načítám…",
       refresh: "Obnovit",

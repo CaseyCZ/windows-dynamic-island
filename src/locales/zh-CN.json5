@@ -985,6 +985,10 @@
       empty: "还没有插件。去插件市场看看吧。",
     },
     marketplace: {
+      updateAll: "全部更新（{count}）",
+      reviewUpdates: "继续前请检查每项更新及其权限。",
+      updateProgress: "正在更新 {done}/{total}…",
+      updateReport: "已更新：{done}。失败：{failed}。",
       empty: "添加来源后即可查看其中的插件。",
       loading: "加载中…",
       refresh: "刷新",
