@@ -556,6 +556,16 @@
       moderate: "Moderado",
       strong: "Forte",
     },
+    activityClock: {
+      label: "Relógio durante atividades",
+      desc: "Mantém a hora atual visível na ilha compacta, inclusive durante a reprodução de música.",
+    },
+    clockPosition: {
+      label: "Posição do relógio",
+      left: "Esquerda",
+      center: "Centro",
+      right: "Direita",
+    },
     idleClock: {
       label: "Relógio em repouso",
       desc: "Mostra a hora na ilha quando não há mais nada acontecendo.",
