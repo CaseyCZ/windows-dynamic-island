@@ -9,7 +9,7 @@
   "plugins": [
     {
       "id": "caseycz-app-launcher",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -34,8 +34,8 @@
         "zh-CN": "一键打开指定应用和网站。"
       },
       "icon": "caseycz-app-launcher.svg",
-      "package": "caseycz-app-launcher-1.0.2.zip",
-      "sha256": "b7a21d305457cfe4261e680b8c378fcdb6e513e572b384dc9da65528f8ae511d"
+      "package": "caseycz-app-launcher-1.0.3.zip",
+      "sha256": "f408daafc311d7cb3bae7a7dcc0fe2f2cdfe8e451ea0202b7bbe292ec0b651c5"
     },
     {
       "id": "caseycz-countdown-events",
@@ -83,7 +83,7 @@
     },
     {
       "id": "caseycz-gaming-hub",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -105,8 +105,8 @@
         "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
       },
       "icon": "caseycz-gaming-hub.svg",
-      "package": "caseycz-gaming-hub-1.0.2.zip",
-      "sha256": "3fadbdf182d45010d581cf01cb97bed6980c6d151352d96d08fedef2e5046c38"
+      "package": "caseycz-gaming-hub-1.0.3.zip",
+      "sha256": "f8e8a9e768aef21cb354cf72484ce5c1707f254a206e029d880db1a31d2fa0d5"
     },
     {
       "id": "caseycz-quick-calculator",
@@ -160,7 +160,7 @@
     },
     {
       "id": "caseycz-sticky-notes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "1.3",
       "name": {
         "en": "Sticky Notes",
@@ -179,8 +179,8 @@
       "permissions": [
         "launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"
       ],
-      "package": "caseycz-sticky-notes-1.0.0.zip",
-      "sha256": "592349baf5fe6c5c40653e332192744b5196135f15211815a77333cfab311de3"
+      "package": "caseycz-sticky-notes-1.0.1.zip",
+      "sha256": "c297bd7e0d1d620367ee0fb2d51788c65ba48c225cb4e597e53a823f83e8f67a"
     },
     {
       "id": "caseycz-tasks-notes",

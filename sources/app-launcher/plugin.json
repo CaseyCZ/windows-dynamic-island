@@ -1,0 +1,29 @@
+{
+  "id": "caseycz-app-launcher",
+  "version": "1.0.3",
+  "sdk": "1.1",
+  "name": "meta.name",
+  "description": "meta.description",
+  "author": "CaseyCZ",
+  "icon": "icon.svg",
+  "modules": [
+    {
+      "id": "main",
+      "title": "meta.name",
+      "panel": "panel.html",
+      "size": {
+        "width": 560,
+        "height": 370
+      }
+    }
+  ],
+  "permissions": [
+    "launch:ms-settings:",
+    "launch:ms-calculator:",
+    "launch:ms-clock:",
+    "launch:spotify:",
+    "launch:steam:",
+    "open-url",
+    "launch:msxbox:"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "caseycz-gaming-hub",
+  "version": "1.0.3",
+  "sdk": "1.1",
+  "name": "meta.name",
+  "description": "meta.description",
+  "author": "CaseyCZ",
+  "icon": "icon.svg",
+  "modules": [
+    {
+      "id": "main",
+      "title": "meta.name",
+      "panel": "panel.html",
+      "size": {
+        "width": 560,
+        "height": 450
+      }
+    }
+  ],
+  "permissions": [
+    "launch:steam:",
+    "open-url",
+    "launch:msxbox:",
+    "launch:com.epicgames.launcher:"
+  ]
+}

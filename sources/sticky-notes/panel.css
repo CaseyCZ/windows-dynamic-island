@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;color:var(--island-text,#eee);font:13px system-ui,sans-serif}main{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px}h2{font-size:15px;margin:0 0 4px}p{margin:0;color:var(--island-text-dim,#bbb);font-size:12px}button{background:#ffdf80;color:#252018;border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.5}button:focus-visible{outline:2px solid #fff;outline-offset:3px}#status{grid-column:2/-1;color:#ff9999}#status:empty{display:none}
+
+/* The frame is smaller than the outer island. Scroll the document, not nested lists. */
+html{height:100%;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#7778 transparent}
+body{height:auto!important;min-height:100%;overflow:visible!important;max-width:100%;padding-bottom:12px!important}
+.items,.tasklist{max-height:none!important;overflow:visible!important}
+[hidden]{display:none!important}
+button{max-width:100%;white-space:normal}
+input,textarea,select{max-width:100%}
+#status:empty{display:none!important}
