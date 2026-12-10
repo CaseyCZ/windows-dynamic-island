@@ -9,7 +9,7 @@
   "plugins": [
     {
       "id": "caseycz-app-launcher",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -34,8 +34,8 @@
         "zh-CN": "一键打开指定应用和网站。"
       },
       "icon": "caseycz-app-launcher.svg",
-      "package": "caseycz-app-launcher-1.0.3.zip",
-      "sha256": "f408daafc311d7cb3bae7a7dcc0fe2f2cdfe8e451ea0202b7bbe292ec0b651c5"
+      "package": "caseycz-app-launcher-1.0.4.zip",
+      "sha256": "9097a14a089a03922f3646f50af8e26205c83f442c0802b056163fad7a59f40d"
     },
     {
       "id": "caseycz-countdown-events",
@@ -83,7 +83,7 @@
     },
     {
       "id": "caseycz-gaming-hub",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "sdk": "1.1",
       "author": "CaseyCZ",
       "permissions": [
@@ -105,8 +105,8 @@
         "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
       },
       "icon": "caseycz-gaming-hub.svg",
-      "package": "caseycz-gaming-hub-1.0.3.zip",
-      "sha256": "f8e8a9e768aef21cb354cf72484ce5c1707f254a206e029d880db1a31d2fa0d5"
+      "package": "caseycz-gaming-hub-1.0.4.zip",
+      "sha256": "16a09405aef8a22f236064a8cd067834462b7252bdab8222a375da691d31d4cf"
     },
     {
       "id": "caseycz-quick-calculator",

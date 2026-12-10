@@ -15,3 +15,5 @@ input,textarea,select{max-width:100%}
 #status:empty{display:none!important}
 
 #web-choices label{display:flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:12px}#web-choices input{flex:none;min-width:0}h3{margin:9px 0 5px;font-size:14px}
+
+.app-choice{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:3px 4px}.app-choice input{flex:none}.app-choice small{font-size:10px}

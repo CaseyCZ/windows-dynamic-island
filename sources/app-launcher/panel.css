@@ -10,3 +10,5 @@ body{height:auto!important;min-height:100%;overflow:visible!important;max-width:
 button{max-width:100%;white-space:normal}
 input,textarea,select{max-width:100%}
 #status:empty{display:none!important}
+
+.app-choice{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:3px 4px}.app-choice input{flex:none}.app-choice small{font-size:10px}
