@@ -27,10 +27,10 @@ describe("activity clock", () => {
 	test("disabled preserves the original compact width", () => {
 		expect(geometry(v, { ...look, activityClock: false }, "compact", undefined, compact).width).toBe(340);
 	});
-	test("center reserves equal side regions; side positions reserve one clock slot", () => {
+	test("clock placement does not change the compact width", () => {
 		for (const position of ["left", "center", "right"] as const) {
 			const enabled = { ...look, activityClock: true, clockPosition: position };
-			expect(geometry(v, enabled, "compact", undefined, compact).width).toBe(position === "center" ? 520 : 448);
+			expect(geometry(v, enabled, "compact", undefined, compact).width).toBe(448);
 			expect(geometry(v, enabled, "expanded", { width: 560, height: 200 }, compact).width).toBe(560);
 		}
 	});
