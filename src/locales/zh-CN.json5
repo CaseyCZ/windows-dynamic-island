@@ -1031,6 +1031,8 @@
     },
     permission: {
       userShortcuts: "选择并启动您明确选定的 EXE 文件",
+      probe: "检查您保存的 HTTPS 地址（{key}）",
+      probeSave: "保存地址",
       network: "连接到 {host}",
       clipboardRead: "读取剪贴板",
       clipboardWrite: "修改剪贴板",
@@ -1042,6 +1044,9 @@
       mediaControl: "播放、暂停和切换媒体",
     },
     page: {
+      bubble: "显示侧边气泡",
+      autoHeight: "自适应面板高度",
+      autoHeightHint: "在岛的最大高度内自动适应插件内容。",
       background: "后台",
       version: "版本",
       about: "关于",

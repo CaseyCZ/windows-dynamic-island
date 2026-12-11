@@ -215,3 +215,7 @@ Every call returns a promise that rejects with an `Error` when the island refuse
 ## User-selected executable shortcuts (SDK 1.4)
 
 With `apps:user-shortcuts`, a visible panel can call `island.apps.shortcuts("pick")` to let the user choose an EXE via the native Windows file dialog. The returned list contains `{id, name, path}`. Use `"list"`, `"rename"` with `{id,name}`, `"move"` with `{id,direction: -1 or 1}`, `"remove"` with `{id}`, or `"launch"` with `{id}`. The app stores paths separately from plugin storage and never accepts a path or arguments from plugin code. Uninstall deletes these grants. This permission lets the plugin launch previously selected files while its panel is visible; grant it only to trusted plugins. Files can change on disk through normal application updates.
+
+## User-configured endpoint monitoring (SDK 1.5)
+
+Declare `probe:target1` and a string setting `target1` with an empty default. The user saves an HTTPS URL (without credentials, query or fragment) in Settings > Plugins > the plugin. `await island.net.probe("target1")` returns `{status, elapsedMs}` and never reads the response body or follows redirects. Only the exact saved endpoint can be checked; `settings.set` cannot edit a probe address. Empty disables it. Repeated probes are rate limited. A visible panel can use `await island.openSettings()` to open Settings.

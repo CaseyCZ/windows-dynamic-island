@@ -1043,6 +1043,8 @@
     },
     permission: {
       userShortcuts: "Choose and launch executable files you explicitly select",
+      probe: "Check the HTTPS address you save ({key})",
+      probeSave: "Save address",
       // {host}: e.g. api.github.com
       network: "Connect to {host}",
       clipboardRead: "Read your clipboard",
@@ -1059,6 +1061,9 @@
       mediaControl: "Play, pause and skip media",
     },
     page: {
+      bubble: "Show side bubble",
+      autoHeight: "Adapt panel height",
+      autoHeightHint: "Automatically fit the plugin's content, within the island's maximum height.",
       background: "Background",
       version: "Version",
       about: "About",

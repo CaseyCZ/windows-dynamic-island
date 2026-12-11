@@ -957,6 +957,8 @@
     },
     permission: {
       userShortcuts: "Escolher e executar arquivos EXE selecionados por você",
+      probe: "Verificar o endereço HTTPS salvo por você ({key})",
+      probeSave: "Salvar endereço",
       network: "Conectar a {host}",
       clipboardRead: "Ler a área de transferência",
       clipboardWrite: "Alterar a área de transferência",
@@ -968,6 +970,9 @@
       mediaControl: "Tocar, pausar e pular mídias",
     },
     page: {
+      bubble: "Mostrar bolha lateral",
+      autoHeight: "Ajustar altura do painel",
+      autoHeightHint: "Ajustar ao conteúdo do plugin, dentro da altura máxima.",
       background: "Segundo plano",
       version: "Versão",
       about: "Sobre",

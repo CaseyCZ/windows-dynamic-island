@@ -144,7 +144,13 @@ function PluginDetails({ plugin, values }: { plugin: PluginInfo; values: Record<
 			{manifest && !!manifest.settings.length && (
 				<Card>
 					{manifest.settings.map((def) => (
-						<PluginSettingRow key={def.key} pluginId={plugin.id} def={def} values={values} />
+						<PluginSettingRow
+							key={def.key}
+							pluginId={plugin.id}
+							def={def}
+							values={values}
+							probe={plugin.granted.includes(`probe:${def.key}`)}
+						/>
 					))}
 				</Card>
 			)}

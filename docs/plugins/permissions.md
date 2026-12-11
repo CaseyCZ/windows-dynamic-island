@@ -12,6 +12,7 @@ The marketplace shows them in plain words before installing ("Connect to api.git
 |---|---|
 | `network:<host>` | `island.net.fetch` to `https://<host>`. `*.example.com` also covers `example.com` and its subdomains. `host:port` limits it to one port. |
 | `apps:user-shortcuts` | SDK 1.4: select an EXE in a native Windows dialog and launch only saved shortcuts from a visible plugin panel. No arguments or arbitrary paths from the plugin. |
+| `probe:<setting-key>` | SDK 1.5: check the exact HTTPS address saved in trusted settings. Status and response time only; no redirects, response body or plugin-controlled URL. |
 | `clipboard:read` | Read text from the clipboard |
 | `clipboard:write` | Put text on the clipboard |
 | `open-url` | Open `https://` links in the default browser |

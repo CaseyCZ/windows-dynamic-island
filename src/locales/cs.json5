@@ -1043,6 +1043,8 @@
     },
     permission: {
       userShortcuts: "Vybírat a spouštět EXE soubory, které sami vyberete",
+      probe: "Kontrolovat vámi uloženou HTTPS adresu ({key})",
+      probeSave: "Uložit adresu",
       // {host}: e.g. api.github.com
       network: "Připojit se k {host}",
       clipboardRead: "Číst obsah schránky",
@@ -1059,6 +1061,9 @@
       mediaControl: "Přehrávat, pozastavovat a přeskakovat média",
     },
     page: {
+      bubble: "Zobrazovat bublinu",
+      autoHeight: "Přizpůsobovat výšku panelu",
+      autoHeightHint: "Automatická výška podle obsahu pluginu, nejvýše do limitu ostrůvku.",
       background: "Pozadí",
       version: "Verze",
       about: "O pluginu",
