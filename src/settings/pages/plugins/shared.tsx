@@ -279,7 +279,6 @@ function TextSetting({ value, secret, onChange }: { value: string; secret?: bool
 	);
 }
 
-
 function ProbeSetting({ value, onChange }: { value: string; onChange: (v: string) => void }) {
 	const t = useT();
 	const [text, setText] = useState(value);

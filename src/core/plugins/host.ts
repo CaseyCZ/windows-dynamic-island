@@ -17,8 +17,8 @@ import { useSyncExternalStore } from "react";
 import { command, getProvider, onEvent, subscribeProviders } from "../bridge";
 import { languageSetting, matchLocale, resolveLocale } from "../i18n";
 import { getSettings, readSetting, setSetting, subscribeSettings, type Values } from "../settings";
-import { pluginModuleId, pluginProbeKey, pluginSettingKey } from "./store";
 import { panelHeight } from "./panelHeight";
+import { pluginModuleId, pluginProbeKey, pluginSettingKey } from "./store";
 import type { PluginInfo, PluginSettingDef, PluginView, Segment } from "./types";
 
 const PROTOCOL = 1;

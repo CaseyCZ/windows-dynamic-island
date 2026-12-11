@@ -64,6 +64,18 @@ pub fn set_setting(app: AppHandle, key: String, value: Value) {
     set(&app, &key, value);
 }
 
+/// Revoke user-owned endpoint grants when a plugin is removed.
+pub fn remove_prefix(app: &AppHandle, prefix: &str) {
+    let settings = app.state::<Settings>();
+    let snapshot = {
+        let mut data = settings.data.lock().unwrap();
+        data.retain(|key, _| !key.starts_with(prefix));
+        settings.save(&data);
+        data.clone()
+    };
+    let _ = app.emit(CHANGED_EVENT, snapshot);
+}
+
 /// Store and broadcast a setting (backend side of `setSetting`).
 pub fn set(app: &AppHandle, key: &str, value: Value) {
     let settings = app.state::<Settings>();

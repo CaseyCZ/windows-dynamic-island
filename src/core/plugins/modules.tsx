@@ -74,9 +74,7 @@ export function usePluginEntries(modules: IslandModule[]): ModuleEntry[] {
 	return useMemo(
 		() =>
 			modules.flatMap((module) =>
-				module.plugin
-					? [{ module, view: toView(module, views[module.id], t(module.title), generation, values) }]
-					: [],
+				module.plugin ? [{ module, view: toView(module, views[module.id], t(module.title), generation, values) }] : [],
 			),
 		[modules, views, t, generation, values],
 	);

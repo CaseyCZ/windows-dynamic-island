@@ -501,6 +501,7 @@ pub async fn plugin_uninstall(app: AppHandle, id: String) -> Result<(), String> 
         }
         let _ = std::fs::remove_file(plugins.data_path(&id));
         let _ = std::fs::remove_file(plugins.shortcuts_path(&id));
+        crate::settings::remove_prefix(&handle, &format!("plugin.{id}.probe."));
         plugins.refresh();
         Ok(())
     })
