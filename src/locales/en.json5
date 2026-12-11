@@ -346,7 +346,17 @@
     noPulls: "No open pull requests",
     noCommits: "No commits yet",
     noReleases: "No releases yet",
+    noActions: "No workflow runs yet",
+    action: {
+      running: "Workflow started",
+      queued: "Queued",
+      success: "Workflow succeeded",
+      failure: "Workflow failed",
+      cancelled: "Workflow cancelled",
+      other: "Other status",
+    },
     tab: {
+      actions: "Actions",
       issues: "Issues",
       pulls: "PRs",
       commits: "Commits",
@@ -354,9 +364,13 @@
     },
     showBubble: {
       label: "Side bubble",
-      desc: "Shows the total of open issues next to the island.",
+      desc: "Shows failed repositories in red, running workflows in amber, otherwise open issues.",
     },
     notify: {
+      actions: {
+        label: "Notify on workflow changes",
+        desc: "Shows a brief alert for workflow status changes.",
+      },
       title: "Notifications",
       desc: "Expands the island for a few seconds when something new shows up. Each repository can override these in its options.",
       issues: {

@@ -342,7 +342,17 @@
     noPulls: "没有未合并的 PR",
     noCommits: "暂无提交",
     noReleases: "暂无发布",
+    noActions: "暂无工作流运行",
+    action: {
+      running: "工作流已开始",
+      queued: "排队中",
+      success: "工作流成功",
+      failure: "工作流失败",
+      cancelled: "工作流取消",
+      other: "其他状态",
+    },
     tab: {
+      actions: "Actions",
       issues: "Issue",
       pulls: "PR",
       commits: "提交",
@@ -350,9 +360,13 @@
     },
     showBubble: {
       label: "侧边气泡",
-      desc: "在灵动岛旁显示未解决 Issue 总数。",
+      desc: "红色表示失败的仓库，黄色表示运行中的工作流，否则显示开放议题。",
     },
     notify: {
+      actions: {
+        label: "通知工作流状态变化",
+        desc: "工作流状态变化时短暂展开。",
+      },
       title: "通知",
       desc: "有新内容时展开灵动岛几秒钟。每个仓库可在其选项中单独设置。",
       issues: {

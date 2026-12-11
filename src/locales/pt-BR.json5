@@ -319,7 +319,17 @@
     noPulls: "Nenhum pull request aberto",
     noCommits: "Nenhum commit ainda",
     noReleases: "Nenhuma release ainda",
+    noActions: "Nenhuma execução",
+    action: {
+      running: "Execução iniciada",
+      queued: "Na fila",
+      success: "Execução bem-sucedida",
+      failure: "Falha na execução",
+      cancelled: "Execução cancelada",
+      other: "Outro estado",
+    },
     tab: {
+      actions: "Actions",
       issues: "Issues",
       pulls: "PRs",
       commits: "Commits",
@@ -327,9 +337,13 @@
     },
     showBubble: {
       label: "Bolinha lateral",
-      desc: "Mostra o total de issues abertas ao lado da ilha.",
+      desc: "Repositórios com falha em vermelho, execuções em andamento em amarelo, senão issues abertas.",
     },
     notify: {
+      actions: {
+        label: "Notificar mudanças nas execuções",
+        desc: "Mostra um aviso breve quando o estado muda.",
+      },
       title: "Notificações",
       desc: "Abre a ilha por alguns segundos quando aparece algo novo. Cada repositório pode mudar isso nas suas opções.",
       issues: {

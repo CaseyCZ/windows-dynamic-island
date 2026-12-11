@@ -313,7 +313,14 @@ function EntryText({ kind, entry }: { kind: GithubKind; entry: GithubEntry }) {
 		const status = actionStatus(entry.id);
 		return (
 			<>
-				<span className={cn("font-semibold", status === "success" && "text-ok", status === "failure" && "text-danger", status === "running" && "text-warn")}>
+				<span
+					className={cn(
+						"font-semibold",
+						status === "success" && "text-ok",
+						status === "failure" && "text-danger",
+						status === "running" && "text-warn",
+					)}
+				>
 					{t(`github.action.${status}`)}
 				</span>{" · "}
 				{entry.title}

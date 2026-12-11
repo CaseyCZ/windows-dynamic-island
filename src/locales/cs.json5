@@ -346,7 +346,17 @@
     noPulls: "Žádné otevřené pull requesty",
     noCommits: "Zatím žádné commity",
     noReleases: "Zatím žádná vydání",
+    noActions: "Zatím žádná sestavení",
+    action: {
+      running: "Sestavení zahájeno",
+      queued: "Ve frontě",
+      success: "Sestavení úspěšné",
+      failure: "Sestavení selhalo",
+      cancelled: "Sestavení zrušeno",
+      other: "Jiný stav",
+    },
     tab: {
+      actions: "Actions",
       issues: "Hlášení",
       pulls: "Pull requesty",
       commits: "Commity",
@@ -354,9 +364,13 @@
     },
     showBubble: {
       label: "Postranní bublina",
-      desc: "Zobrazuje počet otevřených hlášení vedle ostrůvku.",
+      desc: "Červeně neúspěšné repozitáře, oranžově probíhající sestavení, jinak otevřená hlášení.",
     },
     notify: {
+      actions: {
+        label: "Upozornit na změny sestavení",
+        desc: "Krátce rozbalí ostrůvek při změně stavu sestavení.",
+      },
       title: "Oznámení",
       desc: "Rozbalí ostrůvek na několik sekund, když se objeví něco nového. Každý repozitář může mít vlastní nastavení.",
       issues: {
