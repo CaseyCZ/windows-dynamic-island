@@ -12,7 +12,16 @@ import { useT } from "../i18n";
 import { inOrder, layoutSettings, readSetting, useSettings } from "../settings";
 import type { IslandModule, ModuleEntry, ModuleView } from "../types";
 import { usePluginViews } from "./host";
-import { isRunnable, pluginKey, pluginModuleId, pluginUrl, usePluginGeneration, usePlugins } from "./store";
+import {
+	isRunnable,
+	pluginAutoHeightKey,
+	pluginBubbleKey,
+	pluginKey,
+	pluginModuleId,
+	pluginUrl,
+	usePluginGeneration,
+	usePlugins,
+} from "./store";
 import type { PluginInfo, PluginModuleDef, PluginView } from "./types";
 
 /** Never called: the controller takes plugin views from `usePluginEntries`. */
@@ -60,20 +69,32 @@ export function useOrderedModules(values: Record<string, unknown>): IslandModule
 export function usePluginEntries(modules: IslandModule[]): ModuleEntry[] {
 	const views = usePluginViews();
 	const generation = usePluginGeneration();
+	const values = useSettings();
 	const t = useT();
 	return useMemo(
 		() =>
 			modules.flatMap((module) =>
-				module.plugin ? [{ module, view: toView(module, views[module.id], t(module.title), generation) }] : [],
+				module.plugin
+					? [{ module, view: toView(module, views[module.id], t(module.title), generation, values) }]
+					: [],
 			),
-		[modules, views, t, generation],
+		[modules, views, t, generation, values],
 	);
 }
 
-function toView(module: IslandModule, view: PluginView | undefined, title: string, generation: number): ModuleView {
+function toView(
+	module: IslandModule,
+	view: PluginView | undefined,
+	title: string,
+	generation: number,
+	values: Record<string, unknown>,
+): ModuleView {
 	const { plugin, def } = module.plugin as NonNullable<IslandModule["plugin"]>;
 	const icon = <PluginIcon pluginId={plugin.id} path={view?.icon ?? def.icon ?? plugin.manifest?.icon} />;
 	const compact = view?.compact;
+	const fallbackBubble =
+		values[pluginBubbleKey(plugin.id)] === true && !plugin.manifest?.settings.some((s) => s.key === "bubble");
+	const measuredHeight = values[pluginAutoHeightKey(plugin.id)] !== false ? view?.panelHeight : undefined;
 	// Developer mode reloads the panel on every refresh, so a rebuild shows up.
 	const reload = plugin.dev ? `?v=${generation}` : "";
 	return {
@@ -91,6 +112,8 @@ function toView(module: IslandModule, view: PluginView | undefined, title: strin
 			<span className="flex items-center text-[12px] font-bold">
 				<Segments pluginId={plugin.id} segments={view.ambient} />
 			</span>
+		) : fallbackBubble ? (
+			icon
 		) : undefined,
 		expanded: def.panel ? (
 			<PluginFrame
@@ -105,7 +128,7 @@ function toView(module: IslandModule, view: PluginView | undefined, title: strin
 		) : (
 			<div className="grid h-full place-items-center text-[13px] text-text-dim">{title}</div>
 		),
-		expandedSize: def.size,
+		expandedSize: measuredHeight === undefined ? def.size : { width: def.size?.width ?? 560, height: measuredHeight },
 		accent: view?.accent,
 		activityKey: view?.activityKey,
 		attention: view?.attention,

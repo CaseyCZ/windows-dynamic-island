@@ -300,6 +300,76 @@
 		}),
 	});
 
+	// Measure actual content rather than body.scrollHeight, which is at least
+	// the iframe height and would prevent a panel from shrinking again.
+	function observePanelHeight() {
+		if (info.context !== "panel" || !document.body) return;
+		let queued = false;
+		let previous = 0;
+		const watched = new Set();
+		const resize = new ResizeObserver(schedule);
+		function measure() {
+			queued = false;
+			const body = document.body;
+			if (!body) return;
+			const children = new Set(
+				Array.from(body.children).filter((el) => !["SCRIPT", "STYLE", "LINK"].includes(el.tagName)),
+			);
+			for (const el of watched) {
+				if (!children.has(el)) {
+					resize.unobserve(el);
+					watched.delete(el);
+				}
+			}
+			for (const el of children) {
+				if (!watched.has(el)) {
+					resize.observe(el);
+					watched.add(el);
+				}
+			}
+			let bottom = 0;
+			for (const el of children) {
+				const style = getComputedStyle(el);
+				if (style.display === "none" || style.position === "fixed") continue;
+				const rect = el.getBoundingClientRect();
+				bottom = Math.max(bottom, rect.bottom + window.scrollY + (Number.parseFloat(style.marginBottom) || 0));
+			}
+			if (bottom <= 0) return;
+			const style = getComputedStyle(body);
+			const height = Math.max(
+				120,
+				Math.min(
+					510,
+					Math.ceil(
+						bottom + (Number.parseFloat(style.paddingBottom) || 0) + (Number.parseFloat(style.marginBottom) || 0) + 2,
+					),
+				),
+			);
+			if (Math.abs(height - previous) < 3) return;
+			previous = height;
+			call("panel.resize", { height }).catch(() => {});
+		}
+		function schedule() {
+			if (queued) return;
+			queued = true;
+			requestAnimationFrame(measure);
+		}
+		resize.observe(document.body);
+		new MutationObserver(schedule).observe(document.body, {
+			childList: true,
+			subtree: true,
+			attributes: true,
+			characterData: true,
+		});
+		window.addEventListener("resize", schedule);
+		schedule();
+	}
+	ready.then(() => {
+		if (document.readyState === "loading")
+			document.addEventListener("DOMContentLoaded", observePanelHeight, { once: true });
+		else observePanelHeight();
+	});
+
 	Object.defineProperty(window, "island", { value: island, enumerable: true });
 	post({ type: "hello", sdk: SDK });
 })();
