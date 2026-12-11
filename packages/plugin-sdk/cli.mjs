@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, relative, resolve, sep } from "node:path";
 import { deflateRawSync } from "node:zlib";
 
-const SDK = [1, 4];
+const SDK = [1, 5];
 const ID = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const PATH_VARS = ["$HOME", "$APPDATA", "$LOCALAPPDATA", "$DOCUMENTS", "$PROGRAMFILES"];
@@ -74,6 +74,7 @@ function validLaunch(target) {
 }
 
 function validPermission(p) {
+	if (p.startsWith("probe:")) return /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/.test(p.slice(6));
 	if (["clipboard:read", "clipboard:write", "open-url", "media:control", "apps:user-shortcuts"].includes(p))
 		return true;
 	if (p.startsWith("launch:")) return validLaunch(p.slice(7));

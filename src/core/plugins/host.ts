@@ -17,11 +17,11 @@ import { useSyncExternalStore } from "react";
 import { command, getProvider, onEvent, subscribeProviders } from "../bridge";
 import { languageSetting, matchLocale, resolveLocale } from "../i18n";
 import { getSettings, readSetting, setSetting, subscribeSettings, type Values } from "../settings";
-import { pluginModuleId, pluginSettingKey } from "./store";
+import { pluginModuleId, pluginProbeKey, pluginSettingKey } from "./store";
 import type { PluginInfo, PluginSettingDef, PluginView, Segment } from "./types";
 
 const PROTOCOL = 1;
-const SDK = "1.4";
+const SDK = "1.5";
 
 export type FrameContext = "background" | "panel";
 
@@ -314,8 +314,9 @@ function messagesFor(plugin: PluginInfo, locale: string) {
 function settingsFor(plugin: PluginInfo, values: Values = getSettings()) {
 	return Object.fromEntries(
 		(plugin.manifest?.settings ?? []).map((def) => {
-			const key = pluginSettingKey(plugin.id, def.key);
-			return [def.key, key in values ? values[key] : def.default];
+			const probe = plugin.granted.includes(`probe:${def.key}`);
+			const key = probe ? pluginProbeKey(plugin.id, def.key) : pluginSettingKey(plugin.id, def.key);
+			return [def.key, key in values ? values[key] : probe ? "" : def.default];
 		}),
 	);
 }
@@ -461,6 +462,7 @@ async function handle(frame: Frame, method: string, p: Params): Promise<unknown>
 		case "settings.set": {
 			const def = frame.plugin.manifest?.settings.find((s) => s.key === p.key);
 			if (!def) throw new Error(`unknown setting '${String(p.key)}'`);
+			if (has(frame, `probe:${def.key}`)) throw new Error("monitoring addresses must be set by the user");
 			setSetting(pluginSettingKey(plugin, def.key), checkSetting(def, p.value));
 			return;
 		}
@@ -487,6 +489,14 @@ async function handle(frame: Frame, method: string, p: Params): Promise<unknown>
 			// Only while the user is looking at the panel: a background can't steal the keyboard.
 			if (frame.context !== "panel") throw new Error("focus is only for panels");
 			return command("focus_island");
+		case "net.probe": {
+			const key = String(p.key ?? "");
+			need(frame, `probe:${key}`);
+			return command("plugin_probe", { plugin, key });
+		}
+		case "island.openSettings":
+			if (frame.context !== "panel") throw new Error("settings can only be opened from a panel");
+			return command("open_settings");
 		case "net.fetch":
 			return command("plugin_fetch", { plugin, request: p });
 		case "clipboard.read":

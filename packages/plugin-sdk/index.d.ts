@@ -84,7 +84,7 @@ export interface AlarmInfo {
 export type MediaAction = "play" | "pause" | "toggle" | "next" | "previous";
 
 export interface IslandSDK {
-	/** SDK version the runtime implements (`"1.4"`). */
+	/** SDK version the runtime implements (`"1.5"`). */
 	readonly sdk: string;
 	/** Resolves once the island has answered; calls made before are queued. */
 	readonly ready: Promise<IslandSDK>;
@@ -155,7 +155,13 @@ export interface IslandSDK {
 	onAlarm(callback: (name: string) => void): Unsubscribe;
 
 	/** `fetch` through the app. Needs `network:<host>`; HTTPS only; redirects are returned, not followed. */
-	readonly net: { fetch(url: string | URL, init?: FetchInit): Promise<FetchResponse> };
+	readonly net: {
+		fetch(url: string | URL, init?: FetchInit): Promise<FetchResponse>;
+		/** SDK 1.5: status only, for the exact URL saved by the user under probe:<key>. */
+		probe(key: string): Promise<{ status: number; elapsedMs: number }>;
+	};
+	/** SDK 1.5: open settings from a visible plugin panel. */
+	openSettings(): Promise<void>;
 	/** Needs `clipboard:read` / `clipboard:write`. */
 	readonly clipboard: { readText(): Promise<string | null>; writeText(text: string): Promise<void> };
 	/** Needs a matching `fs:read:<pattern>`; paths may start with `$HOME`, `$APPDATA`, `$LOCALAPPDATA`, `$DOCUMENTS`, `$PROGRAMFILES`. */

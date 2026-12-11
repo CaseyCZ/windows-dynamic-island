@@ -128,6 +128,9 @@ export const pluginsMock = defineMock({
 			localStorage.setItem(STORAGE, JSON.stringify(all));
 			return result;
 		},
+		plugin_probe: () => {
+			throw new Error("monitoring requires the Windows app");
+		},
 		plugin_fetch: async (args) => {
 			const { plugin, request } = args as { plugin: string; request: { url: string; method?: string } };
 			const host = new URL(request.url).host;

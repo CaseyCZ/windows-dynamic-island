@@ -160,6 +160,7 @@ pub fn run() {
             plugins::plugin_pick_dev_folder,
             plugins::plugins_reload,
             plugins::api::plugin_fetch,
+            plugins::api::plugin_probe,
             plugins::api::plugin_storage,
             plugins::api::plugin_read_file,
             plugins::api::plugin_clipboard,

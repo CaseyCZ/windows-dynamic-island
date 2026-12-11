@@ -75,6 +75,9 @@ export const pluginEnabled = (id: string): SettingDef => ({
 /** Where a plugin setting lives in the settings map. */
 export const pluginSettingKey = (pluginId: string, key: string) => `plugin.${pluginId}.setting.${key}`;
 
+/** A monitoring address saved only in the trusted settings UI. */
+export const pluginProbeKey = (pluginId: string, key: string) => `plugin.${pluginId}.probe.${key}`;
+
 /** The island module id of a plugin's module. */
 export const pluginModuleId = (pluginId: string, moduleId: string) => `plugin:${pluginId}:${moduleId}`;
 

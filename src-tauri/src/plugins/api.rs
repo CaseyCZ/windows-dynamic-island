@@ -43,6 +43,36 @@ pub async fn plugin_fetch(
     blocking(move || net::plugin_fetch(&granted, request)).await
 }
 
+/// SDK 1.5: the address is read only from user-owned settings, never IPC arguments.
+#[tauri::command]
+pub async fn plugin_probe(
+    plugins: State<'_, Plugins>,
+    settings: State<'_, crate::settings::Settings>,
+    plugin: String,
+    key: String,
+) -> Result<net::ProbeResponse, String> {
+    require(&plugins, &plugin, &Permission::Probe(key.clone()))?;
+    let address = settings
+        .get(&format!("plugin.{plugin}.probe.{key}"))
+        .and_then(|v| v.as_str().map(str::to_owned))
+        .filter(|s| !s.is_empty())
+        .ok_or("no address saved by the user")?;
+    // Bound repeated probes even if an untrusted plugin ignores its interval.
+    static RECENT: Mutex<Option<std::collections::BTreeMap<String, std::time::Instant>>> = Mutex::new(None);
+    {
+        let now = std::time::Instant::now();
+        let mut recent = RECENT.lock().unwrap();
+        let recent = recent.get_or_insert_with(Default::default);
+        recent.retain(|_, t| now.duration_since(*t).as_secs() < 15);
+        let scope = format!("{plugin}:{key}");
+        if recent.contains_key(&scope) || recent.len() >= 128 {
+            return Err("probe rate limit: retry later".into());
+        }
+        recent.insert(scope, now);
+    }
+    blocking(move || net::probe(&address)).await
+}
+
 /// `island.storage`: a small key/value store of the plugin's own.
 #[tauri::command]
 pub fn plugin_storage(

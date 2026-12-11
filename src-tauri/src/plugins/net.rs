@@ -141,3 +141,69 @@ pub fn plugin_fetch(granted: &[Permission], req: FetchRequest) -> Result<FetchRe
         body: BASE64.encode(bytes),
     })
 }
+
+
+/// Only an explicit HTTPS endpoint, without embedded credentials or query tokens.
+fn probe_url(text: &str) -> Result<url::Url, String> {
+    if text.len() > 2048 || text.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err("invalid monitoring URL".into());
+    }
+    let url = url::Url::parse(text).map_err(|_| "invalid monitoring URL")?;
+    if url.scheme() != "https"
+        || url.host_str().is_none()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.fragment().is_some()
+        || url.query().is_some()
+    {
+        return Err("use HTTPS without credentials, query or fragment".into());
+    }
+    Ok(url)
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProbeResponse {
+    status: u16,
+    elapsed_ms: u64,
+}
+
+/// Status only: no body, custom request headers or redirects.
+pub fn probe(text: &str) -> Result<ProbeResponse, String> {
+    let url = probe_url(text)?;
+    let start = std::time::Instant::now();
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .https_only(true)
+        .http_status_as_error(false)
+        .max_redirects(0)
+        .timeout_global(Some(Duration::from_secs(10)))
+        .user_agent(USER_AGENT)
+        .build()
+        .into();
+    let res = agent.get(url.as_str()).call().map_err(|e| e.to_string())?;
+    Ok(ProbeResponse {
+        status: res.status().as_u16(),
+        elapsed_ms: start.elapsed().as_millis() as u64,
+    })
+}
+
+#[cfg(test)]
+mod probe_tests {
+    use super::*;
+
+    #[test]
+    fn accepts_https_health_endpoints_only() {
+        assert!(probe_url("https://example.com:8443/health").is_ok());
+        assert!(probe_url("https://192.168.1.10/ready").is_ok());
+        for text in [
+            "http://example.com",
+            "file:///etc/passwd",
+            "https://user:pass@example.com/",
+            "https://example.com/?token=secret",
+            "https://example.com/#fragment",
+            "https://example.com/\nother",
+        ] {
+            assert!(probe_url(text).is_err(), "{text}");
+        }
+    }
+}

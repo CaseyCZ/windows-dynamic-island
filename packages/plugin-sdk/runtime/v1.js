@@ -10,7 +10,7 @@
  * Types: `@windows-island/plugin-sdk` (packages/plugin-sdk/index.d.ts).
  */
 (() => {
-	const SDK = "1.4";
+	const SDK = "1.5";
 	const PROTOCOL = 1;
 
 	if (window.parent === window) {
@@ -255,7 +255,8 @@
 		}),
 		onAlarm: (callback) => on("alarm", callback),
 
-		net: Object.freeze({ fetch: fetchVia }),
+		net: Object.freeze({ fetch: fetchVia, probe: (key) => call("net.probe", { key: String(key) }) }),
+		openSettings: () => call("island.openSettings"),
 		clipboard: Object.freeze({
 			readText: () => call("clipboard.read"),
 			writeText: (text) => call("clipboard.write", { text: String(text) }),

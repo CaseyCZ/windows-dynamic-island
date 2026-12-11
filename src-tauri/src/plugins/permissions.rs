@@ -39,6 +39,8 @@ pub enum Permission {
     MediaControl,
     /// Choose and launch executables through the host's native dialog.
     UserShortcuts,
+    /// Check a user-saved HTTPS endpoint, status only.
+    Probe(String),
 }
 
 impl Permission {
@@ -54,6 +56,7 @@ impl Permission {
                 let (kind, value) = text.split_once(':').ok_or_else(bad)?;
                 match kind {
                     "network" if valid_host_pattern(value) => Self::Network(value.to_string()),
+                    "probe" if valid_probe_key(value) => Self::Probe(value.to_owned()),
                     "fs" => {
                         let pattern = value.strip_prefix("read:").ok_or_else(bad)?;
                         if !valid_path_pattern(pattern) {
@@ -74,6 +77,13 @@ impl Permission {
         };
         Ok(permission)
     }
+}
+
+fn valid_probe_key(key: &str) -> bool {
+    (1..=32).contains(&key.len())
+        && key.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        && !key.starts_with('-')
+        && !key.ends_with('-')
 }
 
 /// `example.com`, `api.example.com`, `*.example.com`, optionally `:port`.
@@ -259,6 +269,16 @@ mod tests {
             "shell",
         ] {
             assert!(Permission::parse(p).is_err(), "{p}");
+        }
+    }
+
+    #[test]
+    fn probe_is_not_a_network_grant() {
+        let p = Permission::parse("probe:target1").unwrap();
+        assert_eq!(p, Permission::Probe("target1".into()));
+        assert!(!allows_host(&[p], "example.com", None));
+        for invalid in ["probe:*", "probe:../server", "probe:", "probe:a.b", "probe:-a"] {
+            assert!(Permission::parse(invalid).is_err());
         }
     }
 
