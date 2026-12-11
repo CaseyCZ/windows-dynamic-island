@@ -18,6 +18,7 @@
 
 mod autostart;
 mod dialog;
+mod durable_json;
 mod display;
 mod file_drop;
 mod glass;

@@ -1,5 +1,4 @@
 //! User-selected executable shortcuts. The plugin never supplies a path or arguments.
-use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
@@ -40,21 +39,13 @@ fn executable(path: &Path) -> Result<PathBuf, String> {
 }
 
 fn read(path: &Path) -> Result<Vec<Shortcut>, String> {
-    match std::fs::read_to_string(path) {
-        Ok(text) => serde_json::from_str(&text).map_err(|e| e.to_string()),
-        Err(e) if e.kind() == ErrorKind::NotFound => Ok(Vec::new()),
-        Err(e) => Err(e.to_string()),
-    }
+    crate::durable_json::read(path)
+        .map(|value| value.unwrap_or_default())
+        .map_err(|e| e.to_string())
 }
 
 fn save(path: &Path, items: &[Shortcut]) -> Result<(), String> {
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    }
-    let tmp = path.with_extension("json.tmp");
-    std::fs::write(&tmp, serde_json::to_string_pretty(items).map_err(|e| e.to_string())?)
-        .map_err(|e| e.to_string())?;
-    std::fs::rename(tmp, path).map_err(|e| e.to_string())
+    crate::durable_json::write(path, &items.to_vec()).map_err(|e| e.to_string())
 }
 
 fn rename(item: &mut Shortcut, name: &str) -> Result<(), String> {

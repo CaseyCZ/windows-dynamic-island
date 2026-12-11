@@ -25,10 +25,13 @@ impl Settings {
             .app_config_dir()
             .unwrap_or_else(|_| std::env::temp_dir())
             .join("settings.json");
-        let data = std::fs::read_to_string(&path)
-            .ok()
-            .and_then(|t| serde_json::from_str::<Map<String, Value>>(&t).ok())
-            .unwrap_or_default();
+        let data = match crate::durable_json::read(&path) {
+            Ok(value) => value.unwrap_or_default(),
+            Err(e) => {
+                log::error!("Settings could not be recovered; refusing to overwrite: {e}");
+                Map::new()
+            }
+        };
         Self {
             path,
             data: Mutex::new(data),
@@ -44,13 +47,8 @@ impl Settings {
         self.data.lock().unwrap().clone()
     }
 
-    fn save(&self, data: &Map<String, Value>) {
-        if let Some(dir) = self.path.parent() {
-            let _ = std::fs::create_dir_all(dir);
-        }
-        if let Ok(text) = serde_json::to_string_pretty(data) {
-            let _ = std::fs::write(&self.path, text);
-        }
+    fn save(&self, data: &Map<String, Value>) -> std::io::Result<()> {
+        crate::durable_json::write(&self.path, data)
     }
 }
 
@@ -70,7 +68,9 @@ pub fn remove_prefix(app: &AppHandle, prefix: &str) {
     let snapshot = {
         let mut data = settings.data.lock().unwrap();
         data.retain(|key, _| !key.starts_with(prefix));
-        settings.save(&data);
+        if let Err(e) = settings.save(&data) {
+            log::error!("Settings not saved: {e}");
+        }
         data.clone()
     };
     let _ = app.emit(CHANGED_EVENT, snapshot);
@@ -82,7 +82,9 @@ pub fn set(app: &AppHandle, key: &str, value: Value) {
     let snapshot = {
         let mut data = settings.data.lock().unwrap();
         data.insert(key.to_string(), value);
-        settings.save(&data);
+        if let Err(e) = settings.save(&data) {
+            log::error!("Settings not saved: {e}");
+        }
         data.clone()
     };
     let _ = app.emit(CHANGED_EVENT, snapshot);

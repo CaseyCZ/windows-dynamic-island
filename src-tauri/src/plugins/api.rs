@@ -20,7 +20,7 @@ const MAX_STORAGE_BYTES: usize = 1024 * 1024;
 const MAX_READ_BYTES: u64 = 5 * 1024 * 1024;
 
 /// Serializes storage writes (read-modify-write of one file per plugin).
-static STORAGE: Mutex<()> = Mutex::new(());
+pub(super) static STORAGE: Mutex<()> = Mutex::new(());
 
 fn require(plugins: &Plugins, plugin: &str, permission: &Permission) -> Result<(), String> {
     if plugins.granted(plugin).contains(permission) {
@@ -82,14 +82,13 @@ pub fn plugin_storage(
     key: Option<String>,
     value: Option<Value>,
 ) -> Result<Value, String> {
+    let _lock = STORAGE.lock().unwrap();
     if plugins.get(&plugin).is_none_or(|p| !p.ok()) {
         return Err("unknown plugin".into());
     }
     let path = plugins.data_path(&plugin);
-    let _lock = STORAGE.lock().unwrap();
-    let mut data: Map<String, Value> = std::fs::read_to_string(&path)
-        .ok()
-        .and_then(|t| serde_json::from_str(&t).ok())
+    let mut data: Map<String, Value> = crate::durable_json::read(&path)
+        .map_err(|e| format!("plugin data cannot be recovered: {e}"))?
         .unwrap_or_default();
     let key = || key.clone().ok_or("missing key");
     match op.as_str() {
@@ -108,10 +107,7 @@ pub fn plugin_storage(
     if text.len() > MAX_STORAGE_BYTES {
         return Err("storage is full (1 MB)".into());
     }
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    }
-    std::fs::write(&path, text).map_err(|e| e.to_string())?;
+    crate::durable_json::write(&path, &data).map_err(|e| e.to_string())?;
     Ok(Value::Null)
 }
 

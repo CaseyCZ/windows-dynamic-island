@@ -5,9 +5,7 @@ name: Test build
 # released. Run it by hand from the Actions tab, picking the branch. Unlike
 # release.yml it never touches a GitHub release or `latest.json`.
 #
-# The build has no updater artifacts (no signing key needed). The installed app
-# still checks for updates as usual, so it moves to the latest release if that
-# one has a higher version.
+# The build has no updater artifacts. Fork builds disable upstream auto-updates.
 on:
   workflow_dispatch:
 
