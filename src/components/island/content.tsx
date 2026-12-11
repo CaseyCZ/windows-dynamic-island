@@ -4,7 +4,7 @@ import { cn } from "../../core/cn";
 import { type IslandController, LAUNCHER } from "../../core/useIslandController";
 import { IdleClock } from "../IdleClock";
 import { activityClockTimer } from "./activityClock";
-import type { Variant } from "./geometry";
+import { PLUGIN_PANEL_CHROME, type Variant } from "./geometry";
 import { Launcher } from "./Launcher";
 import { Tabs } from "./Tabs";
 
@@ -87,6 +87,9 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 	}
 
 	if ((mode === "expanded" || mode === "peek") && (focused || ctl.launcher)) {
+		const pluginPanel = !ctl.launcher && !!focused?.module.plugin?.def.panel;
+		const chrome = PLUGIN_PANEL_CHROME;
+		const bottomTabs = mode === "expanded" && v.tabsAtBottom;
 		const tabs = mode === "expanded" && (
 			<Tabs
 				entries={ctl.tabs}
@@ -103,12 +106,33 @@ export function islandContent(ctl: IslandController, look: Appearance, v: Varian
 		return {
 			key: ctl.launcher ? `big:${LAUNCHER}` : `big:${focused?.module.id}`,
 			node: (
-				<div className={cn("flex h-full flex-col px-5 pt-3.5 pb-4.5", v.tabsAtBottom && "pb-2")}>
-					{!v.tabsAtBottom && tabs}
-					<div className="min-h-0 flex-1">
+				<div
+					className={cn("flex h-full flex-col px-5 pt-3.5 pb-4.5", v.tabsAtBottom && "pb-2")}
+					style={
+						pluginPanel
+							? { paddingTop: chrome.top, paddingBottom: bottomTabs ? chrome.bottomWithTabs : chrome.bottom }
+							: undefined
+					}
+				>
+					{!v.tabsAtBottom &&
+						(pluginPanel && tabs ? (
+							<div className="shrink-0" style={{ height: chrome.topTabs }}>
+								{tabs}
+							</div>
+						) : (
+							tabs
+						))}
+					<div className={cn("min-h-0 flex-1", pluginPanel && "overflow-hidden")}>
 						{ctl.launcher ? <Launcher entries={ctl.entries} onSelect={ctl.setTab} /> : focused?.view.expanded}
 					</div>
-					{v.tabsAtBottom && tabs}
+					{v.tabsAtBottom &&
+						(pluginPanel && tabs ? (
+							<div className="shrink-0" style={{ height: chrome.bottomTabs }}>
+								{tabs}
+							</div>
+						) : (
+							tabs
+						))}
 				</div>
 			),
 		};

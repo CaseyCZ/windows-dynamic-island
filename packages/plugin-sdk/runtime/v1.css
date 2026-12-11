@@ -34,11 +34,25 @@
 html,
 body {
 	margin: 0;
-	height: 100%;
 	/* The island shows through. */
 	background: transparent;
-	overflow: hidden;
 	user-select: none;
+}
+
+/* The viewport can be smaller than a plugin's content, even after auto-fit.
+ * Keep the document scrollable; full-height custom layouts may override this. */
+html {
+	height: 100%;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(245, 245, 247, 0.3) transparent;
+}
+
+body {
+	height: auto;
+	min-height: 100%;
+	overflow: visible;
 }
 
 button {

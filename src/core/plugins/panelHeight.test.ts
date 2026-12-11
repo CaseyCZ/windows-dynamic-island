@@ -7,5 +7,5 @@ test("rejects malformed panel sizes and clamps finite heights", () => {
 	expect(panelHeight(NaN)).toBeUndefined();
 	expect(panelHeight(-50)).toBe(120);
 	expect(panelHeight(222.1)).toBe(223);
-	expect(panelHeight(9000)).toBe(510);
+	expect(panelHeight(9000)).toBe(560);
 });

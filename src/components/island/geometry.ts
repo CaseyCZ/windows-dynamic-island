@@ -111,6 +111,23 @@ export function shiftY(v: Variant, g: Geo, mode: IslandMode): number {
 	return 0;
 }
 
+/** Plugin sizes describe the iframe viewport, not the surrounding island.
+ * Keep these in sync with the explicit panel padding and tab wrapper in content.tsx.
+ */
+export const PLUGIN_PANEL_CHROME = {
+	top: 14,
+	bottom: 18,
+	bottomWithTabs: 8,
+	topTabs: 40,
+	bottomTabs: 38,
+} as const;
+
+export function pluginPanelChrome(v: Variant, mode: IslandMode): number {
+	const c = PLUGIN_PANEL_CHROME;
+	if (mode !== "expanded") return c.top + c.bottom;
+	return v.tabsAtBottom ? c.top + c.bottomWithTabs + c.bottomTabs : c.top + c.bottom + c.topTabs;
+}
+
 /** The island's size and shape in a given mode. */
 export function geometry(
 	v: Variant,
@@ -118,6 +135,7 @@ export function geometry(
 	mode: IslandMode,
 	bigSize: { width: number; height: number } | undefined,
 	primary: ModuleEntry | undefined,
+	pluginPanel = false,
 ): Geo {
 	switch (mode) {
 		case "tucked":
@@ -140,7 +158,7 @@ export function geometry(
 		case "peek":
 		case "expanded": {
 			const size = bigSize ?? v.expanded;
-			const extra = mode === "expanded" ? v.tabBar : 0;
+			const extra = pluginPanel ? pluginPanelChrome(v, mode) : mode === "expanded" ? v.tabBar : 0;
 			return { ...v.expanded, width: size.width, height: Math.min(size.height + extra, MAX_HEIGHT) };
 		}
 	}

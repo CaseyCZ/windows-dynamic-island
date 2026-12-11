@@ -339,13 +339,13 @@
 			const height = Math.max(
 				120,
 				Math.min(
-					510,
+					560,
 					Math.ceil(
-						bottom + (Number.parseFloat(style.paddingBottom) || 0) + (Number.parseFloat(style.marginBottom) || 0) + 2,
+						bottom + (Number.parseFloat(style.paddingBottom) || 0) + (Number.parseFloat(style.marginBottom) || 0) + 8,
 					),
 				),
 			);
-			if (Math.abs(height - previous) < 3) return;
+			if (Math.abs(height - previous) < 2) return;
 			previous = height;
 			call("panel.resize", { height }).catch(() => {});
 		}

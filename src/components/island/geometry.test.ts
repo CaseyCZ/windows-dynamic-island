@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Appearance } from "../../core/appearance";
 import { musicLayout } from "../../core/musicLayout";
-import { geometry, MAX_HEIGHT, shiftY, variantOf } from "./geometry";
+import { geometry, MAX_HEIGHT, pluginPanelChrome, shiftY, variantOf } from "./geometry";
 
 const look = { style: "dynamic" } as Appearance;
 const v = variantOf(look);
@@ -20,6 +20,25 @@ describe("geometry", () => {
 	test("peek has no tab bar and is clamped too", () => {
 		expect(geometry(v, look, "peek", { width: 560, height: 200 }, undefined).height).toBe(200);
 		expect(geometry(v, look, "peek", { width: 560, height: 900 }, undefined).height).toBe(MAX_HEIGHT);
+	});
+});
+
+describe("plugin viewport", () => {
+	test("reserves all chrome for top tabs, bottom tabs and peeks", () => {
+		const size = { width: 560, height: 220 };
+		const win = { style: "windows", tabsPosition: "bottom" } as Appearance;
+		for (const [variant, appearance, mode, chrome] of [
+			[v, look, "expanded", 72],
+			[variantOf(win), win, "expanded", 60],
+			[v, look, "peek", 32],
+		] as const) {
+			expect(pluginPanelChrome(variant, mode)).toBe(chrome);
+			expect(geometry(variant, appearance, mode, size, undefined, true).height).toBe(size.height + chrome);
+		}
+	});
+
+	test("large panels are limited to the shell cap and can scroll in the iframe", () => {
+		expect(geometry(v, look, "expanded", { width: 560, height: 900 }, undefined, true).height).toBe(MAX_HEIGHT);
 	});
 });
 
