@@ -77,7 +77,10 @@ pub async fn check_update(app: AppHandle) -> Result<Option<String>, String> {
     if crate::store::IS_STORE {
         return Err("store".into());
     }
-    if FORK_MANUAL_UPDATES || app.try_state::<Pending>().is_none() {
+    if FORK_MANUAL_UPDATES {
+        return Err("fork".into());
+    }
+    if app.try_state::<Pending>().is_none() {
         return Err("dev".into());
     }
     check(&app).await.map_err(|e| {

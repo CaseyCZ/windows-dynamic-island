@@ -13,6 +13,15 @@ fn read_one<T: DeserializeOwned>(path: &Path) -> io::Result<T> {
     serde_json::from_slice(&bytes).map_err(io::Error::other)
 }
 
+/// Authorization stores must fail closed instead of restoring old grants.
+pub fn read_primary<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
+    match read_one(path) {
+        Ok(value) => Ok(Some(value)),
+        Err(e) if e.kind() == io::ErrorKind::NotFound && !backup_path(path).exists() => Ok(None),
+        Err(e) => Err(e),
+    }
+}
+
 /// Missing files are distinct from corrupt files. Never silently replace corrupt data.
 pub fn read<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
     match read_one(path) {
@@ -46,7 +55,7 @@ pub fn write<T: Serialize + DeserializeOwned>(path: &Path, value: &T) -> io::Res
     let bytes = serde_json::to_vec_pretty(value).map_err(io::Error::other)?;
     // Refuse to overwrite the only corrupt copy; an intact backup is sufficient
     // for recovery, but must never itself be overwritten with corrupt bytes.
-    read::<T>(path)?;
+    let _ = read::<T>(path)?;
     if let Ok(previous) = std::fs::read(path)
         && serde_json::from_slice::<T>(&previous).is_ok()
     {
@@ -74,6 +83,7 @@ mod tests {
         write(&path, &json!({"n": 2})).unwrap();
         assert_eq!(read::<serde_json::Value>(&path).unwrap(), Some(json!({"n": 2})));
         std::fs::write(&path, b"broken").unwrap();
+        assert!(read_primary::<serde_json::Value>(&path).is_err());
         assert_eq!(read::<serde_json::Value>(&path).unwrap(), Some(json!({"n": 1})));
         write(&path, &json!({"n": 3})).unwrap();
         assert_eq!(read::<serde_json::Value>(&path).unwrap(), Some(json!({"n": 3})));

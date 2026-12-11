@@ -39,7 +39,7 @@ fn executable(path: &Path) -> Result<PathBuf, String> {
 }
 
 fn read(path: &Path) -> Result<Vec<Shortcut>, String> {
-    crate::durable_json::read(path)
+    crate::durable_json::read_primary(path)
         .map(|value| value.unwrap_or_default())
         .map_err(|e| e.to_string())
 }

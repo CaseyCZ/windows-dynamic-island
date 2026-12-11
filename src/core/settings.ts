@@ -83,7 +83,15 @@ export function setSetting<T>(def: SettingDef<T> | string, value: T) {
 	values = { ...values, [key]: value }; // optimistic
 	notify();
 	if (isTauri) {
-		command("set_setting", { key, value });
+		void command("set_setting", { key, value }).catch(async (error) => {
+			console.error("Settings could not be saved", error);
+			try {
+				values = (await command<Values>("get_settings")) ?? {};
+				notify();
+			} catch (reloadError) {
+				console.error("Settings could not be reloaded", reloadError);
+			}
+		});
 	} else {
 		try {
 			localStorage.setItem(LOCAL_KEY, JSON.stringify(values));

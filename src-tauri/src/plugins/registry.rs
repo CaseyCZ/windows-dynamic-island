@@ -56,7 +56,7 @@ impl Registry {
     }
 
     pub fn load(path: &Path) -> Self {
-        match crate::durable_json::read(path) {
+        match crate::durable_json::read_primary(path) {
             Ok(value) => value.unwrap_or_default(),
             Err(e) => {
                 log::error!("Plugin registry cannot be recovered: {e}");
@@ -67,6 +67,7 @@ impl Registry {
 
     /// Written to a temporary file first, so a crash never leaves half a registry.
     pub fn save(&self, path: &Path) -> Result<(), String> {
+        crate::durable_json::read_primary::<Self>(path).map_err(|e| e.to_string())?;
         crate::durable_json::write(path, self).map_err(|e| e.to_string())
     }
 }

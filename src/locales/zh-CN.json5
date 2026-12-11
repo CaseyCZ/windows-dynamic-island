@@ -81,6 +81,7 @@
       source: "源代码",
       license: "开源许可",
       updates: {
+        fork: "此测试版本需手动安装更新；已禁用原项目自动更新。",
         label: "检查更新",
         idle: "检查是否有新版本发布。",
         checking: "正在检查更新…",
@@ -1077,6 +1078,7 @@
       unverified: "开发者模式下不校验",
       uninstall: "移除",
       uninstallConfirm: "再次点击以移除",
+      archiveHint: "卸载会归档本地数据并撤销可执行文件和服务器权限。目前需手动恢复归档。",
     },
     problem: {
       tampered: "安装后它的文件被修改过，因此不会运行。请重新安装。",

@@ -85,6 +85,7 @@
       source: "Source code",
       license: "License",
       updates: {
+        fork: "Fork builds use manual installation; upstream automatic updates are disabled.",
         label: "Updates",
         idle: "Check whether a new version is out.",
         checking: "Checking…",
@@ -1094,6 +1095,7 @@
       unverified: "Not checked in developer mode",
       uninstall: "Remove",
       uninstallConfirm: "Click again to remove",
+      archiveHint: "Removing a plugin archives its local data. Executable and server permissions are revoked. Restoring archived data is currently manual.",
     },
     problem: {
       tampered: "Its files changed after it was installed, so it won't run. Install it again.",

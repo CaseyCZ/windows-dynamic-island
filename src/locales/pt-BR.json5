@@ -75,6 +75,7 @@
       source: "Código-fonte",
       license: "Licença",
       updates: {
+        fork: "Esta versão usa instalação manual; atualizações automáticas do projeto original estão desativadas.",
         label: "Atualizações",
         idle: "Verifica se há uma nova versão.",
         checking: "Verificando…",
@@ -1003,6 +1004,7 @@
       unverified: "Não verificado no modo desenvolvedor",
       uninstall: "Remover",
       uninstallConfirm: "Clique de novo para remover",
+      archiveHint: "A remoção arquiva os dados locais e revoga permissões de executáveis e servidores. A restauração é manual.",
     },
     problem: {
       tampered: "Os arquivos dele mudaram depois da instalação, então ele não vai rodar. Instale de novo.",

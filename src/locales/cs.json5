@@ -85,6 +85,7 @@
       source: "Zdrojový kód",
       license: "Licence",
       updates: {
+        fork: "Tato testovací verze se aktualizuje ruční instalací; automatické aktualizace původní aplikace jsou vypnuté.",
         label: "Aktualizace",
         idle: "Zkontrolovat dostupnost nové verze.",
         checking: "Kontroluji…",
@@ -1094,6 +1095,7 @@
       unverified: "V režimu pro vývojáře se nekontroluje",
       uninstall: "Odstranit",
       uninstallConfirm: "Dalším kliknutím odstraníte",
+      archiveHint: "Odstranění pluginu archivuje místní data. Oprávnění pro EXE a adresy serverů se odeberou. Obnova z archivu je zatím ruční.",
     },
     problem: {
       tampered: "Soubory se po instalaci změnily, proto se plugin nespustí. Nainstalujte jej znovu.",

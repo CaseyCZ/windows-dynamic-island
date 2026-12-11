@@ -443,6 +443,15 @@ fn install(
                 None => format!("'{id}' is loaded from a folder; remove it first"),
             });
         }
+        if !registry.installed.contains_key(id) {
+            let data = plugins.data_path(id);
+            let shortcuts = plugins.shortcuts_path(id);
+            if [&data, &crate::durable_json::backup_path(&data), &shortcuts, &crate::durable_json::backup_path(&shortcuts)]
+                .iter().any(|path| path.exists())
+            {
+                return Err("unresolved local data from previous installation; archive it before reinstalling".into());
+            }
+        }
         registry
             .sources()
             .into_iter()
@@ -557,6 +566,7 @@ pub async fn plugin_uninstall(app: AppHandle, id: String) -> Result<(), String> 
                     std::fs::copy(file, archive.join(name)).map_err(|e| e.to_string())?;
                 }
             }
+            crate::settings::remove_prefix(&handle, &format!("plugin.{id}.probe."))?;
             plugins.save(&next)?;
             *registry = next;
             Some(removed)
@@ -574,7 +584,6 @@ pub async fn plugin_uninstall(app: AppHandle, id: String) -> Result<(), String> 
                 log::error!("Could not remove active plugin data {}: {e}", file.display());
             }
         }
-        crate::settings::remove_prefix(&handle, &format!("plugin.{id}.probe."));
         plugins.refresh();
         Ok(())
     })

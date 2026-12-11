@@ -25,12 +25,20 @@ impl Settings {
             .app_config_dir()
             .unwrap_or_else(|_| std::env::temp_dir())
             .join("settings.json");
-        let data = match crate::durable_json::read(&path) {
+        let data = match crate::durable_json::read_primary(&path) {
             Ok(value) => value.unwrap_or_default(),
-            Err(e) => {
-                log::error!("Settings could not be recovered; refusing to overwrite: {e}");
-                Map::new()
-            }
+            Err(_) => match crate::durable_json::read::<Map<String, Value>>(&path) {
+                Ok(Some(mut recovered)) => {
+                    // A previous generation may contain a revoked endpoint.
+                    recovered.retain(|key, _| !(key.starts_with("plugin.") && key.contains(".probe.")));
+                    recovered
+                }
+                Ok(None) => Map::new(),
+                Err(e) => {
+                    log::error!("Settings could not be recovered; refusing to overwrite: {e}");
+                    Map::new()
+                }
+            },
         };
         Self {
             path,
@@ -58,33 +66,42 @@ pub fn get_settings(settings: State<Settings>) -> Map<String, Value> {
 }
 
 #[tauri::command]
-pub fn set_setting(app: AppHandle, key: String, value: Value) {
-    set(&app, &key, value);
+pub fn set_setting(app: AppHandle, key: String, value: Value) -> Result<(), String> {
+    try_set(&app, &key, value)
 }
 
 /// Revoke user-owned endpoint grants when a plugin is removed.
-pub fn remove_prefix(app: &AppHandle, prefix: &str) {
+pub fn remove_prefix(app: &AppHandle, prefix: &str) -> Result<(), String> {
     let settings = app.state::<Settings>();
     let snapshot = {
         let mut data = settings.data.lock().unwrap();
-        data.retain(|key, _| !key.starts_with(prefix));
-        if let Err(e) = settings.save(&data) {
-            log::error!("Settings not saved: {e}");
+        let mut next = data.clone();
+        next.retain(|key, _| !key.starts_with(prefix));
+        if *data != next {
+            settings.save(&next).map_err(|e| e.to_string())?;
+            *data = next;
         }
         data.clone()
     };
     let _ = app.emit(CHANGED_EVENT, snapshot);
+    Ok(())
 }
 
 /// Store and broadcast a setting (backend side of `setSetting`).
 pub fn set(app: &AppHandle, key: &str, value: Value) {
+    if let Err(e) = try_set(app, key, value) {
+        log::error!("Settings not saved: {e}");
+    }
+}
+
+fn try_set(app: &AppHandle, key: &str, value: Value) -> Result<(), String> {
     let settings = app.state::<Settings>();
     let snapshot = {
         let mut data = settings.data.lock().unwrap();
-        data.insert(key.to_string(), value);
-        if let Err(e) = settings.save(&data) {
-            log::error!("Settings not saved: {e}");
-        }
+        let mut next = data.clone();
+        next.insert(key.to_string(), value);
+        settings.save(&next).map_err(|e| e.to_string())?;
+        *data = next;
         data.clone()
     };
     let _ = app.emit(CHANGED_EVENT, snapshot);
@@ -92,6 +109,7 @@ pub fn set(app: &AppHandle, key: &str, value: Value) {
         crate::tray::sync_hidden(app);
         crate::memory::sync_island(app);
     }
+    Ok(())
 }
 
 #[tauri::command]

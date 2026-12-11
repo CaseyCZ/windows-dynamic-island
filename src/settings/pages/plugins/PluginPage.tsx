@@ -187,6 +187,7 @@ function PluginDetails({ plugin, values }: { plugin: PluginInfo; values: Record<
 				</Card>
 			)}
 
+			<Desc>{t("plugins.page.archiveHint")}</Desc>
 			<div className="flex items-center justify-end gap-3">
 				{error && <Desc tone="error">{error}</Desc>}
 				<Button variant="danger" onClick={uninstall} onBlur={() => setConfirming(false)}>
