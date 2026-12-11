@@ -194,6 +194,12 @@ fn get(path: &str, query: &[(&str, &str)], token: Option<&str>) -> Result<Page, 
         401 => return Err(Error::Unauthorized),
         404 | 422 => return Err(Error::NotFound),
         409 => return Err(Error::Empty),
+        403 if path.ends_with("/actions/runs")
+            && number("x-ratelimit-remaining").is_some_and(|n| n > 0)
+            && number("retry-after").is_none() =>
+        {
+            return Err(Error::NotFound);
+        }
         403 | 429 => {
             let until = number("retry-after")
                 .map(|secs| now_ms() + secs * 1000)

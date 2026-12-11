@@ -170,7 +170,7 @@ function RepoRow({
 	const t = useT();
 	const [owner, name] = repo.name.split("/");
 	const section = repo[kind];
-	const error = kind === "actions" ? repo.actionsError ?? repo.error : repo.error;
+	const error = kind === "actions" ? (repo.actionsError ?? repo.error) : repo.error;
 	const items = section?.items ?? [];
 	const latest = items[0];
 	const def = KINDS.find((k) => k.kind === kind) ?? KINDS[0];
@@ -322,7 +322,8 @@ function EntryText({ kind, entry }: { kind: GithubKind; entry: GithubEntry }) {
 					)}
 				>
 					{t(`github.action.${status}`)}
-				</span>{" · "}
+				</span>
+				{" · "}
 				{entry.title}
 			</>
 		);

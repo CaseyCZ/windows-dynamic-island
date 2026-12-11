@@ -55,7 +55,9 @@ describe("action notifications", () => {
 			item: { id, title: "", url: "", author: null, at: "" },
 		});
 		const state = { news: [item("1:1:success"), item("2:1:failure")] } as GithubState;
-		expect(freshNews(state, 101, { "github.notify.actionSuccess": false }).map((n) => n.item.id)).toEqual(["2:1:failure"]);
+		expect(freshNews(state, 101, { "github.notify.actionSuccess": false }).map((n) => n.item.id)).toEqual([
+			"2:1:failure",
+		]);
 	});
 });
 
