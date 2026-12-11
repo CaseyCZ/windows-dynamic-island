@@ -81,6 +81,7 @@
       source: "源代码",
       license: "开源许可",
       updates: {
+        fork: "此测试版本需手动安装更新；已禁用原项目自动更新。",
         label: "检查更新",
         idle: "检查是否有新版本发布。",
         checking: "正在检查更新…",
@@ -342,7 +343,17 @@
     noPulls: "没有未合并的 PR",
     noCommits: "暂无提交",
     noReleases: "暂无发布",
+    noActions: "暂无工作流运行",
+    action: {
+      running: "工作流已开始",
+      queued: "排队中",
+      success: "工作流成功",
+      failure: "工作流失败",
+      cancelled: "工作流取消",
+      other: "其他状态",
+    },
     tab: {
+      actions: "Actions",
       issues: "Issue",
       pulls: "PR",
       commits: "提交",
@@ -350,9 +361,13 @@
     },
     showBubble: {
       label: "侧边气泡",
-      desc: "在灵动岛旁显示未解决 Issue 总数。",
+      desc: "红色表示失败的仓库，黄色表示运行中的工作流，否则显示开放议题。",
     },
     notify: {
+      actions: {
+        label: "通知工作流状态变化",
+        desc: "工作流状态变化时短暂展开。",
+      },
       title: "通知",
       desc: "有新内容时展开灵动岛几秒钟。每个仓库可在其选项中单独设置。",
       issues: {
@@ -586,6 +601,33 @@
       subtle: "轻微",
       moderate: "适中",
       strong: "强烈",
+    },
+    musicSize: {
+      label: "音乐灵动岛大小",
+      desc: "选择较小的播放器或自定义其紧凑布局。",
+      mini: "迷你",
+      compact: "紧凑",
+      standard: "标准",
+      custom: "自定义",
+      note: "仅影响收起状态下的音乐播放器。",
+      width: "宽度",
+      height: "高度",
+      font: "文字大小",
+      clock: "时钟大小",
+      art: "封面大小",
+      track: "显示歌曲名称",
+      artist: "显示艺人",
+      elapsed: "显示已播放时间",
+    },
+    activityClock: {
+      label: "活动期间显示时钟",
+      desc: "在紧凑模式下保持当前时间可见，包括播放音乐时。",
+    },
+    clockPosition: {
+      label: "时钟位置",
+      left: "左侧",
+      center: "居中",
+      right: "右侧",
     },
     idleClock: {
       label: "静止时钟",
@@ -958,6 +1000,10 @@
       empty: "还没有插件。去插件市场看看吧。",
     },
     marketplace: {
+      updateAll: "全部更新（{count}）",
+      reviewUpdates: "继续前请检查每项更新及其权限。",
+      updateProgress: "正在更新 {done}/{total}…",
+      updateReport: "已更新：{done}。失败：{failed}。",
       empty: "添加来源后即可查看其中的插件。",
       loading: "加载中…",
       refresh: "刷新",
@@ -999,6 +1045,9 @@
       accept: "安装",
     },
     permission: {
+      userShortcuts: "选择并启动您明确选定的 EXE 文件",
+      probe: "检查您保存的 HTTPS 地址（{key}）",
+      probeSave: "保存地址",
       network: "连接到 {host}",
       clipboardRead: "读取剪贴板",
       clipboardWrite: "修改剪贴板",
@@ -1010,6 +1059,9 @@
       mediaControl: "播放、暂停和切换媒体",
     },
     page: {
+      bubble: "显示侧边气泡",
+      autoHeight: "自适应面板高度",
+      autoHeightHint: "在岛的最大高度内自动适应插件内容。",
       background: "后台",
       version: "版本",
       about: "关于",
@@ -1026,6 +1078,7 @@
       unverified: "开发者模式下不校验",
       uninstall: "移除",
       uninstallConfirm: "再次点击以移除",
+      archiveHint: "卸载会归档本地数据并撤销可执行文件和服务器权限。目前需手动恢复归档。",
     },
     problem: {
       tampered: "安装后它的文件被修改过，因此不会运行。请重新安装。",

@@ -75,6 +75,13 @@ export const pluginEnabled = (id: string): SettingDef => ({
 /** Where a plugin setting lives in the settings map. */
 export const pluginSettingKey = (pluginId: string, key: string) => `plugin.${pluginId}.setting.${key}`;
 
+/** A monitoring address saved only in the trusted settings UI. */
+export const pluginProbeKey = (pluginId: string, key: string) => `plugin.${pluginId}.probe.${key}`;
+
+/** Host-owned presentation controls, not writable by plugin code. */
+export const pluginBubbleKey = (pluginId: string) => `plugin.${pluginId}.display.bubble`;
+export const pluginAutoHeightKey = (pluginId: string) => `plugin.${pluginId}.display.autoHeight`;
+
 /** The island module id of a plugin's module. */
 export const pluginModuleId = (pluginId: string, moduleId: string) => `plugin:${pluginId}:${moduleId}`;
 

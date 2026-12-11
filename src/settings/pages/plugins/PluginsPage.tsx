@@ -23,7 +23,8 @@ import type { CatalogEntry, CatalogSource, PluginInfo, PluginSource } from "../.
 import { readSetting, setSetting } from "../../../core/settings";
 import { Lead, Title } from "../../components/Heading";
 import { Toggle } from "../../components/Toggle";
-import { ConfirmInstall, Dialog, PersistentChip, TrustNotice, useLocalize } from "./shared";
+import { ConfirmInstall, Dialog, PermissionList, PersistentChip, TrustNotice, useLocalize } from "./shared";
+import { collectUpdates, type Pending, runUpdates, updateArgs } from "./updatePlan";
 
 type Tab = "installed" | "marketplace" | "sources";
 
@@ -204,16 +205,14 @@ function DeveloperMode() {
 	);
 }
 
-interface Pending {
-	source: PluginSource;
-	entry: CatalogEntry;
-}
-
 function Marketplace({ onSources }: { onSources: () => void }) {
 	const t = useT();
 	const localize = useLocalize();
 	const [catalog, setCatalog] = useState<CatalogSource[] | null>(null);
 	const [pending, setPending] = useState<Pending | null>(null);
+	const [batch, setBatch] = useState<Pending[] | null>(null);
+	const [done, setDone] = useState(0);
+	const [report, setReport] = useState<{ total: number; failures: { item: Pending; error: string }[] } | null>(null);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -249,6 +248,23 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 		}
 	};
 
+	const updates = collectUpdates(catalog ?? []);
+	const updateAll = async () => {
+		if (!batch || busy) return;
+		setBusy(true);
+		setDone(0);
+		setReport(null);
+		setError(null);
+		try {
+			const failures = await runUpdates(batch, (item) => command("plugin_install", updateArgs(item)), setDone);
+			setReport({ total: batch.length, failures });
+			setBatch(null);
+			await load();
+		} finally {
+			setBusy(false);
+		}
+	};
+
 	if (!catalog) return <Empty className="py-10">{t("plugins.marketplace.loading")}</Empty>;
 	if (!catalog.length)
 		return (
@@ -260,12 +276,38 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 
 	return (
 		<>
-			<div className="flex justify-end">
-				<Button onClick={load}>
+			<div className="flex flex-wrap justify-end gap-2">
+				<Button onClick={load} disabled={busy || !!batch || !!pending}>
 					<RefreshCwIcon size={13} />
 					{t("plugins.marketplace.refresh")}
 				</Button>
+				<Button
+					variant="primary"
+					disabled={!updates.length || busy || !!batch || !!pending}
+					onClick={() => {
+						setDone(0);
+						setReport(null);
+						setBatch(updates);
+					}}
+				>
+					{t("plugins.marketplace.updateAll", { count: updates.length })}
+				</Button>
 			</div>
+			{report && (
+				<Card className="flex flex-col gap-1 py-3" role="status">
+					<Desc>
+						{t("plugins.marketplace.updateReport", {
+							done: report.total - report.failures.length,
+							failed: report.failures.length,
+						})}
+					</Desc>
+					{report.failures.map(({ item, error }) => (
+						<Desc key={item.entry.id} tone="error">
+							{localize(item.entry.name)}: {error}
+						</Desc>
+					))}
+				</Card>
+			)}
 			{catalog.map(({ source, name, plugins, error: sourceError }) => (
 				<section key={source.id} className="flex flex-col gap-2">
 					<SectionLabel className="px-1">{localize(name) || source.label}</SectionLabel>
@@ -279,6 +321,7 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 							<CatalogCard
 								key={entry.id}
 								entry={entry}
+								disabled={busy || !!batch || !!pending}
 								onInstall={() => {
 									setError(null);
 									setPending({ source, entry });
@@ -288,6 +331,36 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 					</div>
 				</section>
 			))}
+			<Dialog open={batch !== null}>
+				<h2 className="text-[17px] font-bold">{t("plugins.marketplace.updateAll", { count: batch?.length ?? 0 })}</h2>
+				<p className="text-[13px] text-text-dim">{t("plugins.marketplace.reviewUpdates")}</p>
+				<div className="max-h-[45vh] overflow-y-auto">
+					{batch?.map(({ source, entry }) => (
+						<div key={entry.id} className="border-b border-white/10 py-2">
+							<p className="text-[13px] font-semibold">
+								{localize(entry.name)} · {entry.installed} → {entry.version}
+							</p>
+							<Desc>{source.label}</Desc>
+							{entry.permissions.length ? (
+								<PermissionList permissions={entry.permissions} />
+							) : (
+								<Desc>{t("plugins.confirm.none")}</Desc>
+							)}
+							{entry.persistent && <PersistentChip />}
+						</div>
+					))}
+				</div>
+				<p className="text-[12px] text-text-dim">{t("plugins.confirm.warning")}</p>
+				{busy && <p role="status">{t("plugins.marketplace.updateProgress", { done, total: batch?.length ?? 0 })}</p>}
+				<div className="flex justify-end gap-2">
+					<Button disabled={busy} onClick={() => setBatch(null)}>
+						{t("plugins.confirm.cancel")}
+					</Button>
+					<Button variant="primary" disabled={busy} onClick={updateAll}>
+						{t("plugins.confirm.accept")}
+					</Button>
+				</div>
+			</Dialog>
 			<ConfirmInstall
 				name={pending ? localize(pending.entry.name) : null}
 				update={!!pending?.entry.update}
@@ -302,19 +375,27 @@ function Marketplace({ onSources }: { onSources: () => void }) {
 	);
 }
 
-function CatalogCard({ entry, onInstall }: { entry: CatalogEntry; onInstall: () => void }) {
+function CatalogCard({
+	entry,
+	disabled,
+	onInstall,
+}: {
+	entry: CatalogEntry;
+	disabled: boolean;
+	onInstall: () => void;
+}) {
 	const t = useT();
 	const localize = useLocalize();
 	const action = !entry.compatible ? (
 		<Chip icon={<TriangleAlertIcon size={12} />}>{t("plugins.marketplace.incompatible")}</Chip>
 	) : entry.update ? (
-		<Button variant="primary" onClick={onInstall}>
+		<Button variant="primary" disabled={disabled} onClick={onInstall}>
 			{t("plugins.marketplace.update", { version: entry.version })}
 		</Button>
 	) : entry.installed ? (
 		<Chip ok>{t("plugins.marketplace.installed")}</Chip>
 	) : (
-		<Button variant="primary" onClick={onInstall}>
+		<Button variant="primary" disabled={disabled} onClick={onInstall}>
 			{t("plugins.marketplace.install")}
 		</Button>
 	);

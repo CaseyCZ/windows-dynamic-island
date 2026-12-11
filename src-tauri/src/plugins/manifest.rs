@@ -13,7 +13,7 @@ use super::permissions::Permission;
 
 /// The SDK this build implements. A plugin asking for `major.minor` loads when
 /// the major matches and its minor is not newer than ours.
-pub const SDK_VERSION: (u32, u32) = (1, 1);
+pub const SDK_VERSION: (u32, u32) = (1, 5);
 
 /// Name of the manifest at the root of a plugin package.
 pub const MANIFEST_FILE: &str = "plugin.json";
@@ -198,7 +198,13 @@ impl Manifest {
         }
 
         for permission in &self.permissions {
-            Permission::parse(permission)?;
+            if let Permission::Probe(key) = Permission::parse(permission)?
+                && !self.settings.iter().any(|s| {
+                    s.key == key && s.kind == SettingType::String && s.default.as_str() == Some("")
+                })
+            {
+                return Err(format!("probe:{key} requires a string setting with an empty default"));
+            }
         }
         Ok(())
     }

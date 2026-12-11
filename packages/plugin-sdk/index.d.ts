@@ -84,7 +84,7 @@ export interface AlarmInfo {
 export type MediaAction = "play" | "pause" | "toggle" | "next" | "previous";
 
 export interface IslandSDK {
-	/** SDK version the runtime implements (`"1.1"`). */
+	/** SDK version the runtime implements (`"1.5"`). */
 	readonly sdk: string;
 	/** Resolves once the island has answered; calls made before are queued. */
 	readonly ready: Promise<IslandSDK>;
@@ -155,7 +155,13 @@ export interface IslandSDK {
 	onAlarm(callback: (name: string) => void): Unsubscribe;
 
 	/** `fetch` through the app. Needs `network:<host>`; HTTPS only; redirects are returned, not followed. */
-	readonly net: { fetch(url: string | URL, init?: FetchInit): Promise<FetchResponse> };
+	readonly net: {
+		fetch(url: string | URL, init?: FetchInit): Promise<FetchResponse>;
+		/** SDK 1.5: status only, for the exact URL saved by the user under probe:<key>. */
+		probe(key: string): Promise<{ status: number; elapsedMs: number }>;
+	};
+	/** SDK 1.5: open settings from a visible plugin panel. */
+	openSettings(): Promise<void>;
 	/** Needs `clipboard:read` / `clipboard:write`. */
 	readonly clipboard: { readText(): Promise<string | null>; writeText(text: string): Promise<void> };
 	/** Needs a matching `fs:read:<pattern>`; paths may start with `$HOME`, `$APPDATA`, `$LOCALAPPDATA`, `$DOCUMENTS`, `$PROGRAMFILES`. */
@@ -166,8 +172,14 @@ export interface IslandSDK {
 	/**
 	 * SDK 1.1. `target` is written exactly as in a granted `launch:<target>`:
 	 * an exe (`$APPDATA/Spotify/Spotify.exe`) or a URI scheme (`spotify:`).
+	 * SDK 1.3 also supports the exact `app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App` target.
 	 */
 	readonly apps: {
+		/** SDK 1.4: native picker, stored user-selected executable shortcuts. No arbitrary paths or arguments. */
+		shortcuts(
+			op: "list" | "pick" | "rename" | "remove" | "move" | "launch",
+			options?: { id?: string; name?: string; direction?: -1 | 1 },
+		): Promise<{ id: string; name: string; path: string; icon?: string }[]>;
 		/**
 		 * Starts it; an exe that already runs isn't started again. Resolves
 		 * `true` when it was started. `args` go to an exe (not a scheme);
@@ -176,6 +188,8 @@ export interface IslandSDK {
 		launch(target: string, options?: { args?: string[]; quiet?: boolean }): Promise<boolean>;
 		/** Whether a process with the exe's name runs, wherever it was started from. Exes only. */
 		isRunning(target: string): Promise<boolean>;
+		/** SDK 1.2: whether a granted executable exists or Windows reports a URI handler. */
+		isAvailable(target: string): Promise<boolean>;
 	};
 
 	/** SDK 1.1. Needs `media:control`. */

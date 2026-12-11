@@ -1,4 +1,5 @@
 import {
+	ActivityIcon,
 	BellIcon,
 	CircleDotIcon,
 	GitCommitHorizontalIcon,
@@ -19,6 +20,7 @@ import type { MessageKey } from "../../../locales/keys.gen";
 import { ToggleRow } from "../../../settings/components/Toggle";
 import { formatCount, notifies, parseRepo, repoKey, repoOptions } from "../repo";
 import {
+	actionNotifySettings,
 	githubPollMinutes,
 	githubRepoOptions,
 	githubRepos,
@@ -36,6 +38,7 @@ const KINDS: { kind: GithubKind; label: MessageKey; icon: ReactNode }[] = [
 	{ kind: "pulls", label: "github.tab.pulls", icon: <GitPullRequestIcon size={12} /> },
 	{ kind: "commits", label: "github.tab.commits", icon: <GitCommitHorizontalIcon size={12} /> },
 	{ kind: "releases", label: "github.tab.releases", icon: <TagIcon size={12} /> },
+	{ kind: "actions", label: "github.tab.actions", icon: <ActivityIcon size={12} /> },
 ];
 
 type T = ReturnType<typeof useT>;
@@ -54,7 +57,7 @@ export function GithubSettings() {
 				<Block>
 					<Desc>{t("github.notify.desc")}</Desc>
 				</Block>
-				{Object.values(notifySettings).map((def) => (
+				{[...Object.values(notifySettings), ...Object.values(actionNotifySettings)].map((def) => (
 					<ToggleRow key={def.key} def={def} value={readSetting(values, def)} />
 				))}
 			</Collapsible>

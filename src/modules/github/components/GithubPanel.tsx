@@ -1,4 +1,5 @@
 import {
+	ActivityIcon,
 	ChevronRightIcon,
 	CircleDotIcon,
 	ExternalLinkIcon,
@@ -17,7 +18,7 @@ import { useT } from "../../../core/i18n";
 import { useSettings } from "../../../core/settings";
 import type { MessageKey } from "../../../locales/keys.gen";
 import { formatAgo, useNow } from "../../ai-agents/common/format";
-import { formatCount, listUrl, repoOptions } from "../repo";
+import { actionStatus, formatCount, listUrl, repoOptions } from "../repo";
 import type { RepoFilters } from "../settings";
 import type { GithubEntry, GithubKind, GithubNewItem, GithubRepo, GithubState } from "../types";
 import { githubView, ITEM_ROW, REPO_ROW, setKind, toggleRepo } from "../view";
@@ -34,6 +35,7 @@ const KINDS: { kind: GithubKind; label: MessageKey; empty: MessageKey; icon: Rea
 		icon: <GitCommitHorizontalIcon size={13} />,
 	},
 	{ kind: "releases", label: "github.tab.releases", empty: "github.noReleases", icon: <TagIcon size={13} /> },
+	{ kind: "actions", label: "github.tab.actions", empty: "github.noActions", icon: <ActivityIcon size={13} /> },
 ];
 
 const KIND_SPRING = { type: "spring", stiffness: 500, damping: 38 } as const;
@@ -168,13 +170,14 @@ function RepoRow({
 	const t = useT();
 	const [owner, name] = repo.name.split("/");
 	const section = repo[kind];
+	const error = kind === "actions" ? (repo.actionsError ?? repo.error) : repo.error;
 	const items = section?.items ?? [];
 	const latest = items[0];
 	const def = KINDS.find((k) => k.kind === kind) ?? KINDS[0];
 	const freshTop = !!fresh && fresh === latest?.id;
 
 	let sub: ReactNode;
-	if (repo.error) sub = t(`github.error.${repo.error}`);
+	if (error) sub = t(`github.error.${error}`);
 	else if (unfolded) sub = null;
 	else if (latest) sub = <EntryText kind={kind} entry={latest} />;
 	else if (section) sub = t(def.empty);
@@ -230,7 +233,7 @@ function RepoRow({
 							)}
 						</span>
 						{sub != null && (
-							<span className={cn("truncate text-[11.5px] text-text-faint", repo.error && "text-danger")}>
+							<span className={cn("truncate text-[11.5px] text-text-faint", error && "text-danger")}>
 								{freshTop && <NewBadge />}
 								{sub}
 							</span>
@@ -241,14 +244,14 @@ function RepoRow({
 				<IconButton
 					size="sm"
 					tone="faint"
-					className="mx-1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+					className="mx-1"
 					title={t("github.openOnGithub")}
 					onClick={() => open(listUrl(repo.name, kind))}
 				>
 					<ExternalLinkIcon size={13} />
 				</IconButton>
 			</div>
-			{unfolded && !repo.error && (
+			{unfolded && !error && (
 				<motion.ul
 					className="flex flex-col pt-0.5 pb-1"
 					initial={{ opacity: 0, y: -4 }}
@@ -299,12 +302,32 @@ function RepoRow({
 
 /** Whether a repo's filters narrow its `kind` list (commits only by author, releases never). */
 function isFiltered(filters: RepoFilters | undefined, kind: GithubKind): boolean {
-	if (!filters || kind === "releases") return false;
+	if (!filters || kind === "releases" || kind === "actions") return false;
 	return kind === "commits" ? !!filters.author : true;
 }
 
 /** `#128 Title`, `a1b2c3d message` or `v1.0.0 Name`. */
 function EntryText({ kind, entry }: { kind: GithubKind; entry: GithubEntry }) {
+	const t = useT();
+	if (kind === "actions") {
+		const status = actionStatus(entry.id);
+		return (
+			<>
+				<span
+					className={cn(
+						"font-semibold",
+						status === "success" && "text-ok",
+						status === "failure" && "text-danger",
+						status === "running" && "text-warn",
+					)}
+				>
+					{t(`github.action.${status}`)}
+				</span>
+				{" · "}
+				{entry.title}
+			</>
+		);
+	}
 	return (
 		<>
 			<span className={cn(kind !== "issues" && kind !== "pulls" && "font-mono text-[11px]")}>{entry.id}</span>{" "}

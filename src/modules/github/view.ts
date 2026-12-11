@@ -21,7 +21,7 @@ export function listHeight(repos: GithubRepo[], kind: GithubKind, expanded: stri
 	let h = 0;
 	for (const repo of repos) {
 		h += REPO_ROW;
-		if (expanded.includes(repo.name) && !repo.error)
+		if (expanded.includes(repo.name) && !repo.error && !(kind === "actions" && repo.actionsError))
 			h += Math.max(repo[kind]?.items.length ?? 0, 1) * ITEM_ROW + ITEMS_PAD;
 	}
 	return Math.max(h, REPO_ROW);

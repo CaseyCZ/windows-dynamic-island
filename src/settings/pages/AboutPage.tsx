@@ -8,7 +8,7 @@ import { useT } from "../../core/i18n";
 const REPO_URL = "https://github.com/HeyyCzer/windows-island";
 
 type UpdateStatus =
-	| { state: "idle" | "checking" | "latest" | "dev" | "portable" | "store" | "error" }
+	| { state: "idle" | "checking" | "latest" | "dev" | "fork" | "portable" | "store" | "error" }
 	| { state: "ready"; version: string };
 
 /** Manual update check; a found update is downloaded and installed on demand. */
@@ -22,8 +22,8 @@ function UpdateRow() {
 			const version = await command<string | null>("check_update");
 			setStatus(version ? { state: "ready", version } : { state: "latest" });
 		} catch (e) {
-			const known = e === "dev" || e === "portable" || e === "store";
-			setStatus({ state: known ? (e as "dev" | "portable" | "store") : "error" });
+			const known = e === "fork" || e === "dev" || e === "portable" || e === "store";
+			setStatus({ state: known ? (e as "dev" | "fork" | "portable" | "store") : "error" });
 		}
 	};
 

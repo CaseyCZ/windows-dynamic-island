@@ -10,9 +10,12 @@ use std::path::PathBuf;
 
 use super::permissions::PATH_VARS;
 
+// Only this Store app is supported by the new SDK target. Do not accept arbitrary shell paths.
+const STICKY_NOTES_TARGET: &str = "app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App";
+
 /// Whether `text` (after `launch:`) names something a plugin may start.
 pub fn valid(text: &str) -> bool {
-    valid_scheme(text) || valid_exe(text)
+    text == STICKY_NOTES_TARGET || valid_scheme(text) || valid_exe(text)
 }
 
 /// `spotify:`: a bare scheme, nothing after the colon.
@@ -55,11 +58,15 @@ pub enum Target {
         stem: String,
     },
     Scheme(String),
+    StickyNotes,
 }
 
 impl Target {
     /// `var` maps a path variable (`$APPDATA`) to its folder.
     pub fn resolve(text: &str, var: impl Fn(&str) -> Option<PathBuf>) -> Result<Self, String> {
+        if text == STICKY_NOTES_TARGET {
+            return Ok(Self::StickyNotes);
+        }
         if valid_scheme(text) {
             return Ok(Self::Scheme(text.to_string()));
         }
@@ -78,12 +85,26 @@ impl Target {
         Ok(Self::Exe { path, stem })
     }
 
+    /// Whether the granted target is present, without starting it.
+    pub fn is_available(&self) -> Result<bool, String> {
+        match self {
+            Self::Exe { path, .. } => Ok(path.is_file()),
+            Self::Scheme(uri) if uri == "steam:" => desktop_scheme_available("steam", "steam.exe"),
+            Self::Scheme(uri) if uri == "com.epicgames.launcher:" => {
+                desktop_scheme_available("com.epicgames.launcher", "EpicGamesLauncher.exe")
+            }
+            Self::Scheme(uri) => scheme_available(uri),
+            Self::StickyNotes => sticky_notes_available(),
+        }
+    }
+
     /// Whether a process with the exe's name runs (wherever it was started
     /// from: the Microsoft Store copy of an app counts). Exes only.
     pub fn is_running(&self) -> Result<bool, String> {
         match self {
             Self::Exe { stem, .. } => Ok(crate::providers::process::find_exe(stem).is_some()),
             Self::Scheme(s) => Err(format!("can't tell whether '{s}' runs: name its exe")),
+            Self::StickyNotes => Err("running-state checks are only supported for executables".into()),
         }
     }
 
@@ -100,6 +121,19 @@ impl Target {
                     return Err(format!("{} isn't installed", path.display()));
                 }
                 shell_open(&path.to_string_lossy(), &command_line(args), quiet)?;
+            }
+            Self::StickyNotes => {
+                if !args.is_empty() {
+                    return Err("Sticky Notes takes no arguments".into());
+                }
+                if !sticky_notes_available()? {
+                    return Err("Microsoft Sticky Notes is not installed for this user".into());
+                }
+                shell_open(
+                    "shell:AppsFolder\\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App",
+                    "",
+                    quiet,
+                )?;
             }
             Self::Scheme(uri) => {
                 if !args.is_empty() {
@@ -146,6 +180,90 @@ fn command_line(args: &[String]) -> String {
     out
 }
 
+/// Query only the named package for the current Windows user.
+#[cfg(windows)]
+fn sticky_notes_available() -> Result<bool, String> {
+    use windows::Management::Deployment::PackageManager;
+    use windows::core::HSTRING;
+    let manager = PackageManager::new().map_err(|e| e.to_string())?;
+    let packages = manager
+        .FindPackagesByUserSecurityIdPackageFamilyName(
+            &HSTRING::new(),
+            &HSTRING::from("Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe"),
+        )
+        .map_err(|e| e.to_string())?;
+    packages
+        .First()
+        .and_then(|it| it.HasCurrent())
+        .map_err(|e| e.to_string())
+}
+
+#[cfg(not(windows))]
+fn sticky_notes_available() -> Result<bool, String> {
+    Err("Sticky Notes is only supported on Windows".into())
+}
+
+/// A registered URI alone can outlive an uninstall. For these known desktop
+/// clients verify the handler executable itself without launching anything.
+#[cfg(windows)]
+fn desktop_scheme_available(scheme: &str, expected: &str) -> Result<bool, String> {
+    use windows::Win32::UI::Shell::{ASSOCF_IS_PROTOCOL, ASSOCSTR_EXECUTABLE, AssocQueryStringW};
+    use windows::core::{HSTRING, PCWSTR, PWSTR};
+
+    let mut buffer = vec![0u16; 32768];
+    let mut length = buffer.len() as u32;
+    let scheme = HSTRING::from(scheme);
+    let status = unsafe {
+        AssocQueryStringW(
+            ASSOCF_IS_PROTOCOL,
+            ASSOCSTR_EXECUTABLE,
+            &scheme,
+            PCWSTR::null(),
+            Some(PWSTR(buffer.as_mut_ptr())),
+            &mut length,
+        )
+    };
+    if status.is_err() {
+        return Ok(false);
+    }
+    let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
+    let path = PathBuf::from(String::from_utf16_lossy(&buffer[..end]));
+    Ok(matches_desktop_exe(&path, expected))
+}
+
+#[cfg(not(windows))]
+fn desktop_scheme_available(_scheme: &str, _expected: &str) -> Result<bool, String> {
+    Err("desktop application detection is only supported on Windows".into())
+}
+
+#[cfg(any(windows, test))]
+fn matches_desktop_exe(path: &std::path::Path, expected: &str) -> bool {
+    path.is_absolute()
+        && path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.eq_ignore_ascii_case(expected))
+        && path.is_file()
+}
+
+/// Ask Windows about the registered URI handler, including Microsoft Store apps.
+#[cfg(windows)]
+fn scheme_available(scheme: &str) -> Result<bool, String> {
+    use windows::Foundation::Uri;
+    use windows::System::{LaunchQuerySupportStatus, LaunchQuerySupportType, Launcher};
+    use windows::core::HSTRING;
+    let uri = Uri::CreateUri(&HSTRING::from(scheme)).map_err(|e| e.to_string())?;
+    let status = Launcher::QueryUriSupportAsync(&uri, LaunchQuerySupportType::Uri)
+        .and_then(|op| op.join())
+        .map_err(|e| e.to_string())?;
+    Ok(status == LaunchQuerySupportStatus::Available)
+}
+
+#[cfg(not(windows))]
+fn scheme_available(_scheme: &str) -> Result<bool, String> {
+    Err("URI availability is only supported on Windows".into())
+}
+
 #[cfg(windows)]
 fn shell_open(target: &str, args: &str, quiet: bool) -> Result<(), String> {
     use windows::Win32::UI::Shell::ShellExecuteW;
@@ -186,6 +304,19 @@ fn shell_open(target: &str, _args: &str, _quiet: bool) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_explicit_sticky_notes_package_is_supported() {
+        assert!(valid(STICKY_NOTES_TARGET));
+        assert_eq!(
+            Target::resolve(STICKY_NOTES_TARGET, |_| None),
+            Ok(Target::StickyNotes)
+        );
+        assert!(!valid("app:Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"));
+        assert!(!valid("shell:AppsFolder\\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App"));
+        assert!(!valid("app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App --extra"));
+        assert!(Target::StickyNotes.launch(&["--extra".into()], false).is_err());
+    }
 
     #[test]
     fn accepts_exe_paths_and_schemes() {
@@ -241,6 +372,30 @@ mod tests {
         );
         assert!(Target::resolve("$HOME/a.exe", var).is_err());
         assert!(Target::resolve("cmd.exe", var).is_err());
+    }
+
+    #[test]
+    fn missing_exe_is_not_available() {
+        let target = Target::Exe {
+            path: std::env::temp_dir().join("caseycz-island-nonexistent-app-test.exe"),
+            stem: "caseycz-island-nonexistent-app-test".into(),
+        };
+        assert_eq!(target.is_available(), Ok(false));
+    }
+
+    #[test]
+    fn desktop_detection_requires_the_expected_existing_executable() {
+        let missing = std::env::temp_dir()
+            .join("caseycz-island-missing-steam-test")
+            .join("steam.exe");
+        assert!(!matches_desktop_exe(&missing, "steam.exe"));
+        let actual = std::env::current_exe().unwrap();
+        assert!(!matches_desktop_exe(&actual, "steam.exe"));
+        assert!(matches_desktop_exe(
+            &actual,
+            actual.file_name().unwrap().to_str().unwrap()
+        ));
+        assert!(!matches_desktop_exe(std::path::Path::new("steam.exe"), "steam.exe"));
     }
 
     #[test]

@@ -39,6 +39,7 @@ unsafe fn pick_on_this_thread(name: &str, spec: &str) -> Option<String> {
             pszSpec: PCWSTR(spec.as_ptr()),
         }];
         dialog.SetFileTypes(&filters).ok()?;
+        dialog.SetTitle(PCWSTR(name.as_ptr())).ok()?;
         // Err when cancelled.
         dialog.Show(None).ok()?;
         let name = dialog

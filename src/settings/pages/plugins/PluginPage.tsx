@@ -5,7 +5,15 @@ import { Button, LinkButton } from "../../../components/ui/button";
 import { Block, Card, Desc, Row, RowText } from "../../../components/ui/card";
 import { command } from "../../../core/bridge";
 import { useT } from "../../../core/i18n";
-import { pluginEnabled, pluginKey, pluginModuleId, pluginShortcutId, usePlugins } from "../../../core/plugins/store";
+import {
+	pluginAutoHeightKey,
+	pluginBubbleKey,
+	pluginEnabled,
+	pluginKey,
+	pluginModuleId,
+	pluginShortcutId,
+	usePlugins,
+} from "../../../core/plugins/store";
 import type { PluginInfo } from "../../../core/plugins/types";
 import { readSetting, setSetting } from "../../../core/settings";
 import { BackLink, Title } from "../../components/Heading";
@@ -65,6 +73,22 @@ function PluginDetails({ plugin, values }: { plugin: PluginInfo; values: Record<
 					<Row as="label" label={t("plugins.enabled.label")} desc={t("plugins.enabled.desc")}>
 						<Toggle checked={enabled} onChange={(v) => setSetting(enabledDef, v)} />
 					</Row>
+					{manifest.modules.some((m) => m.panel) && (
+						<Row as="label" label={t("plugins.page.autoHeight")} desc={t("plugins.page.autoHeightHint")}>
+							<Toggle
+								checked={values[pluginAutoHeightKey(plugin.id)] !== false}
+								onChange={(v) => setSetting(pluginAutoHeightKey(plugin.id), v)}
+							/>
+						</Row>
+					)}
+					{!!manifest.modules.length && !manifest.settings.some((s) => s.key === "bubble") && (
+						<Row as="label" label={t("plugins.page.bubble")}>
+							<Toggle
+								checked={values[pluginBubbleKey(plugin.id)] === true}
+								onChange={(v) => setSetting(pluginBubbleKey(plugin.id), v)}
+							/>
+						</Row>
+					)}
 				</Card>
 			)}
 
@@ -144,7 +168,13 @@ function PluginDetails({ plugin, values }: { plugin: PluginInfo; values: Record<
 			{manifest && !!manifest.settings.length && (
 				<Card>
 					{manifest.settings.map((def) => (
-						<PluginSettingRow key={def.key} pluginId={plugin.id} def={def} values={values} />
+						<PluginSettingRow
+							key={def.key}
+							pluginId={plugin.id}
+							def={def}
+							values={values}
+							probe={plugin.granted.includes(`probe:${def.key}`)}
+						/>
 					))}
 				</Card>
 			)}
@@ -157,6 +187,7 @@ function PluginDetails({ plugin, values }: { plugin: PluginInfo; values: Record<
 				</Card>
 			)}
 
+			<Desc>{t("plugins.page.archiveHint")}</Desc>
 			<div className="flex items-center justify-end gap-3">
 				{error && <Desc tone="error">{error}</Desc>}
 				<Button variant="danger" onClick={uninstall} onBlur={() => setConfirming(false)}>

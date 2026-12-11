@@ -18,6 +18,7 @@
 
 mod autostart;
 mod dialog;
+mod durable_json;
 mod display;
 mod file_drop;
 mod glass;
@@ -160,13 +161,16 @@ pub fn run() {
             plugins::plugin_pick_dev_folder,
             plugins::plugins_reload,
             plugins::api::plugin_fetch,
+            plugins::api::plugin_probe,
             plugins::api::plugin_storage,
             plugins::api::plugin_read_file,
             plugins::api::plugin_clipboard,
             plugins::api::plugin_open_url,
             plugins::api::plugin_can_read_provider,
             plugins::api::plugin_launch_app,
+            plugins::shortcuts::plugin_shortcuts,
             plugins::api::plugin_app_running,
+            plugins::api::plugin_app_available,
             plugins::api::plugin_media_control,
         ])
         .run(tauri::generate_context!())

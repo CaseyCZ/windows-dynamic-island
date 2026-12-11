@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Appearance } from "../../core/appearance";
-import { geometry, MAX_HEIGHT, shiftY, variantOf } from "./geometry";
+import { musicLayout } from "../../core/musicLayout";
+import { geometry, MAX_HEIGHT, pluginPanelChrome, shiftY, variantOf } from "./geometry";
 
 const look = { style: "dynamic" } as Appearance;
 const v = variantOf(look);
@@ -19,6 +20,57 @@ describe("geometry", () => {
 	test("peek has no tab bar and is clamped too", () => {
 		expect(geometry(v, look, "peek", { width: 560, height: 200 }, undefined).height).toBe(200);
 		expect(geometry(v, look, "peek", { width: 560, height: 900 }, undefined).height).toBe(MAX_HEIGHT);
+	});
+});
+
+describe("plugin viewport", () => {
+	test("reserves all chrome for top tabs, bottom tabs and peeks", () => {
+		const size = { width: 560, height: 220 };
+		const win = { style: "windows", tabsPosition: "bottom" } as Appearance;
+		for (const [variant, appearance, mode, chrome] of [
+			[v, look, "expanded", 72],
+			[variantOf(win), win, "expanded", 60],
+			[v, look, "peek", 32],
+		] as const) {
+			expect(pluginPanelChrome(variant, mode)).toBe(chrome);
+			expect(geometry(variant, appearance, mode, size, undefined, true).height).toBe(size.height + chrome);
+		}
+	});
+
+	test("large panels are limited to the shell cap and can scroll in the iframe", () => {
+		expect(geometry(v, look, "expanded", { width: 560, height: 900 }, undefined, true).height).toBe(MAX_HEIGHT);
+	});
+});
+
+describe("activity clock", () => {
+	const compact = { view: { compact: { width: 340 } } } as NonNullable<Parameters<typeof geometry>[4]>;
+	test("disabled preserves the original compact width", () => {
+		expect(geometry(v, { ...look, activityClock: false }, "compact", undefined, compact).width).toBe(340);
+	});
+	test("clock placement does not change the compact width", () => {
+		for (const position of ["left", "center", "right"] as const) {
+			const enabled = { ...look, activityClock: true, clockPosition: position };
+			expect(geometry(v, enabled, "compact", undefined, compact).width).toBe(448);
+			expect(geometry(v, enabled, "expanded", { width: 560, height: 200 }, compact).width).toBe(560);
+		}
+	});
+});
+
+describe("music size", () => {
+	const music = { module: { id: "music" }, view: { compact: { width: 340 } } } as NonNullable<
+		Parameters<typeof geometry>[4]
+	>;
+	test("mini changes only compact music geometry", () => {
+		const mini = {
+			...look,
+			activityClock: true,
+			musicLayout: musicLayout({ "appearance.musicSize": "mini", "appearance.activityClock": true }),
+		};
+		const compact = geometry(v, mini, "compact", undefined, music);
+		expect(compact.width).toBe(240);
+		expect(compact.height).toBe(28);
+		expect(geometry(v, mini, "expanded", { width: 560, height: 176 }, music).width).toBe(560);
+		expect(geometry(v, mini, "idle", undefined, music)).toEqual(v.idle);
 	});
 });
 

@@ -6,7 +6,7 @@ import { Row } from "../../../components/ui/card";
 import { Input, NumberField, Select } from "../../../components/ui/form";
 import { Chip } from "../../../components/ui/text";
 import { matchLocale, type Translate, useLocale, useT } from "../../../core/i18n";
-import { pluginKey, pluginSettingKey } from "../../../core/plugins/store";
+import { pluginKey, pluginProbeKey, pluginSettingKey } from "../../../core/plugins/store";
 import type { LocalizedText, PluginSettingDef } from "../../../core/plugins/types";
 import { readSetting, setSetting } from "../../../core/settings";
 import { Toggle } from "../../components/Toggle";
@@ -15,14 +15,19 @@ import { Toggle } from "../../components/Toggle";
 export function permissionLabel(permission: string, t: Translate): string {
 	if (permission === "clipboard:read") return t("plugins.permission.clipboardRead");
 	if (permission === "clipboard:write") return t("plugins.permission.clipboardWrite");
+	if (permission === "apps:user-shortcuts") return t("plugins.permission.userShortcuts");
 	if (permission === "open-url") return t("plugins.permission.openUrl");
 	if (permission === "media:control") return t("plugins.permission.mediaControl");
 	if (permission.startsWith("launch:")) {
 		const target = permission.slice(7);
+		if (target === "app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App") {
+			return t("plugins.permission.launchExe", { path: "Microsoft Sticky Notes" });
+		}
 		return target.endsWith(":")
 			? t("plugins.permission.launchScheme", { scheme: target })
 			: t("plugins.permission.launchExe", { path: target });
 	}
+	if (permission.startsWith("probe:")) return t("plugins.permission.probe", { key: permission.slice(6) });
 	if (permission.startsWith("network:")) return t("plugins.permission.network", { host: permission.slice(8) });
 	if (permission.startsWith("fs:read:")) return t("plugins.permission.fsRead", { path: permission.slice(8) });
 	if (permission.startsWith("provider:")) return t("plugins.permission.provider", { provider: permission.slice(9) });
@@ -170,13 +175,15 @@ export function PluginSettingRow({
 	pluginId,
 	def,
 	values,
+	probe = false,
 }: {
 	pluginId: string;
+	probe?: boolean;
 	def: PluginSettingDef;
 	values: Record<string, unknown>;
 }) {
 	const t = useT();
-	const key = pluginSettingKey(pluginId, def.key);
+	const key = probe ? pluginProbeKey(pluginId, def.key) : pluginSettingKey(pluginId, def.key);
 	const value = readSetting(values, { key, label: "settings.module.label", default: def.default });
 	const label = t(pluginKey(pluginId, def.label));
 	const desc = def.description ? t(pluginKey(pluginId, def.description)) : undefined;
@@ -213,7 +220,11 @@ export function PluginSettingRow({
 		default:
 			return (
 				<Row label={label} desc={desc}>
-					<TextSetting value={String(value ?? "")} secret={def.secret} onChange={set} />
+					{probe ? (
+						<ProbeSetting value={String(value ?? "")} onChange={set} />
+					) : (
+						<TextSetting value={String(value ?? "")} secret={def.secret} onChange={set} />
+					)}
 				</Row>
 			);
 	}
@@ -265,5 +276,44 @@ function TextSetting({ value, secret, onChange }: { value: string; secret?: bool
 			onBlur={() => text !== value && onChange(text)}
 			onKeyDown={(e) => e.key === "Enter" && onChange(text)}
 		/>
+	);
+}
+
+function ProbeSetting({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+	const t = useT();
+	const [text, setText] = useState(value);
+	useEffect(() => setText(value), [value]);
+	const trimmed = text.trim();
+	let valid = trimmed === "";
+	try {
+		const url = new URL(trimmed);
+		valid =
+			trimmed.length <= 2048 &&
+			!Array.from(trimmed).some((c) => c.trim() === "" || c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127) &&
+			url.protocol === "https:" &&
+			!url.username &&
+			!url.password &&
+			!url.search &&
+			!url.hash &&
+			!trimmed.includes("?") &&
+			!trimmed.includes("#");
+	} catch {
+		// Empty disables the endpoint; invalid input is not saved.
+	}
+	return (
+		<div className="flex items-center gap-2">
+			<Input
+				className="w-56"
+				type="url"
+				value={text}
+				maxLength={2048}
+				placeholder="https://example.com/health"
+				aria-invalid={!valid}
+				onChange={(e) => setText(e.target.value)}
+			/>
+			<Button disabled={!valid || trimmed === value} onClick={() => onChange(trimmed)}>
+				{t("plugins.permission.probeSave")}
+			</Button>
+		</div>
 	);
 }

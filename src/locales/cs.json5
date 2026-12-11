@@ -1,0 +1,1120 @@
+// Čeština — Czech locale.
+// the same keys; anything missing falls back to the text here.
+//
+// - The file name is the language's BCP 47 code (`pt-BR.json5`, `es.json5`…).
+// - Nested objects become dotted keys: `settings.general` → t("settings.general").
+// - `{name}` placeholders are filled in by the code; keep them as is.
+{
+  language: {
+    // Shown in the language picker, written in the language itself.
+    name: "Čeština",
+  },
+
+  // Settings window
+  settings: {
+    // Sidebar: the module list under "Modules"
+    nav: {
+      fold: "Skrýt moduly",
+      unfold: "Zobrazit moduly",
+    },
+    subtitle: "Nastavení",
+    // Sidebar groups
+    section: {
+      app: "Aplikace",
+      island: "Ostrůvek",
+    },
+    general: "Obecné",
+    minimize: "Minimalizovat",
+    close: "Zavřít",
+    module: {
+      label: "Zobrazit v ostrůvku",
+      desc: "Vypnutím tento modul úplně skryjete.",
+    },
+    autostart: {
+      label: "Spustit s Windows",
+      appOnly: "Dostupné pouze v aplikaci.",
+      disabledByUser: "Vypnuto ve Správci úloh. Zapněte tuto možnost v části Po spuštění.",
+    },
+    language: {
+      label: "Jazyk",
+      desc: "Ve výchozím stavu se použije jazyk systému.",
+      // {language}: the detected system language's name
+      auto: "Systém ({language})",
+    },
+    hideInFullscreen: {
+      label: "Skrýt v režimu celé obrazovky",
+      desc: "Skryje ostrůvek při zobrazení hry, videa nebo aplikace na celé obrazovce.",
+    },
+    monitor: {
+      label: "Monitor",
+      desc: "Umístění ostrůvku. Automatická volba používá hlavní monitor nastavený ve Windows.",
+      // {name}: the primary monitor's name
+      auto: "Automaticky ({name})",
+      // {n}: the monitor's number, for monitors without a model name
+      generic: "Monitor {n}",
+      primary: "hlavní",
+      missing: "Odpojený monitor (používá se hlavní)",
+    },
+    avoidMaximized: {
+      label: "Vyhnout se aplikacím na celé obrazovce",
+      desc: "Přesune ostrůvek na jiný monitor, pokud by jej aplikace na celé obrazovce (hra, video, prezentace) skryla.",
+    },
+    placement: {
+      label: "Umístění",
+      desc: "U horního okraje obrazovky nebo na hlavním panelu (od levého okraje) s otevíráním nahoru.",
+      top: "Horní okraj obrazovky",
+      taskbar: "Hlavní panel",
+    },
+    tuck: {
+      label: "Uvolnit místo",
+      desc: "Zmenší ostrůvek na tenkou čáru, pokud aplikace v popředí zasahuje pod něj, například karty maximalizovaného prohlížeče. Přejetím ukazatele jej obnovíte.",
+      taskbarOnly: "Pouze u horního okraje obrazovky: na hlavním panelu ostrůvek nepřekáží.",
+    },
+    returnToCenter: {
+      label: "Vrátit na střed",
+      desc: "Přetáhněte ostrůvek doleva nebo doprava. Při vypnutí zůstane na zvoleném místě.",
+    },
+    returnDelay: {
+      label: "Vrátit po",
+      desc: "Počet sekund, než se přetažený ostrůvek vrátí na původní místo: doprostřed nebo na levý okraj hlavního panelu.",
+    },
+    about: {
+      title: "O aplikaci",
+      // {version}: the app version, e.g. 1.2.3
+      version: "Verze {version}",
+      source: "Zdrojový kód",
+      license: "Licence",
+      updates: {
+        fork: "Tato testovací verze se aktualizuje ruční instalací; automatické aktualizace původní aplikace jsou vypnuté.",
+        label: "Aktualizace",
+        idle: "Zkontrolovat dostupnost nové verze.",
+        checking: "Kontroluji…",
+        latest: "Máte nejnovější verzi.",
+        // {version}: the new version, e.g. 1.2.3
+        ready: "Verze {version} je připravena k instalaci.",
+        dev: "Vývojové sestavení se neaktualizuje.",
+        portable: "Přenosná verze se sama neaktualizuje. Stáhněte novou verzi z GitHubu.",
+        store: "Aktualizace zajišťuje Microsoft Store.",
+        error: "Aktualizace se nepodařilo zkontrolovat.",
+        check: "Zkontrolovat",
+        install: "Restartovat a aktualizovat",
+      },
+    },
+  },
+
+  // Rendered by the backend (src-tauri/src/i18n.rs)
+  tray: {
+    // {version}: the new version, e.g. 1.2.3
+    update: "Restartovat a aktualizovat na v{version}",
+    settings: "Nastavení…",
+    autostart: "Spustit s Windows",
+    recenter: "Vrátit na střed",
+    quit: "Ukončit",
+    hide: "Skrýt ostrůvek",
+    show: "Zobrazit ostrůvek",
+    hiddenTooltip: "Island for Windows (skryto): kliknutím zobrazíte",
+  },
+  window: {
+    settings: "Island for Windows — Nastavení",
+  },
+
+  // Island chrome
+  island: {
+    settings: "Nastavení",
+    pin: "Ponechat otevřené",
+    unpin: "Odepnout",
+  },
+
+  // Settings' Behavior page: how the island opens and closes
+  behavior: {
+    title: "Chování",
+    openOn: {
+      label: "Otevřít ostrůvek",
+      desc: "Co způsobí rozbalení ostrůvku.",
+      hover: "Při najetí myší",
+      click: "Při kliknutí",
+    },
+    closeOn: {
+      label: "Zavřít ostrůvek",
+      desc: "Co způsobí sbalení. Pokud je připnutý (špendlík na liště karet), zůstane otevřený.",
+      leave: "Po opuštění ukazatelem",
+      clickOutside: "Při kliknutí mimo",
+    },
+  },
+
+  // Modules page of the settings: every module, its tab order and on/off
+  modules: {
+    title: "Moduly",
+    desc: "Přetažením změníte pořadí karet. Moduly na liště jsou dostupné jedním kliknutím; ostatní najdete ve spouštěči (ikona mřížky). Aktivní modul se na liště zobrazí vždy. Kliknutím na modul otevřete jeho nastavení.",
+    open: "Otevřít nastavení",
+  },
+
+  // Tabs of the open island: tab bar and launcher
+  layout: {
+    launcher: "Všechny moduly",
+    pinned: "Na liště karet",
+    drag: "Přetažením změnit pořadí",
+    place: "Umístění karty modulu",
+    placeDesc: "Modul je vždy dostupný také ve spouštěči (ikona mřížky).",
+    inBar: "Na liště, pokud není prázdný",
+    inBarAlways: "Vždy na liště",
+    inLauncher: "Pouze ve spouštěči",
+  },
+
+  // Music module
+  music: {
+    title: "Hudba",
+    nothingPlaying: "Nic se nepřehrává",
+    autoExpand: {
+      label: "Rozbalit při změně skladby",
+      desc: "Při spuštění nové skladby na několik sekund zobrazí obal a název.",
+    },
+    visualizer: {
+      label: "Vizualizace zvuku",
+      desc: "Animované sloupce reagující na hudbu.",
+    },
+    video: {
+      label: "Video YouTube v ostrůvku",
+      desc: "Přehrává ztlumené video YouTube z prohlížeče místo obalu. Pro každou skladbu vyhledává na youtube.com.",
+    },
+    // YouTube video mirrored in the island / pinned to its own window
+    pin: "Připnout",
+    pinned: "Video připnuto · vrátit",
+    unpin: "Vrátit video do ostrůvku",
+    backToIsland: "Zpět do ostrůvku",
+    // Volume sliders: the player's and the whole computer's
+    computer: "Počítač",
+    volume: "Hlasitost: {name}",
+    mute: "Ztlumit {name}",
+    unmute: "Zrušit ztlumení {name}",
+    // Spotify Connect: volume of the device Spotify plays on elsewhere
+    spotify: {
+      title: "Spotify na jiných zařízeních",
+      none: "Připojte účet, chcete-li ovládat hlasitost Spotify při přehrávání na jiném zařízení (telefonu, reproduktoru či počítači). Vyžaduje Spotify Premium.",
+      connected: "Připojeno. Při přehrávání Spotify na jiném zařízení se jeho hlasitost zobrazí vedle ozubeného kola.",
+      revoked: "Spotify již toto přihlášení nepřijímá. Připojte se znovu.",
+      waiting: "Dokončete přihlášení v prohlížeči…",
+      connect: "Připojit",
+      cancel: "Zrušit",
+      disconnect: "Odpojit",
+      noClient: "K přihlášení potřebujete vlastní aplikaci Spotify (zdarma).",
+      clientHow: "Spotify for Developers → Create app: zaškrtněte Web API, přidejte {redirect} jako Redirect URI a sem vložte Client ID.",
+      clientOpen: "Otevřít Spotify for Developers",
+      clientId: "Client ID",
+      clientSave: "Uložit",
+      clientRemove: "Odstranit uložené Client ID",
+      browserDone: "Připojeno! Tuto kartu můžete zavřít a vrátit se do ostrůvku.",
+      browserDenied: "Přístup nebyl povolen. Tuto kartu můžete zavřít.",
+      error: {
+        premium: "Spotify požadavek odmítlo: změna hlasitosti zařízení vyžaduje Premium a účet musí být uveden v části User Management na panelu aplikace.",
+        noDevice: "Na tomto účtu nepřehrává žádné zařízení.",
+        unauthorized: "Spotify již toto přihlášení nepřijímá. Připojte se znovu.",
+        network: "Spotify není dostupné.",
+        http: "Spotify odpovědělo chybou. Zkuste to znovu.",
+        rateLimited: "Příliš mnoho požadavků na Spotify. Chvíli počkejte.",
+        invalid: "Toto není platné Client ID (32 písmen a číslic).",
+        timeout: "Přihlášení trvalo příliš dlouho. Zkuste to znovu.",
+        denied: "Přístup nebyl povolen.",
+        portBusy: "Port 43821 používá jiná aplikace, proto nelze dokončit přihlášení.",
+        noClient: "Nejprve uložte Client ID.",
+      },
+    },
+  },
+
+  // Hydration reminder module
+  hydration: {
+    title: "Připomínka pitného režimu",
+    reminder: "Čas se napít",
+    titleDue: "Napijte se vody",
+    message: "Krátká přestávka vám pomůže zůstat svěží.",
+    next: "Další připomínka pitného režimu",
+    status: "Do další připomínky zbývá:",
+    paused: "Připomínka pozastavena",
+    pausedStatus: "Zbývající čas se zachová do obnovení.",
+    confirm: "Napil jsem se",
+    pause: "Pozastavit",
+    start: "Spustit časovač",
+    resume: "Pokračovat",
+    reset: "Restartovat",
+    minutes: "{n} min",
+    custom: "Vlastní",
+    autoStart: {
+      label: "Spustit automaticky",
+      desc: "Spustí nový časovač při každém otevření ostrůvku.",
+    },
+    showBubble: {
+      label: "Zobrazit bublinu s odpočtem",
+      desc: "Zobrazuje zbývající čas vedle ostrůvku.",
+    },
+    interval: {
+      label: "Interval připomínek",
+      desc: "Doba mezi připomínkami pitného režimu.",
+    },
+    snooze: {
+      label: "Doba odložení",
+      desc: "Jak dlouho čekat po výběru možnosti Odložit.",
+      action: "Odložit",
+    },
+  },
+
+  // AI Agents module (agent-agnostic UI)
+  agents: {
+    title: "AI agenti",
+    approveInIsland: {
+      label: "Odpovídat na žádosti o oprávnění v ostrůvku",
+      desc: "Povolte nebo zamítněte požadavky Claude Code přímo v ostrůvku. Odpovídání v terminálu nebo VS Code zůstává funkční.",
+    },
+    permission: {
+      // {project}: session's project folder, {tool}: tool name (Bash, Edit…)
+      title: "{project} chce použít {tool}",
+      // {tool}: tool name
+      compact: "Povolit {tool}?",
+      allow: "Povolit",
+      always: "Vždy povolit",
+      // {rule}: the permission rules that get saved, e.g. "Bash(npm test)"
+      alwaysTitle: "Znovu se neptat na: {rule}",
+      deny: "Zamítnout",
+      // {n}: other requests waiting
+      more: "+{n} čeká",
+      hint: "nebo odpovězte v Claude Code",
+    },
+    peekOnWaiting: {
+      label: "Rozbalit, když agent potřebuje vaši pozornost",
+      desc: "Žádost o oprávnění nebo otázka čekající na odpověď.",
+    },
+    peekOnDone: {
+      label: "Rozbalit po dokončení práce agenta",
+    },
+	peekOnLimitsReset: {
+      label: "Rozbalit při obnovení limitu",
+      desc: "Když se obnoví limit požadavků tarifu a lze jej znovu využívat.",
+    },
+    status: {
+      working: "Pracuje",
+      waiting: "Čeká na vás",
+      done: "Hotovo",
+	  limitsReset: "Limity byly obnoveny, můžete pokračovat!"
+    },
+    now: "Nyní",
+    openProject: "Otevřít ve VS Code",
+    // 7-day usage from the local transcripts
+    usage: {
+      today: "Dnes",
+      todayShort: "dnes",
+      week: "7 dní",
+      last5h: "Posledních 5 h",
+      // {n}: count
+      response: "{n} odpověď",
+      responses: "Počet odpovědí: {n}",
+    },
+    noSessions: "Žádné nedávné relace",
+    contextUsed: "Využitý kontext",
+    noLimits: "Zatím žádné údaje o limitech",
+    tokensToday: "Tokeny dnes",
+    tokens: {
+      input: "Vstup",
+      output: "Výstup",
+      cacheRead: "Čtení mezipaměti",
+      cacheWrite: "Zápis do mezipaměti",
+    },
+    limit: {
+      fiveHour: "Relace · 5 h",
+      sevenDay: "Týden · 7 dní",
+      // {time}: e.g. "2h 14m"
+      resetsIn: "obnoví se za {time}",
+    },
+    setup: {
+      busy: "Zapínám…",
+      failed: "Nezdařilo se — zkuste znovu",
+    },
+  },
+
+  // GitHub module
+  github: {
+    title: "GitHub",
+    refresh: "Obnovit",
+    loading: "Aktualizuji…",
+    // {time}: relative time, e.g. "5 min ago"
+    updated: "Aktualizováno {time}",
+    // {time}: clock time, e.g. 14:05
+    rateLimited: "Limit požadavků do {time}",
+    empty: "Zatím žádné repozitáře",
+    addInSettings: "Přidejte repozitář v nastavení",
+    newItem: "Nové",
+    openOnGithub: "Otevřít na GitHubu",
+    filtered: "Filtrováno",
+    noIssues: "Žádná otevřená hlášení",
+    noPulls: "Žádné otevřené pull requesty",
+    noCommits: "Zatím žádné commity",
+    noReleases: "Zatím žádná vydání",
+    noActions: "Zatím žádná sestavení",
+    action: {
+      running: "Sestavení zahájeno",
+      queued: "Ve frontě",
+      success: "Sestavení úspěšné",
+      failure: "Sestavení selhalo",
+      cancelled: "Sestavení zrušeno",
+      other: "Jiný stav",
+    },
+    tab: {
+      actions: "Actions",
+      issues: "Hlášení",
+      pulls: "Pull requesty",
+      commits: "Commity",
+      releases: "Vydání",
+    },
+    showBubble: {
+      label: "Postranní bublina",
+      desc: "Červeně neúspěšné repozitáře, oranžově probíhající sestavení, jinak otevřená hlášení.",
+    },
+    notify: {
+      actions: {
+        label: "Upozornit na změny sestavení",
+        desc: "Krátce rozbalí ostrůvek při změně stavu sestavení.",
+      },
+      title: "Oznámení",
+      desc: "Rozbalí ostrůvek na několik sekund, když se objeví něco nového. Každý repozitář může mít vlastní nastavení.",
+      issues: {
+        label: "Upozornit na nové hlášení",
+        desc: "Rozbalí ostrůvek na několik sekund, když někdo otevře hlášení.",
+      },
+      pulls: {
+        label: "Upozornit na nový pull request",
+        desc: "Rozbalí ostrůvek na několik sekund, když někdo otevře pull request.",
+      },
+      commits: {
+        label: "Upozornit na nový commit",
+        desc: "Rozbalí ostrůvek na několik sekund, když někdo odešle změny do výchozí větve.",
+      },
+      releases: {
+        label: "Upozornit na nové vydání",
+        desc: "Rozbalí ostrůvek na několik sekund po publikování vydání.",
+      },
+    },
+    poll: {
+      label: "Kontrolovat každých",
+      desc: "Jak často se kontroluje každý repozitář. Kratší intervaly spotřebují více požadavků z limitu GitHubu (60 za hodinu bez účtu).",
+      // {n}: number of minutes / hours
+      minutes: "{n} min",
+      hours: "{n} h",
+    },
+    repo: {
+      options: "Možnosti",
+      poll: "Kontrolovat každých",
+      notify: "Upozornit na",
+      // {value}: the module-wide interval, e.g. "5 min"
+      default: "Výchozí ({value})",
+      filters: "Filtry",
+      filtersDesc: "Filtrují hlášení a pull requesty (i jejich počty); autor filtruje také commity. Štítky oddělte čárkami, všechny musí odpovídat.",
+      reset: "Obnovit výchozí nastavení",
+    },
+    filter: {
+      assignee: "Přiřazeno",
+      assigneeHint: "login, @me, none",
+      author: "Autor",
+      authorHint: "login, @me",
+      labels: "Štítky",
+      labelsHint: "bug, ui",
+    },
+    error: {
+      notFound: "Nenalezeno nebo bez přístupu",
+      unauthorized: "GitHub odmítl token",
+      rateLimited: "Překročen limit požadavků",
+      network: "Offline",
+      http: "Chyba GitHubu",
+    },
+    repos: {
+      title: "Repozitáře",
+      desc: "Zadejte vlastník/repozitář nebo vložte odkaz na GitHub.",
+      placeholder: "vlastník/repozitář",
+      add: "Přidat",
+      remove: "Odstranit",
+      invalid: "Použijte vlastník/repozitář nebo odkaz na github.com.",
+      duplicate: "Již přidáno.",
+    },
+    account: {
+      title: "Účet GitHub",
+      // {login}: GitHub username
+      token: "Přihlášeno jako {login} pomocí tokenu.",
+      gh: "Používá se přihlášení GitHub CLI ({login}).",
+      none: "Nepřihlášeno: pouze veřejné repozitáře s nižším limitem požadavků. Přihlášení GitHub CLI se načte automaticky.",
+      rejected: "GitHub odmítl uložený token.",
+      placeholder: "Osobní přístupový token",
+      save: "Uložit",
+      remove: "Odstranit token",
+      stored: "Ukládá se ve Správci přihlašovacích údajů Windows, nikdy v souboru nastavení.",
+      create: "Vytvořit token",
+    },
+  },
+
+  // Relative time
+  time: {
+    now: "nyní",
+    minutesAgo: "před {n} min",
+    hoursAgo: "před {n} h",
+    daysAgo: "před {n} d",
+    lessThanMinute: "< 1 min",
+  },
+
+  // Claude Code agent
+  claude: {
+    sound: {
+      done: "Zvuk při dokončení práce Claude",
+      permission: "Zvuk při žádosti Claude o oprávnění",
+      default: "Výchozí zvuk",
+      test: "Přehrát",
+      choose: "Vybrat soubor…",
+      reset: "Použít výchozí",
+    },
+    limitsHint: {
+      loading: "Načítám limity tarifu…",
+    },
+    setup: {
+      message: "Aktuální stav a limity tarifu prostřednictvím hooků Claude Code (nejprve se zálohuje settings.json).",
+      serverDown: "Místní server není dostupný (používá se port 47823?).",
+      action: "Zapnout integraci",
+      outdated: "Aktualizujte integraci, abyste mohli odpovídat na žádosti o oprávnění z ostrůvku.",
+      update: "Aktualizovat integraci",
+    },
+    integration: {
+      title: "Integrace",
+      // {file}: path of Claude Code's settings file
+      desc: "HTTP hooky pro aktuální stav a statusline pro limity tarifu. Stávající statusline zůstane funkční. Při každé změně se vytvoří záloha {file}.",
+      enable: "Zapnout",
+      remove: "Odstranit",
+      server: "Místní server :47823",
+      permissions: "Oprávnění",
+      restart: "Již otevřené relace Claude Code je nutné restartovat, aby se načetly hooky.",
+    },
+  },
+
+  // OpenAI Codex agent
+  codex: {
+    limitsHint: "Limity tarifu se zobrazí po další odpovědi Codexu.",
+    // {time}: window length, e.g. "5h" or "7d"
+    limitWindow: "Okno · {time}",
+    integration: {
+      title: "Integrace",
+      // {dir}: folder Codex keeps its sessions in
+      desc: "Aktuální stav, tokeny a limity tarifu se načítají z relací Codexu v {dir} (CLI, rozšíření IDE a aplikace). Není třeba nic instalovat.",
+      found: "Codex nalezen",
+      missing: "Codex nebyl v počítači nalezen",
+    },
+  },
+
+  antigravity: {
+    notRunning: "Otevřete Antigravity a přihlaste se, chcete-li zobrazit limit tarifu.",
+    launch: "Otevřít Antigravity",
+    serviceUnavailable: "Antigravity se spouští nebo se nepodařilo načíst jeho limit. Zkouším znovu automaticky.",
+    metricsUnavailable: "Antigravity sdílí limit, ale neposkytuje statistiky tokenů ani relací.",
+    window: {
+      fiveHour: "5 h",
+      weekly: "Týdenní",
+      quota: "Limit",
+    },
+    integration: {
+      title: "Integrace",
+      desc: "Limit tarifu se načítá z běžící aplikace. Kontrolují se pouze procesy této instalace.",
+      choose: "Procházet…",
+      found: "Antigravity nalezeno",
+      missing: "Antigravity nebylo na této cestě nalezeno",
+    },
+  },
+
+  // What a Claude session is doing. Kinds come from
+  // src-tauri/src/providers/claude/activity.rs; {arg} is a file name,
+  // command, search pattern…
+  activity: {
+    thinking: "Přemýšlím…",
+    run: "Spouštím {arg}",
+    read: "Čtu {arg}",
+    edit: "Upravuji {arg}",
+    write: "Zapisuji {arg}",
+    grep: "Vyhledávám „{arg}“",
+    glob: "Hledám {arg}",
+    webSearch: "Vyhledávám na webu „{arg}“",
+    webFetch: "Čtu {arg}",
+    subagent: "Podřízený agent: {arg}",
+    todos: "Aktualizuji úkoly",
+    skill: "Dovednost {arg}",
+    question: "Čekám na vaši odpověď",
+    plan: "Plán připraven",
+    tool: "{arg}",
+    message: "{arg}",
+    done: "Hotovo",
+    failed: "Nezdařilo se",
+    interrupted: "Přerušeno",
+    // {what}: one of the activities above
+    permission: "Oprávnění: {what}",
+  },
+  // Appearance page (settings): island style and rim
+  appearance: {
+    title: "Vzhled",
+    style: {
+      label: "Styl",
+      desc: "Jak ostrůvek vypadá na obrazovce.",
+      dynamic: "Výřez",
+      dynamicDesc: "Přiléhá k hornímu okraji jako výřez, karty s názvy.",
+      windows: "Windows Island",
+      windowsDesc: "Plovoucí kapsle s hodinami v klidu, barevným okrajem a nastavitelnou polohou přepínače modulů.",
+    },
+    windowsOnly: "Dostupné ve stylu Windows Island.",
+    taskbarStyle: "Na hlavním panelu ostrůvek vždy používá styl Windows Island.",
+    tabsPosition: {
+      label: "Umístění přepínače modulů",
+      desc: "Vyberte, kde se v rozbaleném ostrůvku zobrazí ikony modulů.",
+      top: "Nahoře",
+      bottom: "Dole",
+    },
+    border: {
+      label: "Okraj",
+      desc: "Ostrůvek zůstává černý, mění se pouze barva okraje.",
+    },
+    preset: {
+      none: "Klasický",
+      intelligence: "Apple Intelligence",
+      aurora: "Polární záře",
+      sunset: "Západ slunce",
+      ocean: "Oceán",
+      claude: "Claude",
+      neon: "Neon",
+      mono: "Stříbrný",
+      custom: "Vlastní",
+    },
+    custom: {
+      label: "Vlastní barvy",
+      start: "Počáteční barva",
+      end: "Koncová barva",
+    },
+    thickness: {
+      label: "Tloušťka",
+      "1": "Tenký",
+      "2": "Střední",
+      "3": "Silný",
+    },
+    animate: {
+      label: "Pohyblivý přechod",
+      desc: "Barvy pomalu obíhají kolem ostrůvku. Mírně zvyšuje využití procesoru.",
+    },
+    glow: {
+      label: "Záře",
+      desc: "Jemná záře v barvě okraje.",
+    },
+    glass: {
+      label: "Matné sklo",
+      desc: "Ostrůvek zprůhlední a rozostří plochu za sebou.",
+      off: "Vypnuto",
+      subtle: "Jemné",
+      moderate: "Střední",
+      strong: "Silné",
+    },
+    musicSize: {
+      label: "Velikost hudebního ostrůvku",
+      desc: "Zvolte menší přehrávač nebo si přizpůsobte jeho sbalené zobrazení.",
+      mini: "Mini",
+      compact: "Kompaktní",
+      standard: "Standardní",
+      custom: "Vlastní",
+      note: "Platí pouze pro sbalený hudební přehrávač.",
+      width: "Šířka",
+      height: "Výška",
+      font: "Velikost textu",
+      clock: "Velikost hodin",
+      art: "Velikost obalu",
+      track: "Zobrazovat název skladby",
+      artist: "Zobrazovat interpreta",
+      elapsed: "Zobrazovat čas přehrávání",
+    },
+    activityClock: {
+      label: "Hodiny při aktivitě",
+      desc: "Zobrazuje aktuální čas ve sbaleném ostrůvku i během přehrávání hudby.",
+    },
+    clockPosition: {
+      label: "Umístění hodin",
+      left: "Vlevo",
+      center: "Uprostřed",
+      right: "Vpravo",
+    },
+    idleClock: {
+      label: "Hodiny v klidovém režimu",
+      desc: "Zobrazuje čas v ostrůvku, pokud neprobíhá žádná jiná aktivita.",
+    },
+    hide: {
+      label: "Skrýt ostrůvek",
+      desc: "Ostrůvek zůstane skrytý, dokud jej znovu nezobrazíte, i po restartu. Stejnou funkci má kliknutí na ikonu v oznamovací oblasti.",
+    },
+  },
+
+  // Live activities module (local API + system alerts)
+  activities: {
+    title: "Živé aktivity",
+    empty: "Právě neprobíhá žádná aktivita",
+    volume: {
+      label: "Hlasitost",
+      desc: "Ukazatel úrovně při změně hlasitosti.",
+    },
+    battery: {
+      label: "Baterie",
+      desc: "Připojení nebo odpojení nabíječky a upozornění na nízkou úroveň baterie (20 %, 10 %, 5 %).",
+    },
+    bluetooth: {
+      label: "Sluchátka Bluetooth",
+      desc: "Název a stav baterie při připojení a upozornění na nízkou úroveň baterie.",
+    },
+    api: {
+      label: "Jiné aplikace",
+      desc: "Oznámení a živé aktivity odeslané skripty a aplikacemi prostřednictvím místního API.",
+    },
+    server: {
+      title: "Místní API",
+      desc: "Libovolná aplikace nebo skript v tomto počítači může zobrazovat oznámení a živé aktivity (stahování, časovače, sestavení…).",
+      down: "Nenaslouchá (port se používá?)",
+      routes: "Trasy: POST /notify, POST /activity, DELETE /activity/{id}, GET /status. Port lze změnit pomocí DYNAMIC_ISLAND_PORT.",
+    },
+  },
+
+  // Windows notifications module
+  notifications: {
+    title: "Oznámení",
+    clear: "Vymazat",
+    empty: "Žádná oznámení",
+    // {app}: the app that sent it
+    open: "Otevřít {app}",
+    access: {
+      title: "Oznámení Windows",
+      noIdentity: "Windows dovoluje číst oznámení pouze registrovaným aplikacím. Zapnutí jednorázově zaregistruje ostrůvek a restartuje jej.",
+      denied: "Přístup je blokován v Nastavení Windows → Soukromí → Oznámení.",
+      allowed: "V ostrůvku se zobrazují nová oznámení z WhatsAppu, Teams, Outlooku…",
+      unavailable: "Přístup k oznámením není v tomto systému dostupný.",
+      enable: "Zapnout",
+      enabling: "Zapínám…",
+      on: "Zapnuto",
+      openPrivacy: "Otevřít nastavení",
+      how: "Vyžaduje režim pro vývojáře Windows (Nastavení → Systém → Pro vývojáře), protože registrace není podepsaná.",
+      openDeveloper: "Otevřít nastavení pro vývojáře",
+    },
+  },
+
+  // Global shortcuts (settings page of the module they open)
+  shortcuts: {
+    title: "Klávesové zkratky",
+    label: "Klávesová zkratka",
+    ask: "Otevřít Dotaz na Claude",
+    find: "Otevřít Hledání na obrazovce",
+    desc: "Funguje odkudkoli. Klikněte a stiskněte nové klávesy; Esc zruší změnu.",
+    press: "Stiskněte klávesy…",
+    off: "Vypnuto",
+    reset: "Výchozí",
+    disable: "Vypnout",
+    // {keys}: e.g. Ctrl+Alt+F
+    taken: "Zkratku {keys} používá jiná aplikace. Vyberte jiné klávesy.",
+    // {keys}: e.g. Ctrl+Alt+F; {action}: the other shortcut's name
+    duplicate: "Zkratka {keys} již otevírá „{action}“.",
+  },
+
+  // Ask Claude module
+  ask: {
+    title: "Dotaz na Claude",
+    hint: "Otázky a rychlá pomoc. Claude odpovídá přímo zde pomocí vašeho přihlášení Claude Code.",
+    // {keys}: e.g. Ctrl+Alt+Space
+    hotkey: "Zkratka {keys} otevře modul odkudkoli.",
+    placeholder: "Zeptejte se Claude…",
+    send: "Odeslat (Enter)",
+    stop: "Zastavit odpověď",
+    new: "Nová konverzace",
+    copy: "Kopírovat odpověď",
+    copied: "Zkopírováno ✓",
+    remove: "Odstranit",
+    screenshot: "Připojit snímek okna, které jste používali",
+    notFound: "Claude Code nebyl v počítači nalezen. Nainstalujte Claude Code CLI nebo jeho rozšíření VS Code a zkuste to znovu.",
+    answered: "Claude odpověděl",
+    // {title}: window title
+    screenOf: "Obrazovka: {title}",
+    wholeScreen: "Celá obrazovka",
+    defaultImage: "Co zde vidíš?",
+    defaultFile: "Podívej se na tento soubor.",
+    // {error}: what went wrong
+    attachmentFailed: "Nepodařilo se přečíst přílohu: {error}",
+    startFailed: "Nepodařilo se spustit Claude Code: {error}",
+    noAnswer: "Claude Code skončil bez odpovědi.",
+    interrupted: "Odpověď byla přerušena.",
+    // {tools}: tool names
+    denied: "(Vyžaduje oprávnění k použití {tools}. Otevřete Claude Code.)",
+    status: {
+      thinking: "Přemýšlím…",
+      writing: "Zapisuji…",
+      webSearch: "Vyhledávám na webu…",
+      webFetch: "Čtu stránku…",
+      read: "Čtu soubor…",
+      search: "Prohledávám soubory…",
+      // {tool}: tool name
+      tool: "Používám {tool}…",
+    },
+  },
+
+  // Shelf module
+  shelf: {
+    title: "Odkládací prostor",
+    empty: "Odložte sem soubory a poté je přetáhněte kamkoli.",
+    hint: "Přetažením použijete · dvojklikem otevřete",
+    drop: "Přetažením sem odložíte",
+    clear: "Vymazat",
+    ask: "Zeptat se Claude na tuto položku",
+    remove: "Odebrat z odkládacího prostoru",
+    removeOnDrag: {
+      label: "Odebrat po přetažení",
+      desc: "Odebere položku z odkládacího prostoru po přetažení do jiné aplikace. Samotný soubor zůstane na původním místě.",
+    },
+  },
+
+  // Clipboard module
+  clipboard: {
+    title: "Schránka",
+    copied: "Zkopírováno",
+    screenshot: "Snímek obrazovky",
+    // {w}, {h}: size in pixels
+    picture: "Obrázek {w}×{h}",
+    // {n}: number of files
+    files: "Počet souborů: {n}",
+    // {n}: number of characters
+    chars: "Počet znaků: {n}",
+    empty: "Něco zkopírujte a zobrazí se to zde.",
+    hint: "Kliknutím znovu zkopírujete · obrázky a soubory lze přetáhnout",
+    clear: "Vymazat",
+    copy: "Znovu zkopírovat",
+    copiedAgain: "Zkopírováno!",
+    ask: "Zeptat se Claude na tuto položku",
+    keep: "Odložit do odkládacího prostoru",
+    kept: "V odkládacím prostoru",
+    // Short button labels next to a fresh picture
+    short: {
+      copy: "Kopírovat",
+      ask: "Zeptat se Claude",
+      keep: "Odložit",
+    },
+    open: "Otevřít",
+    remove: "Odstranit",
+    // File name for a picture saved from the clipboard (a date follows)
+    fileName: "Schránka",
+    privacy: "Text se uchovává pouze v paměti a po ukončení ostrůvku zmizí. Obsah kopírovaný správci hesel se nikdy nečte.",
+    showOnCopy: {
+      label: "Zobrazovat kopírovaný obsah",
+      desc: "Ostrůvek na chvíli zobrazí právě zkopírovaný obsah.",
+    },
+    peekOnScreenshot: {
+      label: "Otevřít při pořízení snímku obrazovky",
+      desc: "Otevře ostrůvek s obrázkem při pořízení snímku obrazovky (Win+Shift+S, Print Screen…).",
+    },
+  },
+
+  // Find on screen module (src-tauri/src/providers/find)
+  find: {
+    title: "Hledání na obrazovce",
+    placeholder: "Hledat na obrazovce…",
+    // {n}: the current match; {total}: how many there are
+    counter: "{n} z {total}",
+    prev: "Předchozí (Shift+Enter)",
+    next: "Další (Enter)",
+    rescan: "Znovu načíst obrazovku",
+    reading: "Načítám obrazovku…",
+    none: "Na obrazovce nenalezeno. Pokud se změnila, načtěte ji znovu (↻).",
+    hint: "Enter: další · Shift+Enter: předchozí · Esc: zavřít",
+    // {keys}: the global shortcut, e.g. "Ctrl+Alt+F"
+    hotkey: "Zkratka {keys} otevře modul odkudkoli",
+    failed: "Obrazovku se nepodařilo načíst. Zkuste to znovu (↻).",
+    noOcr: "Windows nemá rozpoznávání textu pro vaše jazyky. Přidejte je v Nastavení → Čas a jazyk → Jazyk a oblast.",
+    moveCursor: {
+      label: "Přesouvat myš na nalezené výskyty",
+      desc: "Enter přesune ukazatel myši na další nalezený výskyt připravený ke kliknutí.",
+    },
+  },
+
+  // System monitor module
+  monitor: {
+    title: "Monitor systému",
+    cpu: "Procesor",
+    memory: "Paměť",
+    gpu: "Grafická karta",
+    network: "Síť",
+    // {used}, {total}: sizes like "9.8 GB"
+    memoryDetail: "{used} z {total}",
+    // {n}: logical processors
+    threads: "Počet vláken: {n}",
+    unavailable: "Není dostupné",
+    loading: "Měřím…",
+    showBubble: {
+      label: "Postranní bublina",
+      desc: "Zobrazuje využití procesoru a paměti vedle ostrůvku.",
+    },
+    alerts: {
+      label: "Upozornění",
+      desc: "Upozorní na plné využití procesoru nebo paměti po dobu 30 sekund a uvede odpovědnou aplikaci.",
+    },
+  },
+
+  // Clock module
+  clock: {
+    title: "Hodiny a kalendář",
+    today: "Dnes",
+    prev: "Předchozí měsíc",
+    next: "Další měsíc",
+    // {n}: ISO week number
+    week: "Týden {n}",
+  },
+
+  // Calendar: Google account and iCal links, shown by the clock module
+  // (src-tauri/src/providers/calendar)
+  calendar: {
+    allDay: "Celý den",
+    untitled: "(Bez názvu)",
+    // {n}: number of events not listed
+    more: "+{n} dalších",
+    free: "Nic naplánováno",
+    join: "Připojit se",
+    now: "Nyní",
+    remind: {
+      label: "Upozornění na nadcházející událost",
+      desc: "Zobrazí nadcházející událost v ostrůvku před jejím začátkem s tlačítkem pro připojení k hovoru.",
+    },
+    remindMinutes: {
+      label: "Časy upozornění",
+      desc: "Jak dlouho předem se zobrazí upozornění. Každé upozornění znovu krátce rozbalí ostrůvek.",
+      atStart: "Při zahájení",
+      // {n}: minutes
+      before: "{n} min předem",
+      // {n}: hours
+      hoursBefore: "{n} h předem",
+      // {n}: days
+      daysBefore: "{n} dní předem",
+      add: "Přidat čas…",
+      remove: "Odstranit",
+    },
+    eventReminders: {
+      label: "Použít upozornění události",
+      desc: "Použije upozornění nastavená u jednotlivých událostí, pokud jsou k dispozici, místo výše uvedených časů.",
+    },
+    remindSound: {
+      label: "Přehrát zvuk",
+      desc: "Při každém upozornění přehraje zvuk připomínky kalendáře Windows.",
+    },
+    google: {
+      title: "Kalendář Google",
+      none: "Přihlaste se, chcete-li zobrazit své kalendáře Google.",
+      // {account}: e-mail
+      connected: "Připojeno jako {account}.",
+      revoked: "Google již toto přihlášení nepřijímá. Připojte se znovu.",
+      waiting: "Dokončete přihlášení v prohlížeči…",
+      connect: "Připojit",
+      cancel: "Zrušit",
+      disconnect: "Odpojit",
+      noClient: "V tomto sestavení není nastaveno přihlášení přes Google. Vložte ID a tajný klíč klienta OAuth typu „Desktop app“.",
+      clientHow: "Google Cloud → APIs & Services: povolte Google Calendar API a poté vytvořte ID klienta OAuth typu Desktop app.",
+      clientOpen: "Otevřít Google Cloud",
+      clientId: "ID klienta",
+      clientSecret: "Tajný klíč klienta",
+      clientSave: "Uložit",
+      clientRemove: "Odstranit uloženého klienta OAuth",
+      browserDone: "Připojeno! Tuto kartu můžete zavřít a vrátit se do ostrůvku.",
+      browserDenied: "Přístup nebyl povolen. Tuto kartu můžete zavřít.",
+    },
+    ics: {
+      title: "Odkazy iCal",
+      desc: "Kalendář Google: Nastavení → váš kalendář → „Tajná adresa ve formátu iCal“. Fungují i odkazy Outlooku a iCloudu. Ukládají se ve Správci přihlašovacích údajů Windows; mohou mít několikahodinové zpoždění.",
+      placeholder: "https://…/basic.ics",
+      add: "Přidat",
+      remove: "Odstranit",
+    },
+    calendars: {
+      title: "Kalendáře",
+      desc: "Vyberte kalendáře, které se mají zobrazit v ostrůvku.",
+    },
+    error: {
+      unauthorized: "Přístup odepřen",
+      notFound: "Nenalezeno",
+      invalid: "Nejde o odkaz na kalendář",
+      network: "Offline",
+      http: "Chyba serveru",
+      noClient: "Chybí klient OAuth",
+      denied: "Přístup nebyl povolen",
+      timeout: "Vypršel časový limit přihlášení",
+      duplicate: "Již přidáno",
+      tooMany: "Příliš mnoho odkazů",
+    },
+  },
+
+  // Alerts raised by the backend (src-tauri/src/providers/activities)
+  system: {
+    volume: {
+      title: "Hlasitost",
+      muted: "Ztlumeno",
+    },
+    battery: {
+      charging: "Nabíjení",
+      onBattery: "Napájení z baterie",
+      low: "Slabá baterie",
+      // {n}: percent
+      lowDetail: "Zbývá {n} %. Připojte nabíječku.",
+      left: "Zbývá {n} %.",
+    },
+    bluetooth: {
+      connected: "Připojeno",
+      // {n}: percent
+      connectedBattery: "Připojeno · baterie {n} %",
+      disconnected: "Odpojeno",
+      // {name}: device name
+      low: "{name}: slabá baterie",
+    },
+    cpu: {
+      high: "Procesor plně vytížen",
+      // {app}: app name, {n}: its share of the whole CPU in percent
+      top: "{app} využívá {n} %",
+      // {n}: percent
+      detail: "Na {n} % po dobu 30 sekund",
+    },
+    memory: {
+      high: "Paměť téměř plná",
+      // {app}: app name, {size}: e.g. "4.2 GB"
+      top: "{app} využívá {size}",
+      // {used}, {total}: e.g. "15.1 GB"
+      detail: "Využito {used} z {total}",
+    },
+    // Decimal separator in the sizes above
+    decimal: ",",
+  },
+
+  // Settings → Plugins
+  plugins: {
+    title: "Pluginy",
+    desc: "Přidejte do ostrůvku moduly, nastavení a zkratky. Pluginy běží v izolovaném prostředí a mohou provádět pouze povolené akce.",
+    tabs: {
+      installed: "Nainstalované",
+      marketplace: "Katalog",
+      sources: "Zdroje",
+    },
+    enabled: {
+      label: "Zapnout",
+      desc: "Při vypnutí se moduly a zkratky skryjí, dokud plugin znovu nezapnete.",
+    },
+    // {version}: e.g. 1.2.0
+    version: "v{version}",
+    dev: "Vývojář",
+    background: {
+      persistent: "Běží na pozadí",
+      persistentHint: "Běží nepřetržitě, dokud je zapnutý, proto využívá více paměti.",
+      onDemand: "Spustí se při události",
+      none: "Žádné",
+    },
+    installed: {
+      empty: "Zatím žádné pluginy. Najdete je v katalogu.",
+    },
+    marketplace: {
+      updateAll: "Aktualizovat vše ({count})",
+      reviewUpdates: "Před pokračováním zkontrolujte jednotlivé aktualizace a jejich oprávnění.",
+      updateProgress: "Aktualizuji {done}/{total}…",
+      updateReport: "Aktualizováno: {done}. Nezdařilo se: {failed}.",
+      empty: "Přidejte zdroj, chcete-li zobrazit jeho pluginy.",
+      loading: "Načítám…",
+      refresh: "Obnovit",
+      install: "Nainstalovat",
+      installing: "Instaluji…",
+      // {version}: the new version
+      update: "Aktualizovat na {version}",
+      installed: "Nainstalováno",
+      incompatible: "Vyžaduje novější aplikaci",
+      // {author}: who made the plugin
+      by: "Autor: {author}",
+      // {error}: what went wrong
+      error: "Tento zdroj se nepodařilo načíst: {error}",
+    },
+    sources: {
+      confirm: {
+        // {source}: what the user typed, e.g. owner/repo
+        title: "Přidat {source}?",
+        body: "Správce tohoto zdroje rozhoduje, které pluginy a aktualizace vám budou nabídnuty. Zdroje ani jejich pluginy nekontrolujeme a neodpovídáme za ně. Přidávejte pouze zdroje od lidí, kterým důvěřujete.",
+        accept: "Přidat zdroj",
+      },
+      desc: "Zdrojem je repozitář GitHub (vlastník/repozitář nebo jeho odkaz) či odkaz na soubor island-plugins.json. Přidávejte pouze důvěryhodné zdroje.",
+      placeholder: "vlastník/repozitář",
+      add: "Přidat",
+      adding: "Kontroluji…",
+      remove: "Odstranit",
+      official: "Oficiální",
+      empty: "Zatím žádné zdroje.",
+    },
+    trust: {
+      title: "Pluginy třetích stran",
+      body: "Pluginy a zdroje vytvářejí jiní lidé, nikoli Island for Windows. Nekontrolujeme je a neodpovídáme za jejich činnost ani případné škody. Přidávejte pouze zdroje a instalujte pouze pluginy od lidí, kterým důvěřujete.",
+    },
+    confirm: {
+      persistent: "Pokud je zapnutý, běží nepřetržitě na pozadí, a proto využívá více paměti.",
+      // {name}: the plugin's name
+      install: "Nainstalovat {name}?",
+      update: "Aktualizovat {name}?",
+      permissions: "Bude moci:",
+      none: "Nevyžaduje nic nad rámec vlastního izolovaného prostředí.",
+      warning: "Pluginy vytvářejí třetí strany, nikoli Island for Windows. Nekontrolujeme je a neodpovídáme za jejich činnost. Instalujte pouze pluginy od lidí, kterým důvěřujete: mohou provádět všechny akce povolené těmito oprávněními.",
+      cancel: "Zrušit",
+      accept: "Nainstalovat",
+    },
+    permission: {
+      userShortcuts: "Vybírat a spouštět EXE soubory, které sami vyberete",
+      probe: "Kontrolovat vámi uloženou HTTPS adresu ({key})",
+      probeSave: "Uložit adresu",
+      // {host}: e.g. api.github.com
+      network: "Připojit se k {host}",
+      clipboardRead: "Číst obsah schránky",
+      clipboardWrite: "Měnit obsah schránky",
+      openUrl: "Otevírat odkazy v prohlížeči",
+      // {path}: e.g. $HOME/.config/foo/**
+      fsRead: "Číst soubory v {path}",
+      // {provider}: e.g. music
+      provider: "Získat údaje dostupné modulu {provider}",
+      // {path}: e.g. $APPDATA/Spotify/Spotify.exe
+      launchExe: "Spustit {path}",
+      // {scheme}: e.g. spotify:
+      launchScheme: "Spustit aplikaci pro odkazy typu {scheme}",
+      mediaControl: "Přehrávat, pozastavovat a přeskakovat média",
+    },
+    page: {
+      bubble: "Zobrazovat bublinu",
+      autoHeight: "Přizpůsobovat výšku panelu",
+      autoHeightHint: "Automatická výška podle obsahu pluginu, nejvýše do limitu ostrůvku.",
+      background: "Pozadí",
+      version: "Verze",
+      about: "O pluginu",
+      source: "Zdroj",
+      folder: "Složka (režim pro vývojáře)",
+      author: "Autor",
+      homepage: "Domovská stránka",
+      permissions: "Oprávnění",
+      modules: "Moduly",
+      settings: "Nastavení",
+      shortcuts: "Zkratky",
+      integrity: "Integrita",
+      verified: "Všechny soubory odpovídají nainstalované verzi",
+      unverified: "V režimu pro vývojáře se nekontroluje",
+      uninstall: "Odstranit",
+      uninstallConfirm: "Dalším kliknutím odstraníte",
+      archiveHint: "Odstranění pluginu archivuje místní data. Oprávnění pro EXE a adresy serverů se odeberou. Obnova z archivu je zatím ruční.",
+    },
+    problem: {
+      tampered: "Soubory se po instalaci změnily, proto se plugin nespustí. Nainstalujte jej znovu.",
+      // {error}: why
+      invalid: "Nelze spustit: {error}",
+    },
+    devMode: {
+      title: "Režim pro vývojáře",
+      desc: "Načtěte plugin přímo ze složky s jeho souborem plugin.json. Změny se projeví po kliknutí na Znovu načíst.",
+      placeholder: "Cesta ke složce",
+      pick: "Vybrat…",
+      load: "Načíst",
+      reload: "Znovu načíst pluginy",
+      docs: "Jak vytvořit plugin",
+    },
+    module: {
+      // {name}: the plugin's name
+      from: "Přidáno pluginem {name}.",
+      open: "Nastavení pluginu",
+    },
+  },
+}

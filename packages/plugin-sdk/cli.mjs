@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, relative, resolve, sep } from "node:path";
 import { deflateRawSync } from "node:zlib";
 
-const SDK = [1, 1];
+const SDK = [1, 5];
 const ID = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const PATH_VARS = ["$HOME", "$APPDATA", "$LOCALAPPDATA", "$DOCUMENTS", "$PROGRAMFILES"];
@@ -65,6 +65,7 @@ function locales(dir) {
 
 /** `src-tauri/src/plugins/apps.rs`: a bare URI scheme, or an exe under a path variable. */
 function validLaunch(target) {
+	if (target === "app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App") return true;
 	if (/^[a-z][a-z0-9+.-]{0,63}:$/.test(target)) return true;
 	const v = PATH_VARS.find((v) => target.startsWith(`${v}/`));
 	if (!v) return false;
@@ -73,7 +74,9 @@ function validLaunch(target) {
 }
 
 function validPermission(p) {
-	if (["clipboard:read", "clipboard:write", "open-url", "media:control"].includes(p)) return true;
+	if (p.startsWith("probe:")) return /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/.test(p.slice(6));
+	if (["clipboard:read", "clipboard:write", "open-url", "media:control", "apps:user-shortcuts"].includes(p))
+		return true;
 	if (p.startsWith("launch:")) return validLaunch(p.slice(7));
 	if (p.startsWith("network:")) {
 		const [host, port] = p.slice(8).split(":");

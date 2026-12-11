@@ -32,6 +32,7 @@ import { useIslandDrag } from "../core/useIslandDrag";
 import { modules } from "../modules";
 import { requestAskFocus } from "../modules/ask/store";
 import { requestFindFocus } from "../modules/find/store";
+import { activityClockTimer } from "./island/activityClock";
 import { AmbientBubbles, SecondaryBubble } from "./island/Bubbles";
 import { islandContent } from "./island/content";
 import { GlassProbes } from "./island/GlassProbes";
@@ -58,13 +59,14 @@ export function Island() {
 	const ambientCount = ctl.entries.filter((e) => e.view.ambient).length;
 	// In the taskbar with nothing going on, the ambient bubbles stand on their own: no empty button beside them.
 	const bare = v.docked && mode === "idle" && ambientCount > 0;
-	const shape = geometry(v, look, mode, bigSize, primary);
+	const shape = geometry(v, look, mode, bigSize, primary, !ctl.launcher && !!focused?.module.plugin?.def.panel);
 	const g = bare ? { ...shape, width: 0 } : shape;
 	const big = mode === "expanded" || mode === "peek";
 	const hidden = mode === "hidden";
 	const swallowed = mode === "swallowed";
 	const resting = mode === "compact" || mode === "idle";
-	const showSecondary = mode === "compact" && secondary !== undefined;
+	const timer = activityClockTimer(ctl.entries, mode, look);
+	const showSecondary = mode === "compact" && secondary !== undefined && secondary.module.id !== timer?.module.id;
 	const transition = big ? v.expandSpring : v.shellSpring;
 
 	const drag = useIslandDrag({

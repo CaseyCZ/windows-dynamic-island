@@ -11,6 +11,8 @@ The marketplace shows them in plain words before installing ("Connect to api.git
 | Permission | Lets the plugin |
 |---|---|
 | `network:<host>` | `island.net.fetch` to `https://<host>`. `*.example.com` also covers `example.com` and its subdomains. `host:port` limits it to one port. |
+| `apps:user-shortcuts` | SDK 1.4: select an EXE in a native Windows dialog and launch only saved shortcuts from a visible plugin panel. No arguments or arbitrary paths from the plugin. |
+| `probe:<setting-key>` | SDK 1.5: check the exact HTTPS address saved in trusted settings. Status and response time only; no redirects, response body or plugin-controlled URL. |
 | `clipboard:read` | Read text from the clipboard |
 | `clipboard:write` | Put text on the clipboard |
 | `open-url` | Open `https://` links in the default browser |
@@ -35,6 +37,7 @@ Wildcards can only be the last part (`*` or `**`), and `..` isn't allowed.
 |---|---|
 | `launch:$APPDATA/Spotify/Spotify.exe` | Run that exe, with any arguments. It starts with a path variable (as above), then plain folder names; no wildcards, no `..` |
 | `launch:spotify:` | Open the bare `spotify:` URI, which starts whatever app is registered for it. Nothing after the colon, no arguments |
+| `launch:app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App` | Open the installed Microsoft Sticky Notes Store app (SDK 1.3); no arguments or access to note data |
 
 There's no list of approved apps: running an exe is as powerful as it sounds, and the user takes that risk knowingly. Grants are stored as the exact text, so an update that changes a target (another exe, another folder) is a new permission and asks again.
 

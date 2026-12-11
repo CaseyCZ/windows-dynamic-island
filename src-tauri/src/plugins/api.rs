@@ -20,7 +20,7 @@ const MAX_STORAGE_BYTES: usize = 1024 * 1024;
 const MAX_READ_BYTES: u64 = 5 * 1024 * 1024;
 
 /// Serializes storage writes (read-modify-write of one file per plugin).
-static STORAGE: Mutex<()> = Mutex::new(());
+pub(super) static STORAGE: Mutex<()> = Mutex::new(());
 
 fn require(plugins: &Plugins, plugin: &str, permission: &Permission) -> Result<(), String> {
     if plugins.granted(plugin).contains(permission) {
@@ -43,6 +43,36 @@ pub async fn plugin_fetch(
     blocking(move || net::plugin_fetch(&granted, request)).await
 }
 
+/// SDK 1.5: the address is read only from user-owned settings, never IPC arguments.
+#[tauri::command]
+pub async fn plugin_probe(
+    plugins: State<'_, Plugins>,
+    settings: State<'_, crate::settings::Settings>,
+    plugin: String,
+    key: String,
+) -> Result<net::ProbeResponse, String> {
+    require(&plugins, &plugin, &Permission::Probe(key.clone()))?;
+    let address = settings
+        .get(&format!("plugin.{plugin}.probe.{key}"))
+        .and_then(|v| v.as_str().map(str::to_owned))
+        .filter(|s| !s.is_empty())
+        .ok_or("no address saved by the user")?;
+    // Bound repeated probes even if an untrusted plugin ignores its interval.
+    static RECENT: Mutex<Option<std::collections::BTreeMap<String, std::time::Instant>>> = Mutex::new(None);
+    {
+        let now = std::time::Instant::now();
+        let mut recent = RECENT.lock().unwrap();
+        let recent = recent.get_or_insert_with(Default::default);
+        recent.retain(|_, t| now.duration_since(*t).as_secs() < 15);
+        let scope = format!("{plugin}:{key}");
+        if recent.contains_key(&scope) || recent.len() >= 128 {
+            return Err("probe rate limit: retry later".into());
+        }
+        recent.insert(scope, now);
+    }
+    blocking(move || net::probe(&address)).await
+}
+
 /// `island.storage`: a small key/value store of the plugin's own.
 #[tauri::command]
 pub fn plugin_storage(
@@ -52,14 +82,13 @@ pub fn plugin_storage(
     key: Option<String>,
     value: Option<Value>,
 ) -> Result<Value, String> {
+    let _lock = STORAGE.lock().unwrap();
     if plugins.get(&plugin).is_none_or(|p| !p.ok()) {
         return Err("unknown plugin".into());
     }
     let path = plugins.data_path(&plugin);
-    let _lock = STORAGE.lock().unwrap();
-    let mut data: Map<String, Value> = std::fs::read_to_string(&path)
-        .ok()
-        .and_then(|t| serde_json::from_str(&t).ok())
+    let mut data: Map<String, Value> = crate::durable_json::read(&path)
+        .map_err(|e| format!("plugin data cannot be recovered: {e}"))?
         .unwrap_or_default();
     let key = || key.clone().ok_or("missing key");
     match op.as_str() {
@@ -78,10 +107,7 @@ pub fn plugin_storage(
     if text.len() > MAX_STORAGE_BYTES {
         return Err("storage is full (1 MB)".into());
     }
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    }
-    std::fs::write(&path, text).map_err(|e| e.to_string())?;
+    crate::durable_json::write(&path, &data).map_err(|e| e.to_string())?;
     Ok(Value::Null)
 }
 
@@ -186,6 +212,18 @@ pub async fn plugin_launch_app(
 ) -> Result<bool, String> {
     let target = launch_target(&app, &plugins, &plugin, &target)?;
     blocking(move || target.launch(&args.unwrap_or_default(), quiet.unwrap_or(false))).await
+}
+
+/// Query a granted launch target without opening it (SDK 1.2).
+#[tauri::command]
+pub async fn plugin_app_available(
+    app: AppHandle,
+    plugins: State<'_, Plugins>,
+    plugin: String,
+    target: String,
+) -> Result<bool, String> {
+    let target = launch_target(&app, &plugins, &plugin, &target)?;
+    blocking(move || target.is_available()).await
 }
 
 /// `island.apps.isRunning`: same permission as launching it; exes only.

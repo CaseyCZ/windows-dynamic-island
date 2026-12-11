@@ -17,13 +17,15 @@ mod package;
 pub mod permissions;
 pub mod protocol;
 mod registry;
+pub mod shortcuts;
+mod shortcut_icon;
 mod source;
 
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, RwLock};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 pub use manifest::Manifest;
@@ -58,8 +60,42 @@ impl Plugins {
             loaded: RwLock::new(HashMap::new()),
             busy: Mutex::new(()),
         };
+        plugins.recover_updates();
         plugins.refresh();
         plugins
+    }
+
+    /// A crash before registry commit leaves the old package here. The
+    /// persisted registry, never the newest directory, decides which to load.
+    fn recover_updates(&self) {
+        let registry = self.registry.lock().unwrap();
+        let rollback = self.root.join("rollback");
+        for (id, info) in &registry.installed {
+            if info.dev_path.is_some() {
+                continue;
+            }
+            let old = rollback.join(id);
+            if !old.exists() {
+                continue;
+            }
+            let dest = self.installed_dir().join(id);
+            if Loaded::check(id, info, &self.installed_dir()).ok() {
+                let _ = std::fs::remove_dir_all(&old);
+            } else if Loaded::check(id, info, &rollback).ok() {
+                if dest.exists() {
+                    let failed = self.root.join("staging").join(format!("{id}-recovery-{}", now_ms()));
+                    if let Err(e) = std::fs::rename(&dest, failed) {
+                        log::error!("Could not preserve interrupted update for {id}: {e}");
+                        continue;
+                    }
+                }
+                if let Err(e) = std::fs::rename(&old, &dest) {
+                    log::error!("Could not restore plugin {id}: {e}");
+                }
+            } else {
+                log::error!("Neither installed nor rollback package matches registry for {id}");
+            }
+        }
     }
 
     fn installed_dir(&self) -> PathBuf {
@@ -68,6 +104,10 @@ impl Plugins {
 
     pub fn data_path(&self, id: &str) -> PathBuf {
         self.root.join("data").join(format!("{id}.json"))
+    }
+
+    pub fn shortcuts_path(&self, id: &str) -> PathBuf {
+        self.root.join("shortcuts").join(format!("{id}.json"))
     }
 
     fn save(&self, registry: &Registry) -> Result<(), String> {
@@ -326,11 +366,36 @@ pub async fn plugin_install(
     source: String,
     id: String,
     approved: Vec<String>,
+    reviewed: Option<ReviewedUpdate>,
 ) -> Result<PluginInfo, String> {
     let handle = app.clone();
-    let info = blocking(move || install(&handle, &source, &id, &approved)).await?;
+    let info = blocking(move || install(&handle, &source, &id, &approved, reviewed.as_ref())).await?;
     changed(&app);
     Ok(info)
+}
+
+/// The exact update reviewed by the user. An index may change between review and download.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReviewedUpdate {
+    installed_version: String,
+    version: String,
+    sha256: String,
+    persistent: bool,
+}
+
+impl ReviewedUpdate {
+    fn check(&self, current: Option<&Installed>, listing: &Listing) -> Result<(), String> {
+        if current.is_none_or(|p| p.version != self.installed_version)
+            || listing.version != self.version
+            || listing.sha256 != self.sha256
+            || listing.persistent != self.persistent
+            || !manifest::is_newer(&listing.version, &self.installed_version)
+        {
+            return Err("the reviewed update changed; refresh the catalog and review it again".into());
+        }
+        Ok(())
+    }
 }
 
 /// The package is what the index announced and the user agreed to.
@@ -362,6 +427,7 @@ fn install(
     source_id: &str,
     id: &str,
     approved: &[String],
+    reviewed: Option<&ReviewedUpdate>,
 ) -> Result<PluginInfo, String> {
     let plugins = app.state::<Plugins>();
     let _busy = plugins.busy.lock().unwrap();
@@ -377,6 +443,15 @@ fn install(
                 None => format!("'{id}' is loaded from a folder; remove it first"),
             });
         }
+        if !registry.installed.contains_key(id) {
+            let data = plugins.data_path(id);
+            let shortcuts = plugins.shortcuts_path(id);
+            if [&data, &crate::durable_json::backup_path(&data), &shortcuts, &crate::durable_json::backup_path(&shortcuts)]
+                .iter().any(|path| path.exists())
+            {
+                return Err("unresolved local data from previous installation; archive it before reinstalling".into());
+            }
+        }
         registry
             .sources()
             .into_iter()
@@ -389,6 +464,10 @@ fn install(
         .into_iter()
         .find(|p| p.id == id)
         .ok_or_else(|| format!("{} doesn't list '{id}' anymore", source.label))?;
+    if let Some(reviewed) = reviewed {
+        let registry = plugins.registry.lock().unwrap();
+        reviewed.check(registry.installed.get(id), &listing)?;
+    }
     let bytes = net::download(&listing.package)?;
     package::verify_sha256(&bytes, &listing.sha256)?;
 
@@ -410,11 +489,13 @@ fn install(
 
     // Swap folders: the old version only goes once the new one is in place.
     let dest = plugins.installed_dir().join(id);
-    let old = plugins
-        .root
-        .join("staging")
-        .join(format!("{id}-old-{}", now_ms()));
+    let rollback = plugins.root.join("rollback");
+    let old = rollback.join(id);
     std::fs::create_dir_all(plugins.installed_dir()).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(&rollback).map_err(|e| e.to_string())?;
+    if old.exists() {
+        return Err("unresolved previous update; restart and recover before retrying".into());
+    }
     if dest.exists() {
         std::fs::rename(&dest, &old).map_err(|e| e.to_string())?;
     }
@@ -422,11 +503,10 @@ fn install(
         let _ = std::fs::rename(&old, &dest);
         return Err(e.to_string());
     }
-    let _ = std::fs::remove_dir_all(&old);
-
     {
         let mut registry = plugins.registry.lock().unwrap();
-        registry.installed.insert(
+        let mut next = registry.clone();
+        next.installed.insert(
             id.to_string(),
             Installed {
                 version: manifest.version.clone(),
@@ -438,32 +518,72 @@ fn install(
                 dev_path: None,
             },
         );
-        plugins.save(&registry)?;
+        if let Err(e) = plugins.save(&next) {
+            // Keep the old package until its replacement AND registry commit
+            // succeed. Preserve both directories if rollback itself fails.
+            let restored = std::fs::rename(&dest, &staging).and_then(|_| {
+                if old.exists() {
+                    std::fs::rename(&old, &dest)
+                } else {
+                    Ok(())
+                }
+            });
+            return Err(match restored {
+                Ok(()) => format!("update rolled back: {e}"),
+                Err(rollback) => format!("update registry failed: {e}; restart to recover: {rollback}"),
+            });
+        }
+        *registry = next;
     }
+    let _ = std::fs::remove_dir_all(&old);
     plugins.refresh();
     plugins
         .info_of(id)
         .ok_or_else(|| "installed, but didn't load".into())
 }
 
-/// Removes a plugin, its files and its storage.
+/// Removes a plugin and revokes launch/probe grants. User data is archived
+/// separately, not silently granted to a later installation with the same id.
 #[tauri::command]
 pub async fn plugin_uninstall(app: AppHandle, id: String) -> Result<(), String> {
     let handle = app.clone();
     blocking(move || {
         let plugins = handle.state::<Plugins>();
         let _busy = plugins.busy.lock().unwrap();
+        let _storage = api::STORAGE.lock().unwrap();
         let removed = {
             let mut registry = plugins.registry.lock().unwrap();
-            let removed = registry.installed.remove(&id);
-            plugins.save(&registry)?;
-            removed
+            let mut next = registry.clone();
+            let removed = next.installed.remove(&id).ok_or("unknown plugin")?;
+            // Archive raw files (including a corrupt current copy) before
+            // changing anything; if copying fails, do not uninstall.
+            let data = plugins.data_path(&id);
+            let backup = crate::durable_json::backup_path(&data);
+            let archive = plugins.root.join("archive").join(&id).join(now_ms().to_string());
+            for (file, name) in [(&data, "data.json"), (&backup, "data.json.bak")] {
+                if file.exists() {
+                    std::fs::create_dir_all(&archive).map_err(|e| e.to_string())?;
+                    std::fs::copy(file, archive.join(name)).map_err(|e| e.to_string())?;
+                }
+            }
+            crate::settings::remove_prefix(&handle, &format!("plugin.{id}.probe."))?;
+            plugins.save(&next)?;
+            *registry = next;
+            Some(removed)
         };
         // A folder in developer mode belongs to the developer: leave it.
         if removed.is_some_and(|p| p.dev_path.is_none()) {
             let _ = std::fs::remove_dir_all(plugins.installed_dir().join(&id));
         }
-        let _ = std::fs::remove_file(plugins.data_path(&id));
+        let data = plugins.data_path(&id);
+        let shortcuts = plugins.shortcuts_path(&id);
+        for file in [&data, &crate::durable_json::backup_path(&data), &shortcuts, &crate::durable_json::backup_path(&shortcuts)] {
+            if let Err(e) = std::fs::remove_file(file)
+                && e.kind() != std::io::ErrorKind::NotFound
+            {
+                log::error!("Could not remove active plugin data {}: {e}", file.display());
+            }
+        }
         plugins.refresh();
         Ok(())
     })
@@ -580,6 +700,36 @@ mod tests {
             "package": "https://x.dev/demo.zip", "sha256": "00", "persistent": persistent,
         }))
         .unwrap()
+    }
+
+    #[test]
+    fn bulk_update_must_match_reviewed_listing_and_current_version() {
+        let mut current = Installed {
+            version: "0.9.0".into(),
+            source: Some("test".into()),
+            package_sha256: None,
+            files: Default::default(),
+            granted: Vec::new(),
+            installed_at: 0,
+            dev_path: None,
+        };
+        let reviewed = ReviewedUpdate {
+            installed_version: "0.9.0".into(),
+            version: "1.0.0".into(),
+            sha256: "00".into(),
+            persistent: false,
+        };
+        let mut item = listing(false);
+        assert!(reviewed.check(Some(&current), &item).is_ok());
+        assert!(reviewed.check(None, &item).is_err());
+        item.sha256 = "11".into();
+        assert!(reviewed.check(Some(&current), &item).is_err());
+        item.sha256 = "00".into();
+        item.persistent = true;
+        assert!(reviewed.check(Some(&current), &item).is_err());
+        item.persistent = false;
+        current.version = "1.0.0".into();
+        assert!(reviewed.check(Some(&current), &item).is_err());
     }
 
     #[test]

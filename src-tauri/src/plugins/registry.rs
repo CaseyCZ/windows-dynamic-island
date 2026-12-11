@@ -56,21 +56,19 @@ impl Registry {
     }
 
     pub fn load(path: &Path) -> Self {
-        std::fs::read_to_string(path)
-            .ok()
-            .and_then(|text| serde_json::from_str(&text).ok())
-            .unwrap_or_default()
+        match crate::durable_json::read_primary(path) {
+            Ok(value) => value.unwrap_or_default(),
+            Err(e) => {
+                log::error!("Plugin registry cannot be recovered: {e}");
+                Self::default()
+            }
+        }
     }
 
     /// Written to a temporary file first, so a crash never leaves half a registry.
     pub fn save(&self, path: &Path) -> Result<(), String> {
-        if let Some(dir) = path.parent() {
-            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-        }
-        let text = serde_json::to_string_pretty(self).map_err(|e| e.to_string())?;
-        let tmp = path.with_extension("json.tmp");
-        std::fs::write(&tmp, text).map_err(|e| e.to_string())?;
-        std::fs::rename(&tmp, path).map_err(|e| e.to_string())
+        crate::durable_json::read_primary::<Self>(path).map_err(|e| e.to_string())?;
+        crate::durable_json::write(path, self).map_err(|e| e.to_string())
     }
 }
 

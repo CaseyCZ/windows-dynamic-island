@@ -4,7 +4,8 @@ import { MusicIcon } from "lucide-react";
  * media controls (browsers, Apple Music, VLC…). Everything music-related lives
  * in this folder; its backend counterpart is `src-tauri/src/providers/music/`.
  */
-import { useSetting } from "../../core/settings";
+import { musicLayout } from "../../core/musicLayout";
+import { useSetting, useSettings } from "../../core/settings";
 import type { IslandModule, ModuleView } from "../../core/types";
 import { Artwork } from "./components/Artwork";
 import { MusicCompactLeft, MusicCompactRight } from "./components/MusicCompact";
@@ -25,14 +26,15 @@ export const musicModule: IslandModule = {
 		const accent = useAccentColor(music?.thumbnail);
 		const autoExpand = useSetting(musicSettings.autoExpand);
 		const showVisualizer = useSetting(musicSettings.visualizer);
+		const layout = musicLayout(useSettings());
 
 		return {
 			active,
 			priority: music?.playing ? 50 : 10,
 			icon: <Artwork src={music?.thumbnail} size={22} radius={11} />,
 			compact: music && {
-				left: <MusicCompactLeft music={music} />,
-				right: <MusicCompactRight music={music} accent={accent} showVisualizer={showVisualizer} />,
+				left: <MusicCompactLeft music={music} layout={layout} />,
+				right: <MusicCompactRight music={music} accent={accent} showVisualizer={showVisualizer} layout={layout} />,
 				width: 340,
 			},
 			expanded: <MusicPanel music={music} accent={accent} showVisualizer={showVisualizer} />,

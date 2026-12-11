@@ -92,7 +92,7 @@ Anything beyond that requires a [permission](permissions.md) that the user appro
 
 ## Versions
 
-- **`sdk`** in `plugin.json` is the SDK version the plugin was written for (`"major.minor"`). A plugin loads when its major version matches the app's and its minor version isn't newer than the app's. The app currently implements **1.1**. A new minor version only adds things; a new major version may break them.
+- **`sdk`** in `plugin.json` is the SDK version the plugin was written for (`"major.minor"`). A plugin loads when its major version matches the app's and its minor version isn't newer than the app's. The app currently implements **1.3**. A new minor version only adds things; a new major version may break them.
 - **`version`** is your plugin's own version (`x.y.z`). The marketplace offers an update when a source lists a newer one.
 
 ## Turning plugins off, removing them

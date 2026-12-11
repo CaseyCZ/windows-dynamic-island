@@ -1,5 +1,5 @@
 import { readSetting, type Values } from "../../core/settings";
-import { githubRepoOptions, notifySettings, type RepoOptions } from "./settings";
+import { actionNotifySettings, githubRepoOptions, notifySettings, type RepoOptions } from "./settings";
 import type { GithubKind, GithubNewItem, GithubState } from "./types";
 
 /** `https://github.com/o/r/issues`, `git@github.com:o/r.git` or `o/r` → `o/r`. */
@@ -28,9 +28,29 @@ export function notifies(settings: Values, repo: string, kind: GithubKind): bool
 }
 
 /** Fresh arrivals of the kinds and repos the user wants to hear about, newest first. */
+export function actionStatus(id: string) {
+	const status = id.split(":").at(-1);
+	switch (status) {
+		case "running":
+		case "queued":
+		case "success":
+		case "failure":
+		case "cancelled":
+			return status;
+		default:
+			return "other";
+	}
+}
+
+function notifiesAction(settings: Values, item: GithubNewItem): boolean {
+	if (item.kind !== "actions") return true;
+	const status = actionStatus(item.item.id);
+	return status !== "queued" && status !== "other" && readSetting(settings, actionNotifySettings[status]);
+}
+
 export function freshNews(state: GithubState | undefined, now: number, settings: Values): GithubNewItem[] {
 	return (state?.news ?? [])
-		.filter((n) => now - n.seenAt < NEW_ITEM_MS && notifies(settings, n.repo, n.kind))
+		.filter((n) => now - n.seenAt < NEW_ITEM_MS && notifies(settings, n.repo, n.kind) && notifiesAction(settings, n))
 		.sort((a, b) => b.seenAt - a.seenAt);
 }
 

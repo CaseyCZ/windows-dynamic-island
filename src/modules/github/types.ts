@@ -1,7 +1,7 @@
 /** Mirrors `src-tauri/src/providers/github/mod.rs`. */
 
 /** The lists the panel switches between. */
-export type GithubKind = "issues" | "pulls" | "commits" | "releases";
+export type GithubKind = "issues" | "pulls" | "commits" | "releases" | "actions";
 
 /** An issue, pull request, commit or release. */
 export interface GithubEntry {
@@ -31,6 +31,8 @@ export interface GithubRepo {
 	pulls: GithubSection | null;
 	commits: GithubSection | null;
 	releases: GithubSection | null;
+	actions?: GithubSection | null;
+	actionsError?: GithubErrorCode | null;
 	error: GithubErrorCode | null;
 }
 

@@ -75,6 +75,7 @@
       source: "Código-fonte",
       license: "Licença",
       updates: {
+        fork: "Esta versão usa instalação manual; atualizações automáticas do projeto original estão desativadas.",
         label: "Atualizações",
         idle: "Verifica se há uma nova versão.",
         checking: "Verificando…",
@@ -319,7 +320,17 @@
     noPulls: "Nenhum pull request aberto",
     noCommits: "Nenhum commit ainda",
     noReleases: "Nenhuma release ainda",
+    noActions: "Nenhuma execução",
+    action: {
+      running: "Execução iniciada",
+      queued: "Na fila",
+      success: "Execução bem-sucedida",
+      failure: "Falha na execução",
+      cancelled: "Execução cancelada",
+      other: "Outro estado",
+    },
     tab: {
+      actions: "Actions",
       issues: "Issues",
       pulls: "PRs",
       commits: "Commits",
@@ -327,9 +338,13 @@
     },
     showBubble: {
       label: "Bolinha lateral",
-      desc: "Mostra o total de issues abertas ao lado da ilha.",
+      desc: "Repositórios com falha em vermelho, execuções em andamento em amarelo, senão issues abertas.",
     },
     notify: {
+      actions: {
+        label: "Notificar mudanças nas execuções",
+        desc: "Mostra um aviso breve quando o estado muda.",
+      },
       title: "Notificações",
       desc: "Abre a ilha por alguns segundos quando aparece algo novo. Cada repositório pode mudar isso nas suas opções.",
       issues: {
@@ -555,6 +570,33 @@
       subtle: "Suave",
       moderate: "Moderado",
       strong: "Forte",
+    },
+    musicSize: {
+      label: "Tamanho da ilha de música",
+      desc: "Escolha um player menor ou personalize seu visual compacto.",
+      mini: "Mini",
+      compact: "Compacto",
+      standard: "Padrão",
+      custom: "Personalizado",
+      note: "Afeta apenas o player de música recolhido.",
+      width: "Largura",
+      height: "Altura",
+      font: "Tamanho do texto",
+      clock: "Tamanho do relógio",
+      art: "Tamanho da capa",
+      track: "Mostrar título da faixa",
+      artist: "Mostrar artista",
+      elapsed: "Mostrar tempo decorrido",
+    },
+    activityClock: {
+      label: "Relógio durante atividades",
+      desc: "Mantém a hora atual visível na ilha compacta, inclusive durante a reprodução de música.",
+    },
+    clockPosition: {
+      label: "Posição do relógio",
+      left: "Esquerda",
+      center: "Centro",
+      right: "Direita",
     },
     idleClock: {
       label: "Relógio em repouso",
@@ -884,6 +926,10 @@
       empty: "Nenhum plugin ainda. Encontre alguns no marketplace.",
     },
     marketplace: {
+      updateAll: "Atualizar todos ({count})",
+      reviewUpdates: "Revise cada atualização e suas permissões antes de continuar.",
+      updateProgress: "Atualizando {done}/{total}…",
+      updateReport: "Atualizados: {done}. Falhas: {failed}.",
       empty: "Adicione uma fonte para ver os plugins dela.",
       loading: "Carregando…",
       refresh: "Atualizar",
@@ -925,6 +971,9 @@
       accept: "Instalar",
     },
     permission: {
+      userShortcuts: "Escolher e executar arquivos EXE selecionados por você",
+      probe: "Verificar o endereço HTTPS salvo por você ({key})",
+      probeSave: "Salvar endereço",
       network: "Conectar a {host}",
       clipboardRead: "Ler a área de transferência",
       clipboardWrite: "Alterar a área de transferência",
@@ -936,6 +985,9 @@
       mediaControl: "Tocar, pausar e pular mídias",
     },
     page: {
+      bubble: "Mostrar bolha lateral",
+      autoHeight: "Ajustar altura do painel",
+      autoHeightHint: "Ajustar ao conteúdo do plugin, dentro da altura máxima.",
       background: "Segundo plano",
       version: "Versão",
       about: "Sobre",
@@ -952,6 +1004,7 @@
       unverified: "Não verificado no modo desenvolvedor",
       uninstall: "Remover",
       uninstallConfirm: "Clique de novo para remover",
+      archiveHint: "A remoção arquiva os dados locais e revoga permissões de executáveis e servidores. A restauração é manual.",
     },
     problem: {
       tampered: "Os arquivos dele mudaram depois da instalação, então ele não vai rodar. Instale de novo.",

@@ -46,6 +46,21 @@ describe("freshNews", () => {
 	});
 });
 
+describe("action notifications", () => {
+	test("can mute completion while preserving failure notifications", () => {
+		const item = (id: string): GithubNewItem => ({
+			kind: "actions",
+			repo: "a/b",
+			seenAt: 100,
+			item: { id, title: "", url: "", author: null, at: "" },
+		});
+		const state = { news: [item("1:1:success"), item("2:1:failure")] } as GithubState;
+		expect(freshNews(state, 101, { "github.notify.actionSuccess": false }).map((n) => n.item.id)).toEqual([
+			"2:1:failure",
+		]);
+	});
+});
+
 describe("listHeight", () => {
 	const repo = (name: string, items: number, error: GithubState["repos"][number]["error"] = null) => ({
 		name,

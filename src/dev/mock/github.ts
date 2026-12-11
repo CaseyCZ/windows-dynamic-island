@@ -6,7 +6,7 @@ const HOUR = 3_600_000;
 
 type Entry = { id: string; title: string; url: string; author: string | null; at: string };
 type Section = { count: number | null; items: Entry[] };
-type Kind = "issues" | "pulls" | "commits" | "releases";
+type Kind = "issues" | "pulls" | "commits" | "releases" | "actions";
 
 const entry = (id: string, title: string, url: string, ago = HOUR, author = "octocat"): Entry => ({
 	id,
@@ -56,6 +56,7 @@ const state = provider("github", {
 				count: null,
 				items: [release(REPO, "v0.5.0", "v0.5.0", 5 * 24 * HOUR), release(REPO, "v0.4.2", "v0.4.2", 19 * 24 * HOUR)],
 			},
+			actions: { count: null, items: [entry("100:1:success", "Check", `https://github.com/${REPO}/actions/runs/100`)] },
 			error: null,
 		},
 		{
@@ -79,6 +80,7 @@ const state = provider("github", {
 		pulls: Section | null;
 		commits: Section | null;
 		releases: Section | null;
+		actions?: Section | null;
 		error: string | null;
 	}[],
 	auth: "gh",
@@ -106,7 +108,9 @@ function arrive(kind: Kind) {
 				? numbered(REPO, "pull", n, "🐛 fixed bubble position", 0)
 				: kind === "commits"
 					? commit(REPO, `${n}abcdef0123`, "🔧 tweaked poll interval", 0)
-					: release(REPO, `v0.${n - 123}.0`, `v0.${n - 123}.0`, 0);
+					: kind === "actions"
+						? entry(`${n}:1:failure`, "Check", `https://github.com/${REPO}/actions/runs/${n}`, 0)
+						: release(REPO, `v0.${n - 123}.0`, `v0.${n - 123}.0`, 0);
 	state.set((s) => ({
 		...s,
 		repos: s.repos.map((r) => {
@@ -133,6 +137,7 @@ export const github = defineMock({
 		{ kind: "button", label: "New PR", run: () => arrive("pulls") },
 		{ kind: "button", label: "New commit", run: () => arrive("commits") },
 		{ kind: "button", label: "New release", run: () => arrive("releases") },
+		{ kind: "button", label: "Failed workflow", run: () => arrive("actions") },
 		{
 			kind: "toggle",
 			label: "Auth error",

@@ -128,6 +128,9 @@ export const pluginsMock = defineMock({
 			localStorage.setItem(STORAGE, JSON.stringify(all));
 			return result;
 		},
+		plugin_probe: () => {
+			throw new Error("monitoring requires the Windows app");
+		},
 		plugin_fetch: async (args) => {
 			const { plugin, request } = args as { plugin: string; request: { url: string; method?: string } };
 			const host = new URL(request.url).host;
@@ -144,6 +147,11 @@ export const pluginsMock = defineMock({
 			return true;
 		},
 		plugin_app_running: () => false,
+		plugin_app_available: () => true,
+		plugin_shortcuts: (args) => {
+			if ((args as Args).op === "list") return [];
+			throw new Error("Executable shortcuts require the Windows app");
+		},
 		plugin_media_control: (args) => {
 			console.info("[plugins mock] media", (args as Args).action, (args as Args).app);
 			return false;

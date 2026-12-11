@@ -13,6 +13,9 @@ use std::time::Duration;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
+// Fork builds must not silently install the upstream author's binaries.
+const FORK_MANUAL_UPDATES: bool = true;
+
 const FIRST_CHECK: Duration = Duration::from_secs(5);
 const INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
 
@@ -21,7 +24,7 @@ const INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
 pub struct Pending(Mutex<Option<(Update, Vec<u8>)>>);
 
 pub fn spawn(app: AppHandle) {
-    if cfg!(debug_assertions) {
+    if FORK_MANUAL_UPDATES || cfg!(debug_assertions) {
         return; // dev builds would "update" into the released app
     }
     if crate::portable::is_portable() {
@@ -73,6 +76,9 @@ pub async fn check_update(app: AppHandle) -> Result<Option<String>, String> {
     }
     if crate::store::IS_STORE {
         return Err("store".into());
+    }
+    if FORK_MANUAL_UPDATES {
+        return Err("fork".into());
     }
     if app.try_state::<Pending>().is_none() {
         return Err("dev".into());

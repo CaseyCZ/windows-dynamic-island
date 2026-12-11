@@ -121,6 +121,8 @@ export type Segment =
 
 /** See `PluginView` in the SDK. */
 export interface PluginView {
+	/** Host-clamped measured panel height, independent of background views. */
+	panelHeight?: number;
 	active?: boolean;
 	priority?: number;
 	compact?: { left?: Segment | Segment[]; right?: Segment | Segment[]; width?: number };

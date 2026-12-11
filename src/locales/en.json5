@@ -85,6 +85,7 @@
       source: "Source code",
       license: "License",
       updates: {
+        fork: "Fork builds use manual installation; upstream automatic updates are disabled.",
         label: "Updates",
         idle: "Check whether a new version is out.",
         checking: "Checking…",
@@ -346,7 +347,17 @@
     noPulls: "No open pull requests",
     noCommits: "No commits yet",
     noReleases: "No releases yet",
+    noActions: "No workflow runs yet",
+    action: {
+      running: "Workflow started",
+      queued: "Queued",
+      success: "Workflow succeeded",
+      failure: "Workflow failed",
+      cancelled: "Workflow cancelled",
+      other: "Other status",
+    },
     tab: {
+      actions: "Actions",
       issues: "Issues",
       pulls: "PRs",
       commits: "Commits",
@@ -354,9 +365,13 @@
     },
     showBubble: {
       label: "Side bubble",
-      desc: "Shows the total of open issues next to the island.",
+      desc: "Shows failed repositories in red, running workflows in amber, otherwise open issues.",
     },
     notify: {
+      actions: {
+        label: "Notify on workflow changes",
+        desc: "Shows a brief alert for workflow status changes.",
+      },
       title: "Notifications",
       desc: "Expands the island for a few seconds when something new shows up. Each repository can override these in its options.",
       issues: {
@@ -592,6 +607,33 @@
       subtle: "Subtle",
       moderate: "Moderate",
       strong: "Strong",
+    },
+    musicSize: {
+      label: "Music island size",
+      desc: "Choose a smaller music player or customize its collapsed layout.",
+      mini: "Mini",
+      compact: "Compact",
+      standard: "Standard",
+      custom: "Custom",
+      note: "Only affects the collapsed music player.",
+      width: "Width",
+      height: "Height",
+      font: "Text size",
+      clock: "Clock size",
+      art: "Artwork size",
+      track: "Show track title",
+      artist: "Show artist",
+      elapsed: "Show elapsed time",
+    },
+    activityClock: {
+      label: "Clock during activities",
+      desc: "Keep the current time visible in the compact island, including during music playback.",
+    },
+    clockPosition: {
+      label: "Clock position",
+      left: "Left",
+      center: "Center",
+      right: "Right",
     },
     idleClock: {
       label: "Clock at rest",
@@ -966,6 +1008,10 @@
       empty: "No plugins yet. Find some in the marketplace.",
     },
     marketplace: {
+      updateAll: "Update all ({count})",
+      reviewUpdates: "Review each update and its permissions before proceeding.",
+      updateProgress: "Updating {done}/{total}…",
+      updateReport: "Updated: {done}. Failed: {failed}.",
       empty: "Add a source to see its plugins.",
       loading: "Loading…",
       refresh: "Refresh",
@@ -1011,6 +1057,9 @@
       accept: "Install",
     },
     permission: {
+      userShortcuts: "Choose and launch executable files you explicitly select",
+      probe: "Check the HTTPS address you save ({key})",
+      probeSave: "Save address",
       // {host}: e.g. api.github.com
       network: "Connect to {host}",
       clipboardRead: "Read your clipboard",
@@ -1027,6 +1076,9 @@
       mediaControl: "Play, pause and skip media",
     },
     page: {
+      bubble: "Show side bubble",
+      autoHeight: "Adapt panel height",
+      autoHeightHint: "Automatically fit the plugin's content, within the island's maximum height.",
       background: "Background",
       version: "Version",
       about: "About",
@@ -1043,6 +1095,7 @@
       unverified: "Not checked in developer mode",
       uninstall: "Remove",
       uninstallConfirm: "Click again to remove",
+      archiveHint: "Removing a plugin archives its local data. Executable and server permissions are revoked. Restoring archived data is currently manual.",
     },
     problem: {
       tampered: "Its files changed after it was installed, so it won't run. Install it again.",

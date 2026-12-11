@@ -83,7 +83,15 @@ export function setSetting<T>(def: SettingDef<T> | string, value: T) {
 	values = { ...values, [key]: value }; // optimistic
 	notify();
 	if (isTauri) {
-		command("set_setting", { key, value });
+		void command("set_setting", { key, value }).catch(async (error) => {
+			console.error("Settings could not be saved", error);
+			try {
+				values = (await command<Values>("get_settings")) ?? {};
+				notify();
+			} catch (reloadError) {
+				console.error("Settings could not be reloaded", reloadError);
+			}
+		});
 	} else {
 		try {
 			localStorage.setItem(LOCAL_KEY, JSON.stringify(values));
@@ -264,6 +272,29 @@ export const ISLAND_HIDDEN_KEY = "island.hidden";
  *   a clock at rest and an optional gradient rim (Windows Island's look).
  */
 export type IslandStyle = "dynamic" | "windows";
+export type ClockPosition = "left" | "center" | "right";
+
+export type MusicSize = "mini" | "compact" | "standard" | "custom";
+
+export const musicLayoutSettings = {
+	size: {
+		key: "appearance.musicSize",
+		label: "appearance.musicSize.label",
+		default: "standard",
+	} as SettingDef<MusicSize>,
+	width: { key: "appearance.musicWidth", label: "appearance.musicSize.width", default: 310 } as SettingDef<number>,
+	height: { key: "appearance.musicHeight", label: "appearance.musicSize.height", default: 32 } as SettingDef<number>,
+	font: { key: "appearance.musicFont", label: "appearance.musicSize.font", default: 12 } as SettingDef<number>,
+	clock: { key: "appearance.musicClockFont", label: "appearance.musicSize.clock", default: 13 } as SettingDef<number>,
+	art: { key: "appearance.musicArtwork", label: "appearance.musicSize.art", default: 20 } as SettingDef<number>,
+	title: { key: "appearance.musicTitle", label: "appearance.musicSize.track", default: true } as SettingDef<boolean>,
+	artist: { key: "appearance.musicArtist", label: "appearance.musicSize.artist", default: true } as SettingDef<boolean>,
+	elapsed: {
+		key: "appearance.musicElapsed",
+		label: "appearance.musicSize.elapsed",
+		default: true,
+	} as SettingDef<boolean>,
+};
 
 export const appearanceSettings = {
 	style: {
@@ -313,6 +344,17 @@ export const appearanceSettings = {
 		description: "appearance.glass.desc",
 		default: "off" as GlassLevel,
 	} satisfies SettingDef<GlassLevel>,
+	activityClock: {
+		key: "appearance.activityClock",
+		label: "appearance.activityClock.label",
+		description: "appearance.activityClock.desc",
+		default: false,
+	} as SettingDef<boolean>,
+	clockPosition: {
+		key: "appearance.clockPosition",
+		label: "appearance.clockPosition.label",
+		default: "center",
+	} as SettingDef<ClockPosition>,
 	idleClock: {
 		key: "appearance.idleClock",
 		label: "appearance.idleClock.label",

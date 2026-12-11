@@ -184,6 +184,10 @@ if (!(await island.apps.isRunning(exe))) {
 
 `quiet` asks for a minimized window without focus. Apps may ignore it.
 
+SDK 1.2 adds `await island.apps.isAvailable(target)`: it checks the exact granted `launch:<target>` without starting anything. Executables are checked at their resolved path; URI schemes are checked against Windows' registered handlers. It does not enumerate installed apps or grant any new launch permission. For compatibility with SDK 1.1, feature-detect the method before calling it.
+
+SDK 1.3 adds the exact target `app:Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App`. With that exact launch permission, `island.apps.launch(target)` opens the Microsoft Store Sticky Notes app, and `island.apps.isAvailable(target)` checks the package for the current Windows user. No arguments, arbitrary shell targets, or note data access are allowed.
+
 ## Media: `media:control` (SDK 1.1)
 
 ```js
@@ -207,3 +211,13 @@ Their shapes follow the app's own (`src-tauri/src/providers/<id>/`). They're not
 ## Errors
 
 Every call returns a promise that rejects with an `Error` when the island refuses (missing permission, bad value) or the operation fails. The message says why.
+
+## User-selected executable shortcuts (SDK 1.4)
+
+With `apps:user-shortcuts`, a visible panel can call `island.apps.shortcuts("pick")` to let the user choose an EXE via the native Windows file dialog. The returned list contains `{id, name, path, icon?}`. The optional icon is a small local PNG data URL obtained from the selected file, not a network request. Use `"list"`, `"rename"` with `{id,name}`, `"move"` with `{id,direction: -1 or 1}`, `"remove"` with `{id}`, or `"launch"` with `{id}`. The app stores paths separately from plugin storage and never accepts a path or arguments from plugin code. Uninstall deletes these grants. This permission lets the plugin launch previously selected files while its panel is visible; grant it only to trusted plugins. Files can change on disk through normal application updates.
+
+## User-configured endpoint monitoring (SDK 1.5)
+
+Declare `probe:target1` and a string setting `target1` with an empty default. The user saves an HTTPS URL (without credentials, query or fragment) in Settings > Plugins > the plugin. `await island.net.probe("target1")` returns `{status, elapsedMs}` and never reads the response body or follows redirects. Only the exact saved endpoint can be checked; `settings.set` cannot edit a probe address. Empty disables it. Repeated probes are rate limited. A visible panel can use `await island.openSettings()` to open Settings.
+
+Plugin panels in SDK 1.5 report measured content height to the host. The host clamps the requested viewport to 120–560 px, adds the surrounding tab bar and padding, then limits the outer island to 560 px. Overflow remains scrollable by default; users can turn automatic height off in the plugin settings. Modules without a plugin-specific `bubble` setting can use a host-owned optional side bubble.
