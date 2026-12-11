@@ -140,6 +140,8 @@ static CACHE: LazyLock<Mutex<HashMap<String, Cached>>> = LazyLock::new(Default::
 
 fn agent() -> ureq::Agent {
     ureq::Agent::config_builder()
+        .https_only(true)
+        .max_redirects(0)
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(15)))
         .build()
@@ -405,6 +407,46 @@ fn release(r: &Value) -> Entry {
         at: str_of(&r["published_at"]),
         key: r["id"].as_u64().unwrap_or(0),
     }
+}
+
+/// Recent workflow runs; status and attempt are part of the identity so a
+/// transition (including reruns) can be announced without downloading logs.
+pub fn actions(repo: &str, token: Option<&str>) -> Result<Section, Error> {
+    let body = get(
+        &format!("/repos/{repo}/actions/runs"),
+        &[("per_page", LIST_LEN_STR)],
+        token,
+    )?
+    .body;
+    let items = list(&body["workflow_runs"])
+        .iter()
+        .filter_map(workflow_run)
+        .collect();
+    Ok(Section { count: None, items })
+}
+
+fn workflow_run(run: &Value) -> Option<Entry> {
+    let key = run["id"].as_u64()?;
+    let attempt = run["run_attempt"].as_u64().unwrap_or(1);
+    let status = match run["status"].as_str()? {
+        "completed" => match run["conclusion"].as_str().unwrap_or_default() {
+            "success" => "success",
+            "failure" | "timed_out" | "startup_failure" | "action_required" => "failure",
+            "cancelled" => "cancelled",
+            _ => "other",
+        },
+        "in_progress" => "running",
+        "queued" | "requested" | "waiting" | "pending" => "queued",
+        _ => "other",
+    };
+    Some(Entry {
+        id: format!("{key}:{attempt}:{status}"),
+        title: str_of(&run["name"]),
+        url: str_of(&run["html_url"]),
+        author: run["head_branch"].as_str().map(str::to_string),
+        at: str_of(&run["updated_at"]),
+        key,
+    })
 }
 
 /// Login of the token's owner.

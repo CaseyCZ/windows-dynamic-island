@@ -60,10 +60,11 @@ pub enum Kind {
     Pulls,
     Commits,
     Releases,
+    Actions,
 }
 
 impl Kind {
-    const ALL: [Kind; 4] = [Kind::Issues, Kind::Pulls, Kind::Commits, Kind::Releases];
+    const ALL: [Kind; 5] = [Kind::Issues, Kind::Pulls, Kind::Commits, Kind::Releases, Kind::Actions];
 
     /// `login`: the token's owner, for an `@me` commit author.
     fn fetch(
@@ -84,6 +85,7 @@ impl Kind {
                 api::commits(name, author, token)
             }
             Kind::Releases => api::releases(name, token),
+            Kind::Actions => api::actions(name, token),
         }
     }
 }
@@ -98,6 +100,8 @@ pub struct RepoState {
     pub pulls: Option<api::Section>,
     pub commits: Option<api::Section>,
     pub releases: Option<api::Section>,
+    pub actions: Option<api::Section>,
+    pub actions_error: Option<&'static str>,
     pub error: Option<&'static str>,
 }
 
@@ -108,6 +112,7 @@ impl RepoState {
             Kind::Pulls => &mut self.pulls,
             Kind::Commits => &mut self.commits,
             Kind::Releases => &mut self.releases,
+            Kind::Actions => &mut self.actions,
         }
     }
 }
@@ -131,6 +136,19 @@ fn arrived<'a>(
     next: &'a api::Section,
 ) -> Option<&'a api::Entry> {
     let prev = prev?;
+    if kind == Kind::Actions {
+        let highest = prev.items.iter().map(|e| e.key).max().unwrap_or(0);
+        return next.items.iter().filter(|item| {
+            let status = item.id.rsplit(':').next().unwrap_or_default();
+            if !matches!(status, "running" | "success" | "failure" | "cancelled") {
+                return false;
+            }
+            match prev.items.iter().find(|old| old.key == item.key) {
+                Some(old) => old.id != item.id,
+                None => item.key > highest,
+            }
+        }).max_by(|a, b| a.at.cmp(&b.at).then(a.key.cmp(&b.key)));
+    }
     let latest = next.items.first()?;
     let is_new = if kind == Kind::Commits {
         // No order in a sha: new when the head moved to one not seen before.
@@ -421,12 +439,21 @@ impl Worker {
                             self.state.news.push(item);
                         }
                         *self.state.repos[i].section(kind) = Some(next);
-                        self.state.repos[i].error = None;
+                        if kind == Kind::Actions {
+                            self.state.repos[i].actions_error = None;
+                        } else {
+                            self.state.repos[i].error = None;
+                        }
                     }
                     Err(api::Error::RateLimited(until)) => {
                         self.state.rate_limited_until = Some(until);
                     }
                     Err(e) => {
+                        if kind == Kind::Actions {
+                            self.state.repos[i].actions = None;
+                            self.state.repos[i].actions_error = Some(e.code());
+                            continue;
+                        }
                         if matches!(e, api::Error::Unauthorized) && token.is_some() {
                             self.state.auth_error = true;
                         }
@@ -608,6 +635,19 @@ mod tests {
         assert_eq!(id(&["b", "a"], &["b", "a"]), None);
         // Back to a commit already listed (e.g. a force push).
         assert_eq!(id(&["c", "b"], &["b"]), None);
+    }
+
+    #[test]
+    fn actions_detect_transitions_without_announcing_first_poll_or_repeating() {
+        let runs = |id: &str| api::Section { count: None, items: vec![entry(id, 100)] };
+        let running = runs("100:1:running");
+        let done = runs("100:1:success");
+        let rerun = runs("100:2:running");
+        assert!(arrived(Kind::Actions, None, &running).is_none());
+        assert!(arrived(Kind::Actions, Some(&running), &running).is_none());
+        assert!(arrived(Kind::Actions, Some(&running), &done).is_some());
+        assert!(arrived(Kind::Actions, Some(&done), &rerun).is_some());
+        assert!(arrived(Kind::Actions, Some(&running), &runs("100:1:queued")).is_none());
     }
 
     #[test]
