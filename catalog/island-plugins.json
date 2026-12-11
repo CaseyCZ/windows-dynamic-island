@@ -33,6 +33,31 @@
       "sha256": "0d664a2f5739e6d1227502fa707aa855fd463669411e5db1507a3ffb9eef27aa"
     },
     {
+      "id": "caseycz-chatgpt-hub",
+      "version": "1.0.0",
+      "sdk": "1.0",
+      "author": "CaseyCZ",
+      "permissions": [
+        "open-url",
+        "clipboard:write"
+      ],
+      "name": {
+        "en": "ChatGPT Hub",
+        "cs": "ChatGPT Hub",
+        "pt-BR": "ChatGPT Hub",
+        "zh-CN": "ChatGPT 中心"
+      },
+      "description": {
+        "en": "Quick access to ChatGPT conversations and saved prompts. No API key or account data access.",
+        "cs": "Rychlý přístup ke konverzacím ChatGPT a uloženým promptům. Bez API klíče a přístupu k účtu.",
+        "pt-BR": "Acesso rápido às conversas do ChatGPT e prompts salvos, sem chave de API.",
+        "zh-CN": "快速打开 ChatGPT 对话和已保存的提示词，无需 API 密钥。"
+      },
+      "icon": "caseycz-chatgpt-hub.svg",
+      "package": "caseycz-chatgpt-hub-1.0.0.zip",
+      "sha256": "0f4fa39e8790109d0deb089836ca7e43d497f4a4c21ed842a70225b6574ec9c7"
+    },
+    {
       "id": "caseycz-countdown-events",
       "version": "1.0.2",
       "sdk": "1.0",
