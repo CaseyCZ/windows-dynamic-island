@@ -51,6 +51,9 @@ jobs:
       - name: Build frontend
         run: bun run build
 
+      - name: Frontend unit tests
+        run: bun test src
+
       - name: Clippy
         working-directory: src-tauri
         run: cargo clippy -- -D warnings

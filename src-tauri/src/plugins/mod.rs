@@ -60,8 +60,42 @@ impl Plugins {
             loaded: RwLock::new(HashMap::new()),
             busy: Mutex::new(()),
         };
+        plugins.recover_updates();
         plugins.refresh();
         plugins
+    }
+
+    /// A crash before registry commit leaves the old package here. The
+    /// persisted registry, never the newest directory, decides which to load.
+    fn recover_updates(&self) {
+        let registry = self.registry.lock().unwrap();
+        let rollback = self.root.join("rollback");
+        for (id, info) in &registry.installed {
+            if info.dev_path.is_some() {
+                continue;
+            }
+            let old = rollback.join(id);
+            if !old.exists() {
+                continue;
+            }
+            let dest = self.installed_dir().join(id);
+            if Loaded::check(id, info, &self.installed_dir()).ok() {
+                let _ = std::fs::remove_dir_all(&old);
+            } else if Loaded::check(id, info, &rollback).ok() {
+                if dest.exists() {
+                    let failed = self.root.join("staging").join(format!("{id}-recovery-{}", now_ms()));
+                    if let Err(e) = std::fs::rename(&dest, failed) {
+                        log::error!("Could not preserve interrupted update for {id}: {e}");
+                        continue;
+                    }
+                }
+                if let Err(e) = std::fs::rename(&old, &dest) {
+                    log::error!("Could not restore plugin {id}: {e}");
+                }
+            } else {
+                log::error!("Neither installed nor rollback package matches registry for {id}");
+            }
+        }
     }
 
     fn installed_dir(&self) -> PathBuf {
@@ -446,11 +480,13 @@ fn install(
 
     // Swap folders: the old version only goes once the new one is in place.
     let dest = plugins.installed_dir().join(id);
-    let old = plugins
-        .root
-        .join("staging")
-        .join(format!("{id}-old-{}", now_ms()));
+    let rollback = plugins.root.join("rollback");
+    let old = rollback.join(id);
     std::fs::create_dir_all(plugins.installed_dir()).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(&rollback).map_err(|e| e.to_string())?;
+    if old.exists() {
+        return Err("unresolved previous update; restart and recover before retrying".into());
+    }
     if dest.exists() {
         std::fs::rename(&dest, &old).map_err(|e| e.to_string())?;
     }
@@ -458,11 +494,10 @@ fn install(
         let _ = std::fs::rename(&old, &dest);
         return Err(e.to_string());
     }
-    let _ = std::fs::remove_dir_all(&old);
-
     {
         let mut registry = plugins.registry.lock().unwrap();
-        registry.installed.insert(
+        let mut next = registry.clone();
+        next.installed.insert(
             id.to_string(),
             Installed {
                 version: manifest.version.clone(),
@@ -474,33 +509,71 @@ fn install(
                 dev_path: None,
             },
         );
-        plugins.save(&registry)?;
+        if let Err(e) = plugins.save(&next) {
+            // Keep the old package until its replacement AND registry commit
+            // succeed. Preserve both directories if rollback itself fails.
+            let restored = std::fs::rename(&dest, &staging).and_then(|_| {
+                if old.exists() {
+                    std::fs::rename(&old, &dest)
+                } else {
+                    Ok(())
+                }
+            });
+            return Err(match restored {
+                Ok(()) => format!("update rolled back: {e}"),
+                Err(rollback) => format!("update registry failed: {e}; restart to recover: {rollback}"),
+            });
+        }
+        *registry = next;
     }
+    let _ = std::fs::remove_dir_all(&old);
     plugins.refresh();
     plugins
         .info_of(id)
         .ok_or_else(|| "installed, but didn't load".into())
 }
 
-/// Removes a plugin, its files and its storage.
+/// Removes a plugin and revokes launch/probe grants. User data is archived
+/// separately, not silently granted to a later installation with the same id.
 #[tauri::command]
 pub async fn plugin_uninstall(app: AppHandle, id: String) -> Result<(), String> {
     let handle = app.clone();
     blocking(move || {
         let plugins = handle.state::<Plugins>();
         let _busy = plugins.busy.lock().unwrap();
+        let _storage = api::STORAGE.lock().unwrap();
         let removed = {
             let mut registry = plugins.registry.lock().unwrap();
-            let removed = registry.installed.remove(&id);
-            plugins.save(&registry)?;
-            removed
+            let mut next = registry.clone();
+            let removed = next.installed.remove(&id).ok_or("unknown plugin")?;
+            // Archive raw files (including a corrupt current copy) before
+            // changing anything; if copying fails, do not uninstall.
+            let data = plugins.data_path(&id);
+            let backup = crate::durable_json::backup_path(&data);
+            let archive = plugins.root.join("archive").join(&id).join(now_ms().to_string());
+            for (file, name) in [(&data, "data.json"), (&backup, "data.json.bak")] {
+                if file.exists() {
+                    std::fs::create_dir_all(&archive).map_err(|e| e.to_string())?;
+                    std::fs::copy(file, archive.join(name)).map_err(|e| e.to_string())?;
+                }
+            }
+            plugins.save(&next)?;
+            *registry = next;
+            Some(removed)
         };
         // A folder in developer mode belongs to the developer: leave it.
         if removed.is_some_and(|p| p.dev_path.is_none()) {
             let _ = std::fs::remove_dir_all(plugins.installed_dir().join(&id));
         }
-        let _ = std::fs::remove_file(plugins.data_path(&id));
-        let _ = std::fs::remove_file(plugins.shortcuts_path(&id));
+        let data = plugins.data_path(&id);
+        let shortcuts = plugins.shortcuts_path(&id);
+        for file in [&data, &crate::durable_json::backup_path(&data), &shortcuts, &crate::durable_json::backup_path(&shortcuts)] {
+            if let Err(e) = std::fs::remove_file(file)
+                && e.kind() != std::io::ErrorKind::NotFound
+            {
+                log::error!("Could not remove active plugin data {}: {e}", file.display());
+            }
+        }
         crate::settings::remove_prefix(&handle, &format!("plugin.{id}.probe."));
         plugins.refresh();
         Ok(())
