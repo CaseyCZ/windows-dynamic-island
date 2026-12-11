@@ -12,7 +12,7 @@ import { useNow } from "../ai-agents/common/format";
 import { GithubBubble } from "./components/GithubBubble";
 import { GithubPanel } from "./components/GithubPanel";
 import { GithubSettings } from "./components/GithubSettings";
-import { freshNews } from "./repo";
+import { actionStatus, freshNews } from "./repo";
 import { githubSettings } from "./settings";
 import type { GithubState } from "./types";
 import { githubView, listHeight } from "./view";
@@ -38,7 +38,9 @@ export const githubModule: IslandModule = {
 
 		const repos = state?.repos ?? [];
 		const total = repos.reduce((n, r) => n + (r.issues?.count ?? 0), 0);
-		const loaded = repos.some((r) => r.issues != null);
+		const loaded = repos.some((r) => r.issues != null || r.actions != null);
+		const running = repos.reduce((n, r) => n + (r.actions?.items.filter((e) => actionStatus(e.id) === "running").length ?? 0), 0);
+		const failures = repos.filter((r) => r.actions?.items[0] && actionStatus(r.actions.items[0].id) === "failure").length;
 		const news = freshNews(state, now, settings);
 		const newest = news[0];
 
@@ -46,7 +48,7 @@ export const githubModule: IslandModule = {
 			active: false,
 			priority: 0,
 			icon: <GitHubIcon size={16} />,
-			ambient: showBubble && loaded ? <GithubBubble count={total} fresh={!!newest} /> : undefined,
+			ambient: showBubble && loaded ? <GithubBubble count={total} fresh={!!newest} running={running} failures={failures} /> : undefined,
 			expanded: <GithubPanel state={state} news={news} />,
 			expandedSize: { width: 560, height: CHROME + Math.min(listHeight(repos, kind, expanded), MAX_LIST) },
 			activityKey: newest ? `${newest.kind}:${newest.repo}:${newest.item.id}` : undefined,

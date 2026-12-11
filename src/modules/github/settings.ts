@@ -38,7 +38,36 @@ export const notifySettings = {
 		description: "github.notify.releases.desc",
 		default: true,
 	},
+	actions: {
+		key: "github.notify.actions",
+		label: "github.notify.actions.label",
+		description: "github.notify.actions.desc",
+		default: true,
+	},
 } satisfies Record<GithubKind, SettingDef>;
+
+export const actionNotifySettings = {
+	running: {
+		key: "github.notify.actionRunning",
+		label: "github.action.running",
+		default: true,
+	},
+	success: {
+		key: "github.notify.actionSuccess",
+		label: "github.action.success",
+		default: true,
+	},
+	failure: {
+		key: "github.notify.actionFailure",
+		label: "github.action.failure",
+		default: true,
+	},
+	cancelled: {
+		key: "github.notify.actionCancelled",
+		label: "github.action.cancelled",
+		default: false,
+	},
+} satisfies Record<string, SettingDef>;
 
 /** Followed repositories (`owner/name`); also read by the backend provider. */
 export const githubRepos: SettingDef<string[]> = {
