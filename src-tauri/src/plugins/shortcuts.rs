@@ -16,6 +16,8 @@ pub struct Shortcut {
     id: String,
     name: String,
     path: PathBuf,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    icon: Option<String>,
 }
 
 fn authorized(plugins: &Plugins, plugin: &str) -> Result<(), String> {
@@ -82,7 +84,11 @@ pub async fn plugin_shortcuts(
             let _picker = PICKER.try_lock().map_err(|_| "a file picker is already open")?;
             let title = format!("Allow {plugin} to launch a selected executable");
             crate::dialog::pick_file(&title, "*.exe")
-                .map(|path| executable(Path::new(&path)))
+                .map(|path| {
+                    let resolved = executable(Path::new(&path))?;
+                    let icon = super::shortcut_icon::for_exe(Path::new(&path));
+                    Ok::<_, String>((resolved, icon))
+                })
                 .transpose()?
         } else {
             None
@@ -97,7 +103,7 @@ pub async fn plugin_shortcuts(
         if op == "list" || (op == "pick" && picked.is_none()) {
             return Ok(items);
         }
-        if let Some(path) = picked {
+        if let Some((path, icon)) = picked {
             if items.iter().any(|item| item.path == path) {
                 return Ok(items);
             }
@@ -108,7 +114,7 @@ pub async fn plugin_shortcuts(
             getrandom::fill(&mut random).map_err(|e| e.to_string())?;
             let id = random.iter().map(|b| format!("{b:02x}")).collect::<Vec<_>>().join("");
             let name = path.file_stem().unwrap_or_default().to_string_lossy().chars().take(80).collect();
-            items.push(Shortcut { id, name, path });
+            items.push(Shortcut { id, name, path, icon });
         } else {
             let index = items.iter().position(|item| Some(item.id.as_str()) == id.as_deref())
                 .ok_or("unknown shortcut")?;
@@ -154,7 +160,7 @@ mod tests {
 
     #[test]
     fn validates_names() {
-        let mut item = Shortcut { id: "1".into(), name: "Old".into(), path: PathBuf::new() };
+        let mut item = Shortcut { id: "1".into(), name: "Old".into(), path: PathBuf::new(), icon: None };
         assert!(rename(&mut item, " ").is_err());
         assert!(rename(&mut item, "bad\nname").is_err());
         assert!(rename(&mut item, "a".repeat(81).as_str()).is_err());

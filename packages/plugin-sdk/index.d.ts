@@ -179,7 +179,7 @@ export interface IslandSDK {
 		shortcuts(
 			op: "list" | "pick" | "rename" | "remove" | "move" | "launch",
 			options?: { id?: string; name?: string; direction?: -1 | 1 },
-		): Promise<{ id: string; name: string; path: string }[]>;
+		): Promise<{ id: string; name: string; path: string; icon?: string }[]>;
 		/**
 		 * Starts it; an exe that already runs isn't started again. Resolves
 		 * `true` when it was started. `args` go to an exe (not a scheme);

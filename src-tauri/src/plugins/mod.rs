@@ -18,6 +18,7 @@ pub mod permissions;
 pub mod protocol;
 mod registry;
 pub mod shortcuts;
+mod shortcut_icon;
 mod source;
 
 use std::collections::HashMap;
