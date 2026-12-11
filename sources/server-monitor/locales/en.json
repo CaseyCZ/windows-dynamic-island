@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "name": "Server Monitor",
+    "description": "Monitor HTTPS endpoints you configure. Status and response time only."
+  },
+  "target1": "Server address 1",
+  "target2": "Server address 2",
+  "target3": "Server address 3",
+  "interval": "Check interval (minutes)",
+  "bubble": "Show status bubble",
+  "hint": "Edit addresses in Settings → Plugins → Server Monitor.",
+  "settings": "Settings",
+  "refresh": "Check now",
+  "empty": "No addresses configured. Add your own HTTPS endpoints.",
+  "checking": "Checking…",
+  "pending": "Not checked yet",
+  "unreachable": "Not reachable",
+  "healthy": "OK · HTTP {status} · {ms} ms",
+  "http-error": "HTTP {status} · {ms} ms",
+  "last": "Last checked: {time}",
+  "error": "Could not complete the check."
+}

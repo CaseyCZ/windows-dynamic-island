@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "name": "服务器监控",
+    "description": "监控您配置的 HTTPS 地址，仅显示状态和响应时间。"
+  },
+  "target1": "服务器地址 1",
+  "target2": "服务器地址 2",
+  "target3": "服务器地址 3",
+  "interval": "检查间隔（分钟）",
+  "bubble": "显示状态气泡",
+  "hint": "在设置 → 插件 → 服务器监控中编辑地址。",
+  "settings": "设置",
+  "refresh": "立即检查",
+  "empty": "尚未配置地址。",
+  "checking": "检查中…",
+  "pending": "尚未检查",
+  "unreachable": "无法访问",
+  "healthy": "正常 · HTTP {status} · {ms} ms",
+  "http-error": "HTTP {status} · {ms} ms",
+  "last": "上次检查：{time}",
+  "error": "无法完成检查。"
+}

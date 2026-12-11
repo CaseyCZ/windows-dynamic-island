@@ -9,7 +9,7 @@
   "plugins": [
     {
       "id": "caseycz-app-launcher",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "sdk": "1.4",
       "author": "CaseyCZ",
       "permissions": [
@@ -29,8 +29,8 @@
         "zh-CN": "一键打开指定应用和网站。"
       },
       "icon": "caseycz-app-launcher.svg",
-      "package": "caseycz-app-launcher-1.0.5.zip",
-      "sha256": "a5bf3967ddb1939edf239d1d899c9b409ec39c2a102f2c3ba872af90053bb5fb"
+      "package": "caseycz-app-launcher-1.0.6.zip",
+      "sha256": "0d664a2f5739e6d1227502fa707aa855fd463669411e5db1507a3ffb9eef27aa"
     },
     {
       "id": "caseycz-countdown-events",
@@ -78,7 +78,7 @@
     },
     {
       "id": "caseycz-gaming-hub",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "sdk": "1.4",
       "author": "CaseyCZ",
       "permissions": [
@@ -98,8 +98,8 @@
         "zh-CN": "启动 Steam 并打开游戏服务和收藏链接。"
       },
       "icon": "caseycz-gaming-hub.svg",
-      "package": "caseycz-gaming-hub-1.0.5.zip",
-      "sha256": "3e2e75042d2bfcf70e6057d230788eecde2255165627613bb09c75dc70e15516"
+      "package": "caseycz-gaming-hub-1.0.6.zip",
+      "sha256": "dbf86c5cafb082468da3c873b0832e4b9d455ad8cbfc29fee57dbedf911e77a9"
     },
     {
       "id": "caseycz-quick-calculator",
@@ -127,13 +127,13 @@
     },
     {
       "id": "caseycz-server-monitor",
-      "version": "1.0.1",
-      "sdk": "1.0",
+      "version": "1.0.2",
+      "sdk": "1.5",
       "author": "CaseyCZ",
       "permissions": [
-        "network:api.github.com",
-        "network:www.githubstatus.com",
-        "network:ciselna-arena.duckdns.org"
+        "probe:target1",
+        "probe:target2",
+        "probe:target3"
       ],
       "name": {
         "en": "Server Monitor",
@@ -142,14 +142,14 @@
         "zh-CN": "服务器监控"
       },
       "description": {
-        "en": "Check public HTTPS endpoints on approved hosts.",
-        "cs": "Kontroluje veřejné HTTPS adresy na povolených hostitelích.",
-        "pt-BR": "Verifica endpoints HTTPS públicos em hosts aprovados.",
-        "zh-CN": "检查已批准主机上的公开 HTTPS 端点。"
+        "en": "Monitor HTTPS endpoints you configure. Status and response time only.",
+        "cs": "Sledujte vlastní HTTPS adresy. Pouze stav a doba odezvy.",
+        "pt-BR": "Monitore endereços HTTPS configurados por você. Apenas status e tempo de resposta.",
+        "zh-CN": "监控您配置的 HTTPS 地址，仅显示状态和响应时间。"
       },
       "icon": "caseycz-server-monitor.svg",
-      "package": "caseycz-server-monitor-1.0.1.zip",
-      "sha256": "b1e4fd273e6faeafe2a9334cf6549c9cc9a6f175f9825c4b79bf66689fd939f6"
+      "package": "caseycz-server-monitor-1.0.2.zip",
+      "sha256": "4493232464c2426d5629bfe30d393736b52891e4e896e395158fc71ee1f04b61"
     },
     {
       "id": "caseycz-tasks-notes",

@@ -1,0 +1,62 @@
+{
+  "id": "caseycz-server-monitor",
+  "version": "1.0.2",
+  "sdk": "1.5",
+  "name": "meta.name",
+  "description": "meta.description",
+  "author": "CaseyCZ",
+  "icon": "icon.svg",
+  "modules": [
+    {
+      "id": "main",
+      "title": "meta.name",
+      "panel": "panel.html",
+      "size": {
+        "width": 560,
+        "height": 390
+      }
+    }
+  ],
+  "permissions": [
+    "probe:target1",
+    "probe:target2",
+    "probe:target3"
+  ],
+  "settings": [
+    {
+      "key": "target1",
+      "type": "string",
+      "label": "target1",
+      "default": ""
+    },
+    {
+      "key": "target2",
+      "type": "string",
+      "label": "target2",
+      "default": ""
+    },
+    {
+      "key": "target3",
+      "type": "string",
+      "label": "target3",
+      "default": ""
+    },
+    {
+      "key": "interval",
+      "type": "number",
+      "label": "interval",
+      "default": 5,
+      "min": 2,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "bubble",
+      "type": "boolean",
+      "label": "bubble",
+      "default": false
+    }
+  ],
+  "background": "background.js",
+  "persistent": false
+}

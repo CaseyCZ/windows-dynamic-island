@@ -9,7 +9,13 @@ export async function setupShortcuts(island){
     $('pick-exe').disabled=busy||items.length>=32;
     $('detect-status').textContent=error?t('shortcut-error'):items.length===0?t('shortcut-empty'):'';
     for(const [index,item] of items.entries()){
-      box.append(button(item.name,()=>run('launch',{id:item.id}),busy));
+      const launch=button(item.name,()=>run('launch',{id:item.id}),busy);
+      launch.className='exe-launch';
+      if(typeof item.icon==='string'&&item.icon.startsWith('data:image/png;base64,')&&item.icon.length<=100000){
+        const icon=document.createElement('img');icon.src=item.icon;icon.alt='';icon.decoding='async';icon.className='exe-icon';
+        icon.onerror=()=>icon.remove();launch.prepend(icon);
+      }
+      box.append(launch);
       const row=document.createElement('div');row.className='exe-choice';
       const name=document.createElement('input');name.value=item.name;name.maxLength=80;name.disabled=busy;name.setAttribute('aria-label',t('shortcut-name'));
       const path=document.createElement('small');path.textContent=item.path;path.className='exe-path';

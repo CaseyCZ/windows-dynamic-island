@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "name": "Monitor de servidores",
+    "description": "Monitore endereços HTTPS configurados por você. Apenas status e tempo de resposta."
+  },
+  "target1": "Endereço 1",
+  "target2": "Endereço 2",
+  "target3": "Endereço 3",
+  "interval": "Intervalo (minutos)",
+  "bubble": "Mostrar bolha",
+  "hint": "Edite os endereços em Configurações → Plugins → Monitor de servidores.",
+  "settings": "Configurações",
+  "refresh": "Verificar agora",
+  "empty": "Nenhum endereço configurado.",
+  "checking": "Verificando…",
+  "pending": "Ainda não verificado",
+  "unreachable": "Inacessível",
+  "healthy": "OK · HTTP {status} · {ms} ms",
+  "http-error": "HTTP {status} · {ms} ms",
+  "last": "Última verificação: {time}",
+  "error": "Não foi possível concluir a verificação."
+}

@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "name": "Monitor serverů",
+    "description": "Sledujte vlastní HTTPS adresy. Pouze stav a doba odezvy."
+  },
+  "target1": "Adresa serveru 1",
+  "target2": "Adresa serveru 2",
+  "target3": "Adresa serveru 3",
+  "interval": "Interval kontroly (minuty)",
+  "bubble": "Zobrazovat stavovou bublinu",
+  "hint": "Adresy upravíte v Nastavení → Pluginy → Monitor serverů.",
+  "settings": "Nastavení",
+  "refresh": "Zkontrolovat nyní",
+  "empty": "Zatím nejsou zadané adresy. Přidejte vlastní HTTPS adresy.",
+  "checking": "Kontroluji…",
+  "pending": "Dosud neověřeno",
+  "unreachable": "Nedostupný",
+  "healthy": "OK · HTTP {status} · {ms} ms",
+  "http-error": "HTTP {status} · {ms} ms",
+  "last": "Poslední kontrola: {time}",
+  "error": "Kontrolu se nepodařilo dokončit."
+}
